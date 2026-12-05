@@ -10,6 +10,8 @@ css/estilo.css      visual (cores, cartões, layout)
 js/dados.js         carrega as tabelas da pasta dados/
 js/app.js           gráficos e tabelas (D3)
 dados/*.csv         os dados, uma tabela por arquivo
+scripts/            sincronização com o Strava e recálculo dos resumos
+.github/workflows/  atualização automática (2x por dia)
 ```
 
 ## Ver no computador
@@ -22,3 +24,36 @@ python3 -m http.server 8000
 ```
 
 No GitHub Pages funciona sem nada disso.
+
+## Atualização automática pelo Strava
+
+O Garmin manda os treinos para o Strava, e duas vezes por dia (12:43 e 23:17, horário de Brasília)
+o GitHub busca os treinos novos no Strava e atualiza a pasta `dados/` sozinho.
+
+- Entram automaticamente: a lista de treinos, as tabelas de corrida, natação e bike e todos os
+  resumos (dia, semana, mês, trimestre, evolução e os números do topo).
+- Continuam à mão: `musculacao.csv` (cargas), as tabelas `retorno*.csv` (protocolo do retorno da corrida)
+  e os textos e indicadores de referência (pace dos 10 km, ritmos de referência etc.).
+- O histórico não muda: só os períodos com treino novo são recalculados.
+- Do Strava não vêm algumas métricas do Garmin (swolf, Training Effect, tempo de contato com o solo).
+  Nas linhas novas esses campos ficam vazios.
+
+### Configurar (uma vez só)
+
+1. Crie um app no Strava em https://www.strava.com/settings/api.
+   Em "Authorization Callback Domain" coloque `localhost`. Anote o **Client ID** e o **Client Secret**.
+2. No seu computador, dentro da pasta do projeto, rode o script abaixo e siga as instruções.
+   Ele mostra o **refresh token**.
+
+   ```bash
+   python3 scripts/strava_autoriza.py
+   ```
+3. No GitHub, abra o repositório → **Settings → Secrets and variables → Actions → New repository secret**
+   e crie três segredos: `STRAVA_CLIENT_ID`, `STRAVA_CLIENT_SECRET` e `STRAVA_REFRESH_TOKEN`.
+4. Para testar na hora: aba **Actions → Sincroniza treinos do Strava → Run workflow**.
+
+### Rodar à mão
+
+```bash
+STRAVA_CLIENT_ID=... STRAVA_CLIENT_SECRET=... STRAVA_REFRESH_TOKEN=... python3 scripts/sincroniza.py
+```

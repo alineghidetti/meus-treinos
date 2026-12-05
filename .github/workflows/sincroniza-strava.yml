@@ -1,0 +1,44 @@
+name: Sincroniza treinos do Strava
+
+on:
+  schedule:
+    # 12:43 e 23:17 no horário de Brasília (UTC-3)
+    - cron: '43 15 * * *'
+    - cron: '17 2 * * *'
+  workflow_dispatch: # botão "Run workflow" na aba Actions
+
+permissions:
+  contents: write
+
+concurrency:
+  group: sincroniza-strava
+  cancel-in-progress: false
+
+jobs:
+  sincroniza:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Busca treinos novos
+        env:
+          STRAVA_CLIENT_ID: ${{ secrets.STRAVA_CLIENT_ID }}
+          STRAVA_CLIENT_SECRET: ${{ secrets.STRAVA_CLIENT_SECRET }}
+          STRAVA_REFRESH_TOKEN: ${{ secrets.STRAVA_REFRESH_TOKEN }}
+        run: python3 scripts/sincroniza.py
+
+      - name: Salva no repositório
+        run: |
+          if git diff --quiet -- dados; then
+            echo "Sem mudanças."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add dados
+          git commit -m "Atualiza treinos do Strava ($(date -u +%Y-%m-%d))"
+          git push

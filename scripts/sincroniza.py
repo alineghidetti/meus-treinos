@@ -1,0 +1,222 @@
+"""Busca os treinos novos no Strava e atualiza a pasta dados/.
+
+O Garmin envia os treinos para o Strava, então o Strava é a fonte única aqui.
+
+Variáveis de ambiente (no GitHub ficam em Settings → Secrets and variables → Actions):
+  STRAVA_CLIENT_ID, STRAVA_CLIENT_SECRET, STRAVA_REFRESH_TOKEN
+
+Uso:
+  python3 scripts/sincroniza.py                  # busca no Strava
+  python3 scripts/sincroniza.py --arquivo x.json # usa uma lista de atividades salva (para testes)
+
+O que faz:
+  1. pede ao Strava as atividades desde alguns dias antes do último treino registrado;
+  2. ignora as que já estão em dados/atividades.csv (mesmo início, com 1 minuto de tolerância);
+  3. acrescenta as novas em atividades.csv e, conforme o esporte, em corridas.csv, natacao.csv e bike.csv;
+  4. recalcula os resumos (scripts/recalcula.py) a partir do período da atividade nova mais antiga.
+Tabelas preenchidas à mão (musculação, retorno da corrida) não são alteradas.
+"""
+import argparse
+import datetime as dt
+import json
+import os
+import sys
+import urllib.parse
+import urllib.request
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import recalcula as R  # noqa: E402
+
+API = 'https://www.strava.com/api/v3'
+FC_MAX = 210          # FC máxima usada nas porcentagens da tabela de corridas
+DIAS_ANTES = 3        # margem ao buscar, para pegar treinos enviados com atraso
+
+CORRIDA = {'Run', 'TrailRun', 'VirtualRun'}
+BIKE = {'Ride', 'VirtualRide', 'GravelRide', 'MountainBikeRide', 'EBikeRide', 'EMountainBikeRide', 'Velomobile'}
+FORCA = {'WeightTraining', 'Crossfit'}
+OUTROS = {'Workout': 'Cardiovascular', 'HighIntensityIntervalTraining': 'Cardiovascular',
+          'StairStepper': 'Subir escada', 'Elliptical': 'Elíptico', 'Walk': 'Caminhada', 'Hike': 'Trilha',
+          'Tennis': 'Tênis', 'Yoga': 'Ioga', 'Pilates': 'Pilates', 'Rowing': 'Remo', 'VirtualRow': 'Remo'}
+
+
+# ---------- Strava
+
+def token():
+    faltam = [v for v in ('STRAVA_CLIENT_ID', 'STRAVA_CLIENT_SECRET', 'STRAVA_REFRESH_TOKEN') if not os.environ.get(v)]
+    if faltam:
+        sys.exit('Faltam as variáveis ' + ', '.join(faltam) + ' (veja o README).')
+    dados = urllib.parse.urlencode({
+        'client_id': os.environ['STRAVA_CLIENT_ID'], 'client_secret': os.environ['STRAVA_CLIENT_SECRET'],
+        'grant_type': 'refresh_token', 'refresh_token': os.environ['STRAVA_REFRESH_TOKEN']}).encode()
+    with urllib.request.urlopen(urllib.request.Request('https://www.strava.com/oauth/token', data=dados), timeout=30) as r:
+        t = json.load(r)
+    if t.get('refresh_token') and t['refresh_token'] != os.environ['STRAVA_REFRESH_TOKEN']:
+        # o Strava às vezes troca o refresh token; avisa para atualizar o segredo
+        print('::warning::O Strava enviou um refresh token novo. Atualize o segredo STRAVA_REFRESH_TOKEN '
+              '(rode scripts/strava_autoriza.py de novo) se a próxima sincronização falhar.')
+    return t['access_token']
+
+
+def busca_strava(desde):
+    tk = token()
+    depois = int(dt.datetime.combine(desde, dt.time()).replace(tzinfo=dt.timezone.utc).timestamp()) - 86400
+    todas, pagina = [], 1
+    while True:
+        q = urllib.parse.urlencode({'after': depois, 'per_page': 100, 'page': pagina})
+        req = urllib.request.Request(f'{API}/athlete/activities?{q}', headers={'Authorization': 'Bearer ' + tk})
+        with urllib.request.urlopen(req, timeout=30) as r:
+            lote = json.load(r)
+        todas += lote
+        if len(lote) < 100:
+            return todas
+        pagina += 1
+
+
+# ---------- conversão para as linhas das tabelas
+
+def br(v, n):
+    return f'{v:.{n}f}'.replace('.', ',')
+
+
+def mmss(seg):
+    seg = round(seg)
+    return f'{seg // 60}:{seg % 60:02d}'
+
+
+def fc(v):
+    return R.r(v, 0) if v else ''
+
+
+def converte(a, fase_atual):
+    """Atividade do Strava -> {'atividades': linha, 'corridas'|'natacao'|'bike': linha}."""
+    esporte = a.get('sport_type') or a.get('type')
+    ini = a['start_date_local'][:16].replace('T', ' ')
+    data = ini[:10]
+    nome = (a.get('name') or '').strip()
+    dist = float(a.get('distance') or 0)
+    mov = float(a.get('moving_time') or 0)
+    tot = float(a.get('elapsed_time') or 0) or mov
+    km = dist / 1000
+    indoor = bool(a.get('trainer')) or esporte.startswith('Virtual')
+    fcm, fcx = a.get('average_heartrate'), a.get('max_heartrate')
+    out = {}
+    linha = {'id': ini, 'data': data, 'titulo': nome, 'distancia': '', 'min': R.r(round(tot / 60), 1),
+             'ritmo': '', 'fc_media': fc(fcm), 'fc_max': fc(fcx), 'te': ''}
+
+    if esporte in CORRIDA:
+        linha.update(modalidade='Corrida', tipo='Corrida em esteira' if indoor else 'Corrida')
+        if km > 0:
+            linha['distancia'] = br(km, 2) + ' km'
+            linha['ritmo'] = mmss((mov or tot) / km) + ' /km'
+        if km >= 1:
+            mins = tot / 60
+            pace = mins / km
+            cad = (a.get('average_cadence') or 0) * 2  # a API manda a cadência de uma perna só
+            vel = dist / mov if mov else None
+            leve = any(p in nome.lower() for p in ('leve', 'regenerativ', 'z2', 'rodagem'))
+            out['corridas'] = {
+                'data': data, 'id': ini, 'tipo': 'Esteira' if indoor else 'Rua', 'titulo': nome,
+                'km': R.r(km, 2), 'min': R.r(mins, 1), 'pace_min_km': R.r(pace, 2),
+                'fc_media': fc(fcm), 'fc_max': fc(fcx), 'pct_fcmax': R.r(100 * fcm / FC_MAX, 0) if fcm else '',
+                'te_aerobico': '', 'cadencia': R.r(cad, 0) if cad else '',
+                'passada_m': R.r(vel / (cad / 60), 2) if cad and vel else '', 'contato_solo_ms': '',
+                'eficiencia': R.r((1000 / pace) / fcm, 3) if fcm else '',
+                'leve': 'sim' if leve else 'não',
+                'dado_valido': 'sim' if fcm and 3 <= pace <= 9 else 'não',
+                'fase': fase_atual}
+
+    elif esporte in BIKE:
+        linha.update(modalidade='Bike', tipo='Ciclismo em local fechado' if indoor else 'Ciclismo')
+        vel = km / (mov / 3600) if km and mov else None
+        if km > 0:
+            linha['distancia'] = br(km, 2) + ' km'
+        if vel:
+            linha['ritmo'] = br(vel, 1) + ' km/h'
+        if tot >= 60:
+            out['bike'] = {
+                'id': ini, 'data': data, 'ambiente': 'Indoor' if indoor else 'Rua',
+                'categoria': 'Deslocamento' if a.get('commute') else 'Treino', 'titulo': nome,
+                'km': R.r(km, 1), 'min': R.r(tot / 60, 1), 'vel_kmh': R.r(vel, 1) if vel else '',
+                'fc_media': fc(fcm), 'te_aerobico': ''}
+
+    elif esporte == 'Swim':
+        piscina = indoor or not a.get('start_latlng')
+        linha.update(modalidade='Natação', tipo='Natação em piscina' if piscina else 'Natação em alto mar')
+        m = round(dist)
+        ritmo = (mov or tot) / (dist / 100) if dist else None
+        if m:
+            linha['distancia'] = f'{m} m'
+        if ritmo:
+            linha['ritmo'] = mmss(ritmo) + ' /100 m'
+        if m:
+            out['natacao'] = {
+                'id': ini, 'data': data, 'local': 'Piscina' if piscina else 'Mar', 'metros': m,
+                'min_total': R.r(tot / 60, 1), 'min_nadando': R.r((mov or tot) / 60, 1),
+                'ritmo_100m': mmss(ritmo), 'ritmo_s': R.r(ritmo, 0), 'swolf': '',
+                'bracadas_min': R.r(a['average_cadence'], 0) if a.get('average_cadence') else '',
+                'fc_media': fc(fcm)}
+
+    elif esporte in FORCA:
+        linha.update(modalidade='Força', tipo='Treino de força')
+    else:
+        linha.update(modalidade='Outros', tipo=OUTROS.get(esporte, esporte))
+
+    out['atividades'] = linha
+    return out
+
+
+# ---------- junta com o que já existe
+
+def minuto(i):
+    return dt.datetime.strptime(i[:16], '%Y-%m-%d %H:%M')
+
+
+def sincroniza(atividades_strava):
+    tabelas = {t: R.ler(t) for t in ('atividades', 'corridas', 'natacao', 'bike')}
+    existentes = {minuto(a['id']) for a in tabelas['atividades']}
+    fase_atual = tabelas['corridas'][-1]['fase'] if tabelas['corridas'] else ''
+    novas = []
+    for a in sorted(atividades_strava, key=lambda x: x['start_date_local']):
+        linhas = converte(a, fase_atual)
+        t0 = minuto(linhas['atividades']['id'])
+        if any(abs((t0 - e).total_seconds()) <= 60 for e in existentes):
+            continue
+        existentes.add(t0)
+        novas.append(linhas)
+        for t, l in linhas.items():
+            tabelas[t].append(l)
+    if not novas:
+        print('Nenhum treino novo.')
+        return []
+    # atividades: mais recentes primeiro; as outras em ordem cronológica (como já estavam)
+    tabelas['atividades'].sort(key=lambda l: l['id'], reverse=True)
+    for t in ('corridas', 'natacao', 'bike'):
+        tabelas[t].sort(key=lambda l: (l['data'], l['id']))
+    for t, linhas in tabelas.items():
+        R.escrever(t, R.colunas(t), linhas)
+    desde = min(n['atividades']['data'] for n in novas)
+    R.recalcula(desde=desde)
+    for n in novas:
+        a = n['atividades']
+        print(f"+ {a['id']}  {a['modalidade']:<12} {a['titulo']}  {a['distancia']}")
+    print(f'{len(novas)} treino(s) novo(s).')
+    return novas
+
+
+def main():
+    p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    p.add_argument('--arquivo', help='JSON com uma lista de atividades no formato da API do Strava')
+    args = p.parse_args()
+    if args.arquivo:
+        with open(args.arquivo, encoding='utf-8') as f:
+            lista = json.load(f)
+    else:
+        ultimo = max(a['data'] for a in R.ler('atividades'))
+        desde = dt.date.fromisoformat(ultimo) - dt.timedelta(days=DIAS_ANTES)
+        lista = busca_strava(desde)
+        print(f'{len(lista)} atividade(s) no Strava desde {desde.isoformat()}.')
+    sincroniza(lista)
+
+
+if __name__ == '__main__':
+    main()
