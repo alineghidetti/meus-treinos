@@ -1,0 +1,447 @@
+window.TP = {};
+TP.MODS = [['h_natacao','Natação',0],['h_bike','Bike',1],['h_corrida','Corrida',2],['h_forca','Musculação',3],['h_multi','Multiesporte',4],['h_outros','Outros',-1]];
+TP.PAL = ['#6fa8c4', '#e0a45e', '#7fb08e', '#d08aa3', '#a594d4', '#9fd0dc'];
+TP.col = (i) => i < 0 ? 'var(--cds-chart-muted)' : TP.PAL[i];
+TP.MODC = { 'Natação': 0, 'Bike': 1, 'Corrida': 2, 'Força': 3, 'Multiesporte': 4 };
+TP.htot = (r) => TP.MODS.reduce((a, [k]) => a + (Number(r[k]) || 0), 0);
+TP.MES = ['jan','fev','mar','abr','mai','jun','jul','ago','set','out','nov','dez'];
+TP.DIA = ['dom','seg','ter','qua','qui','sex','sáb'];
+TP.fmtMes = (s) => TP.MES[Number(s.slice(5, 7)) - 1] + '/' + s.slice(2, 4);
+TP.fmtDia = (s) => s.slice(8, 10) + '/' + s.slice(5, 7) + '/' + s.slice(2, 4);
+TP.utcMes = (d) => TP.MES[d.getUTCMonth()] + '/' + String(d.getUTCFullYear()).slice(2);
+TP.dec = (v, n) => (n == null ? String(v) : Number(v).toFixed(n)).replace('.', ',');
+TP.e = (v) => v === '' || v == null || (typeof v === 'number' && isNaN(v));
+TP.n = (v) => TP.e(v) ? '—' : Math.round(Number(v));
+TP.pace = (v) => { if (TP.e(v)) return '—'; const n = Number(v); let m = Math.floor(n), s = Math.round((n - m) * 60); if (s === 60) { m++; s = 0; } return m + ':' + String(s).padStart(2, '0'); };
+TP.mmss = (sec) => { if (TP.e(sec)) return '—'; const n = Number(sec); return Math.floor(n / 60) + ':' + String(Math.round(n % 60)).padStart(2, '0'); };
+TP.FMT = { mmss: TP.mmss, pace: TP.pace, h: (v) => TP.dec(Number(v), 1) + ' h', int: (v) => String(Math.round(v)), km: (v) => TP.dec(Number(v), 1) + ' km' };
+TP.TICK = { mmss: TP.mmss, pace: TP.pace, h: (v) => v + 'h', int: d3.format('d'), km: (v) => v + ' km' };
+TP.tip = (box) => { let t = box.querySelector(':scope > .tip'); if (!t) { t = document.createElement('div'); t.className = 'tip'; box.appendChild(t); } return {
+  show(lines, x, y) { t.replaceChildren(); lines.forEach((l, i) => { const d = document.createElement('div'); if (i === 0) d.className = 'd'; d.textContent = l; t.appendChild(d); }); t.style.opacity = 1; const bw = box.clientWidth, tw = t.offsetWidth; t.style.left = Math.max(0, Math.min(bw - tw, x + 12)) + 'px'; t.style.top = Math.max(0, y - 48) + 'px'; },
+  hide() { t.style.opacity = 0; } }; };
+TP.axis = (g) => { g.attr('font-size', null).attr('font-family', null).attr('class', 'axis'); g.selectAll('text').style('fill', 'var(--cds-text-secondary)').style('font-size', 'var(--cds-font-size-caption)'); g.selectAll('line').attr('stroke', 'var(--cds-chart-grid)'); g.select('.domain').attr('stroke', 'var(--cds-chart-axis)'); };
+TP.ready = (el, id) => {
+  const d = dash.data(id);
+  if (d.status === 'loading') { el.replaceChildren(); return null; }
+  el.classList.remove('dash-skeleton');
+  if (d.status !== 'ok') {
+    el.replaceChildren();
+    if (d.status === 'error') { el.style.display = 'flex'; el.style.alignItems = 'center'; el.style.justifyContent = 'center'; const dot = document.createElement('span'); dot.style.cssText = 'width:.375rem;height:.375rem;border-radius:50%;background:var(--color-bad);margin-right:8px'; const s = document.createElement('span'); s.className = 'muted'; s.textContent = 'Não carregou'; el.append(dot, s); }
+    else el.textContent = '—';
+    return null;
+  }
+  el.replaceChildren(); el.style.display = ''; return d.data;
+};
+TP.compact = (el) => window.matchMedia('(min-width:1200px)').matches ? (el.closest('#inicio') ? 0.6 : 0.78) : 1;
+TP.svg = (el, H, label) => { H = Math.round(H * TP.compact(el)); const W = el.clientWidth || 600; return { W, H, svg: d3.select(el).append('svg').attr('width', '100%').attr('viewBox', `0 0 ${W} ${H}`).attr('role', 'img').attr('aria-label', label || '') }; };
+TP.yGrid = (svg, y, m, W, fmt, n) => svg.append('g').attr('transform', `translate(${m.l},0)`).call(d3.axisLeft(y).ticks(n || 4).tickFormat(fmt || null).tickSize(-(W - m.l - m.r))).call(TP.axis).call(g => g.select('.domain').remove()).call(g => g.selectAll('line').attr('stroke-dasharray', '2 3'));
+TP.bars = (el, rows, o) => {
+  const { W, H, svg } = TP.svg(el, o.H || 240, o.label), m = { t: 12, r: 8, b: 26, l: 44 };
+  const x = d3.scaleBand(rows.map(o.x), [m.l, W - m.r]).padding(o.pad == null ? 0.3 : o.pad);
+  const ymax = d3.max(rows, r => Math.max(o.y(r), o.ref || 0)) * 1.1 || 1;
+  const y = d3.scaleLinear([0, ymax], [H - m.b, m.t]).nice();
+  TP.yGrid(svg, y, m, W, o.yFmt);
+  const keys = rows.map(o.x), firsts = o.ticks ? o.ticks(keys) : keys;
+  const step = Math.ceil(firsts.length / Math.max(2, Math.floor(W / 64)));
+  svg.append('g').attr('transform', `translate(0,${H - m.b})`).call(d3.axisBottom(x).tickValues(firsts.filter((_, i) => i % step === 0)).tickFormat(o.xFmt).tickSize(0).tickPadding(8)).call(TP.axis).call(g => g.select('.domain').attr('stroke', 'var(--cds-chart-axis)'));
+  const tip = TP.tip(el);
+  svg.append('g').selectAll('rect').data(rows).join('rect').attr('x', r => x(o.x(r))).attr('width', x.bandwidth()).attr('y', r => y(o.y(r))).attr('height', r => y(0) - y(o.y(r))).attr('rx', Math.min(4, x.bandwidth() / 2)).style('fill', o.color)
+    .on('mousemove', (e, r) => { const [px, py] = d3.pointer(e, el); tip.show(o.tip(r), px, py); }).on('mouseleave', () => tip.hide());
+  if (o.ref) svg.append('line').attr('x1', m.l).attr('x2', W - m.r).attr('y1', y(o.ref)).attr('y2', y(o.ref)).attr('stroke', 'var(--cds-chart-reference)').attr('stroke-dasharray', '5 4');
+  return { svg, x, y, m, W, H };
+};
+TP.weekTicks = (ks) => ks.filter((s, i) => i === 0 || s.slice(5, 7) !== ks[i - 1].slice(5, 7));
+TP.rowsTo = (tb, rows, cells) => { const frag = document.createDocumentFragment(); rows.forEach(r => { const tr = document.createElement('tr'); cells(r).forEach(([v, c]) => { const td = document.createElement('td'); td.textContent = v; if (c) td.className = c; tr.appendChild(td); }); frag.appendChild(tr); }); tb.replaceChildren(frag); };
+TP.tbody = (id, tb) => { const d = dash.data(id); if (d.status !== 'ok') { tb.replaceChildren(); return null; } return d.data; };
+TP.el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
+
+// ---- cores das modalidades, abas e impressão (fora dos desenhos: só estilos e atributos)
+document.querySelectorAll('.tp [data-c]').forEach(e => { const c = TP.col(Number(e.dataset.c)); if (e.classList.contains('sw')) e.style.background = c; else e.style.setProperty('--mod-c', c); });
+function showTab(t) {
+  document.querySelectorAll('.tp .side button').forEach(b => b.setAttribute('aria-selected', String(b.dataset.tab === t)));
+  document.querySelectorAll('.tp section.tab').forEach(s => { s.hidden = s.dataset.tab !== t; });
+}
+document.querySelectorAll('.tp .side button').forEach(b => b.addEventListener('click', () => { showTab(b.dataset.tab); dash.setLink(b.dataset.tab); }));
+document.querySelectorAll('.tp [data-goto]').forEach(b => b.addEventListener('click', () => { showTab(b.dataset.goto); dash.setLink(b.dataset.goto); document.querySelector('.tp .top').scrollIntoView({ behavior: 'smooth', block: 'start' }); }));
+// redesenha os gráficos quando a largura muda (girar o celular, redimensionar a janela, trocar de aba)
+const TP_CHARTS = ['evo', 'semanas-mod', 'mes-dias', 'tri', 'ret-plano', 'ret-fc', 'ritmo', 'bike-fc', 'run-mes', 'carga', 'scatter', 'forca', 'gauge'];
+const redrawCharts = () => TP_CHARTS.forEach(n => dash.draw(n));
+document.querySelectorAll('.tp .side button, .tp [data-goto]').forEach(b => b.addEventListener('click', () => setTimeout(redrawCharts, 0)));
+(() => { const m = document.querySelector('.tp main'); if (!m || !window.ResizeObserver) return; let w = m.clientWidth, t;
+  new ResizeObserver(() => { const nw = m.clientWidth; if (Math.abs(nw - w) < 8) return; w = nw; clearTimeout(t); t = setTimeout(redrawCharts, 180); }).observe(m); })();
+const named = location.hash.slice(1).replace(/[^a-z]/g, '');
+if (named && document.querySelector('.tp section.tab[data-tab="' + named + '"]')) showTab(named);
+let tabBeforePrint = null;
+window.addEventListener('beforeprint', () => { if (tabBeforePrint == null) { const sel = document.querySelector('.tp .side button[aria-selected="true"]'); tabBeforePrint = sel ? sel.dataset.tab : 'inicio'; } document.querySelectorAll('.tp section.tab').forEach(s => { s.hidden = false; }); });
+window.addEventListener('afterprint', () => { if (tabBeforePrint != null) { showTab(tabBeforePrint); tabBeforePrint = null; } });
+
+// ---- números
+dash.draw('ind', (el) => {
+  const ind = dash.data('indicadores');
+  if (ind.status === 'loading') return;
+  el.classList.remove('dash-skeleton');
+  if (ind.status !== 'ok') { el.textContent = '—'; return; }
+  const k = (el.getAttribute('data-where') || '').split('=')[1], row = ind.data.find(r => r.chave === k);
+  el.textContent = row ? String(row.valor).replace(/\.0$/, '').replace('.', ',') : '—';
+});
+
+// ---- minigráficos das modalidades
+dash.draw('spark', (el) => {
+  const rows = TP.ready(el, 'evolucao'); if (!rows) return;
+  const col = el.dataset.col, inv = el.dataset.invert === '1', c = TP.col(Number(el.dataset.c));
+  const R = rows.map((r, i) => ({ i, v: TP.e(r[col]) ? null : Number(r[col]) }));
+  const W = el.clientWidth || 240, H = 46, svg = d3.select(el).append('svg').attr('width', '100%').attr('viewBox', `0 0 ${W} ${H}`).attr('role', 'img').attr('aria-label', 'Evolução mês a mês');
+  const vals = R.filter(r => r.v != null).map(r => r.v);
+  const x = d3.scaleLinear([0, R.length - 1], [3, W - 6]), y = d3.scaleLinear(d3.extent(vals), inv ? [4, H - 4] : [H - 4, 4]);
+  const line = d3.line().defined(r => r.v != null).x(r => x(r.i)).y(r => y(r.v));
+  const area = d3.area().defined(r => r.v != null).x(r => x(r.i)).y0(inv ? 0 : H).y1(r => y(r.v));
+  svg.append('path').datum(R).attr('d', area).style('fill', c).style('fill-opacity', 0.1);
+  svg.append('path').datum(R).attr('d', line).attr('fill', 'none').style('stroke', c).attr('stroke-width', 2).attr('stroke-linejoin', 'round').attr('stroke-linecap', 'round');
+  const last = R.filter(r => r.v != null).at(-1);
+  if (last) svg.append('circle').attr('cx', x(last.i)).attr('cy', y(last.v)).attr('r', 3.5).style('fill', c);
+});
+
+// ---- evolução mensal
+dash.draw('evo', (el) => {
+  const rows = TP.ready(el, 'evolucao'); if (!rows) return;
+  const col = el.dataset.col, kind = el.dataset.kind, inv = el.dataset.invert === '1', f = el.dataset.fmt, c = TP.col(Number(el.dataset.c));
+  const R = rows.slice(el.dataset.last ? -Number(el.dataset.last) : 0).map(r => ({ mes: r.mes, v: TP.e(r[col]) ? null : Number(r[col]), r }));
+  const { W, H, svg } = TP.svg(el, Number(el.dataset.h) || 240, 'Evolução mês a mês'), m = { t: 18, r: 14, b: 26, l: 44 };
+  const x = d3.scaleBand(R.map(r => r.mes), [m.l, W - m.r]).padding(kind === 'bar' ? 0.3 : 0);
+  const vals = R.filter(r => r.v != null).map(r => r.v);
+  let y;
+  if (kind === 'bar') y = d3.scaleLinear([0, d3.max(vals) * 1.15 || 1], [H - m.b, m.t]).nice();
+  else { const [lo, hi] = d3.extent(vals), pad = (hi - lo) * 0.15 || 1; y = d3.scaleLinear(inv ? [hi + pad, lo - pad] : [lo - pad, hi + pad], [H - m.b, m.t]); }
+  if (el.dataset.band === '1' && x('2026-03') != null) {
+    const x0 = x('2026-03'), x1 = x('2026-11') + x.bandwidth();
+    svg.append('rect').attr('x', x0).attr('width', x1 - x0).attr('y', m.t).attr('height', H - m.t - m.b).style('fill', 'var(--cds-chart-status-critical)').style('fill-opacity', 0.07);
+    if (H >= 130) svg.append('text').attr('x', x0 + 6).attr('y', m.t + 12).style('fill', 'var(--cds-text-secondary)').style('font-size', 'var(--cds-font-size-caption)').text('lesão e pausa');
+  }
+  TP.yGrid(svg, y, m, W, TP.TICK[f], H < 130 ? 2 : 4);
+  if (H < 130) svg.selectAll('.axis text').style('font-size', '10px');
+  const ks = TP.weekTicks(R.map(r => r.mes + '-01')).map(s => s.slice(0, 7)), step = Math.max(1, Math.ceil(ks.length / Math.max(2, Math.floor(W / 56))));
+  svg.append('g').attr('transform', `translate(0,${H - m.b})`).call(d3.axisBottom(x).tickValues(ks.filter((_, i) => i % step === 0)).tickFormat(s => TP.fmtMes(s + '-01')).tickSize(0).tickPadding(8)).call(TP.axis);
+  const tip = TP.tip(el), cx = r => x(r.mes) + x.bandwidth() / 2;
+  const show = (e, r) => { const [px, py] = d3.pointer(e, el); tip.show([TP.fmtMes(r.mes + '-01'), r.v == null ? 'sem registro' : TP.FMT[f](r.v)], px, py); };
+  if (kind === 'bar') {
+    svg.append('g').selectAll('rect').data(R.filter(r => r.v != null)).join('rect').attr('x', r => x(r.mes)).attr('width', x.bandwidth()).attr('y', r => y(r.v)).attr('height', r => y(0) - y(r.v)).attr('rx', Math.min(4, x.bandwidth() / 2)).style('fill', c)
+      .on('mousemove', show).on('mouseleave', () => tip.hide());
+  } else {
+    svg.append('path').datum(R).attr('d', d3.area().defined(r => r.v != null).x(cx).y0(H - m.b).y1(r => y(r.v))).style('fill', c).style('fill-opacity', 0.08);
+    svg.append('path').datum(R.filter(r => r.v != null)).attr('d', d3.line().x(cx).y(r => y(r.v))).attr('fill', 'none').style('stroke', c).style('stroke-opacity', 0.35).attr('stroke-width', 1.5).attr('stroke-dasharray', '3 3');
+    svg.append('path').datum(R).attr('d', d3.line().defined(r => r.v != null).x(cx).y(r => y(r.v))).attr('fill', 'none').style('stroke', c).attr('stroke-width', 2.5).attr('stroke-linejoin', 'round').attr('stroke-linecap', 'round');
+    svg.append('g').selectAll('circle').data(R.filter(r => r.v != null)).join('circle').attr('cx', cx).attr('cy', r => y(r.v)).attr('r', 3.5).style('fill', 'var(--color-panel)').style('stroke', c).attr('stroke-width', 2)
+      .on('mousemove', show).on('mouseleave', () => tip.hide());
+  }
+  const last = R.filter(r => r.v != null).at(-1);
+  if (last) { const lx = kind === 'bar' ? x(last.mes) + x.bandwidth() / 2 : cx(last);
+    svg.append('text').attr('x', Math.min(lx, W - m.r)).attr('y', y(last.v) - 8).attr('text-anchor', 'end').style('fill', 'var(--color-fg)').style('font-size', 'var(--cds-font-size-caption)').style('font-weight', 600).text(TP.FMT[f](last.v)); }
+});
+
+// ---- volume semanal e trimestres
+dash.draw('semanas-mod', (el) => {
+  const rows = TP.ready(el, 'semanas'); if (!rows) return;
+  const { W, H, svg } = TP.svg(el, 280, 'Horas de treino por semana, por modalidade'), m = { t: 16, r: 8, b: 26, l: 40 };
+  const st = d3.stack().keys(TP.MODS.map(k => k[0])).value((r, k) => Number(r[k]) || 0)(rows);
+  const x = d3.scaleBand(rows.map(r => r.semana), [m.l, W - m.r]).padding(0.18);
+  const y = d3.scaleLinear([0, d3.max(st.at(-1), s => s[1]) * 1.08 || 1], [H - m.b, m.t]).nice();
+  TP.yGrid(svg, y, m, W, v => v + 'h');
+  const ks = TP.weekTicks(rows.map(r => r.semana)), step = Math.ceil(ks.length / Math.max(2, Math.floor(W / 60)));
+  svg.append('g').attr('transform', `translate(0,${H - m.b})`).call(d3.axisBottom(x).tickValues(ks.filter((_, i) => i % step === 0)).tickFormat(TP.fmtMes).tickSize(0).tickPadding(8)).call(TP.axis);
+  const tip = TP.tip(el);
+  svg.append('g').selectAll('g').data(st).join('g').style('fill', (_, i) => TP.col(TP.MODS[i][2])).selectAll('rect').data(s => s).join('rect')
+    .attr('x', s => x(s.data.semana)).attr('width', x.bandwidth()).attr('y', s => y(s[1])).attr('height', s => Math.max(0, y(s[0]) - y(s[1])))
+    .on('mousemove', (e, s) => { const [px, py] = d3.pointer(e, el); tip.show(['Semana até ' + TP.fmtDia(s.data.semana)].concat(TP.MODS.filter(([k]) => Number(s.data[k]) > 0).map(([k, n]) => n + ': ' + TP.dec(Number(s.data[k]), 1) + ' h')), px, py); })
+    .on('mouseleave', () => tip.hide());
+  [['2026-03-08', 'diagnóstico', 'start'], ['2026-09-20', 'pausa', 'end'], ['2026-11-29', 'retorno', 'end']].forEach(([s, t, a], i) => { if (x(s) == null) return; const gx = x(s) + x.bandwidth() / 2;
+    svg.append('line').attr('x1', gx).attr('x2', gx).attr('y1', m.t).attr('y2', H - m.b).attr('stroke', 'var(--cds-chart-reference)').attr('stroke-dasharray', '4 4');
+    svg.append('text').attr('x', a === 'start' ? gx + 4 : gx - 4).attr('text-anchor', a).attr('y', m.t + (i === 2 ? 22 : 8)).style('fill', 'var(--cds-text-secondary)').style('font-size', 'var(--cds-font-size-caption)').text(t); });
+});
+dash.draw('tri', (el) => {
+  const rows = TP.ready(el, 'trimestres_mod'); if (!rows) return;
+  const { W, H, svg } = TP.svg(el, 34 * rows.length + 30, 'Participação de cada modalidade nas horas de cada trimestre'), m = { t: 4, r: 8, b: 24, l: 64 };
+  const y = d3.scaleBand(rows.map(r => r.tri), [m.t, H - m.b]).padding(0.28), x = d3.scaleLinear([0, 1], [m.l, W - m.r]);
+  svg.append('g').attr('transform', `translate(0,${H - m.b})`).call(d3.axisBottom(x).ticks(5).tickFormat(d3.format('.0%')).tickSize(-(H - m.t - m.b))).call(TP.axis).call(g => g.select('.domain').remove()).call(g => g.selectAll('line').attr('stroke-dasharray', '2 3'));
+  svg.append('g').attr('transform', `translate(${m.l},0)`).call(d3.axisLeft(y).tickSize(0).tickPadding(8)).call(TP.axis).call(g => g.select('.domain').remove());
+  const pk = TP.MODS.map(k => 'pct_' + k[0].slice(2)), st = d3.stack().keys(pk).value((r, k) => Number(r[k]) || 0)(rows), tip = TP.tip(el);
+  svg.append('g').selectAll('g').data(st).join('g').style('fill', (_, i) => TP.col(TP.MODS[i][2])).selectAll('rect').data(s => s).join('rect')
+    .attr('y', s => y(s.data.tri)).attr('height', y.bandwidth()).attr('x', s => x(s[0])).attr('width', s => Math.max(0, x(s[1]) - x(s[0]) - 1))
+    .on('mousemove', (e, s) => { const [px, py] = d3.pointer(e, el); tip.show([s.data.tri + ' · ' + TP.dec(Number(s.data.h_total), 1) + ' h no total'].concat(TP.MODS.filter(([k]) => Number(s.data[k]) > 0).map(([k, n]) => n + ': ' + TP.dec(Number(s.data[k]), 1) + ' h (' + Math.round(Number(s.data['pct_' + k.slice(2)]) * 100) + '%)')), px, py); })
+    .on('mouseleave', () => tip.hide());
+});
+
+// ---- retorno da corrida
+const RUN_C = () => TP.col(2), LEVE = 168;
+dash.draw('ret-track', (el) => {
+  const d = dash.data('retorno_plano'); if (d.status !== 'ok') { el.replaceChildren(); return; }
+  const frag = document.createDocumentFragment();
+  d.data.forEach(r => {
+    const w = TP.el('div', 'wk ' + r.status), bar = TP.el('div', 'b'), fill = TP.el('div', 'f');
+    fill.style.height = Math.min(100, (Number(r.min_feitos) / Number(r.min_prev)) * 100) + '%';
+    bar.title = 'Semana ' + r.semana_n + ': ' + r.min_feitos + ' de ' + r.min_prev + ' min';
+    bar.appendChild(fill);
+    w.append(bar, TP.el('span', null, 'S' + r.semana_n), TP.el('span', null, r.min_feitos + '/' + r.min_prev));
+    frag.appendChild(w);
+  });
+  el.replaceChildren(frag);
+});
+dash.draw('ret-plano', (el) => {
+  const rows = TP.ready(el, 'retorno_plano'); if (!rows) return;
+  const { W, H, svg } = TP.svg(el, 240, 'Minutos de corrida previstos e feitos por semana'), m = { t: 22, r: 8, b: 40, l: 44 };
+  const x = d3.scaleBand(rows.map(r => r.semana_n), [m.l, W - m.r]).padding(0.28);
+  const y = d3.scaleLinear([0, d3.max(rows, r => Number(r.min_prev)) * 1.1], [H - m.b, m.t]).nice();
+  TP.yGrid(svg, y, m, W, v => v + ' min');
+  svg.append('g').attr('transform', `translate(0,${H - m.b})`).call(d3.axisBottom(x).tickFormat(n => 'S' + n).tickSize(0).tickPadding(8)).call(TP.axis);
+  svg.append('g').selectAll('text').data(rows).join('text').attr('x', r => x(r.semana_n) + x.bandwidth() / 2).attr('y', H - 8).attr('text-anchor', 'middle').style('fill', 'var(--cds-text-secondary)').style('font-size', '10px').text(r => r.periodo.slice(0, 5));
+  const tip = TP.tip(el), show = (e, r) => { const [px, py] = d3.pointer(e, el); tip.show(['Semana ' + r.semana_n + ' · ' + r.periodo, 'Plano: ' + r.plano + ' (' + r.min_prev + ' min)', 'Feito: ' + r.sessoes_feitas + ' corridas, ' + r.min_feitos + ' min', r.fonte], px, py); };
+  svg.append('g').selectAll('rect').data(rows).join('rect').attr('x', r => x(r.semana_n)).attr('width', x.bandwidth()).attr('y', r => y(r.min_prev)).attr('height', r => y(0) - y(r.min_prev)).attr('rx', 5)
+    .attr('fill', 'none').attr('stroke', 'var(--cds-chart-axis)').attr('stroke-width', 1.5).attr('stroke-dasharray', r => r.status === 'futura' ? '4 3' : null).on('mousemove', show).on('mouseleave', () => tip.hide());
+  svg.append('g').selectAll('rect').data(rows.filter(r => Number(r.min_feitos) > 0)).join('rect').attr('x', r => x(r.semana_n) + 3).attr('width', x.bandwidth() - 6).attr('y', r => y(r.min_feitos)).attr('height', r => y(0) - y(r.min_feitos)).attr('rx', 4).style('fill', RUN_C())
+    .on('mousemove', show).on('mouseleave', () => tip.hide());
+  svg.append('g').selectAll('text.v').data(rows.filter(r => r.status !== 'futura')).join('text').attr('x', r => x(r.semana_n) + x.bandwidth() / 2).attr('y', r => y(r.min_prev) - 6).attr('text-anchor', 'middle').style('fill', 'var(--color-fg)').style('font-size', 'var(--cds-font-size-caption)').style('font-weight', 600).text(r => r.min_feitos + '/' + r.min_prev);
+});
+dash.draw('ret-fc', (el) => {
+  const rows = TP.ready(el, 'retorno'); if (!rows) return;
+  const { W, H, svg } = TP.svg(el, 240, 'FC média de cada corrida do retorno'), m = { t: 22, r: 16, b: 40, l: 44 };
+  const x = d3.scalePoint(rows.map(r => r.id), [m.l + 30, W - m.r - 30]);
+  const fcs = rows.map(r => Number(r.fc_media)), y = d3.scaleLinear([Math.min(150, d3.min(fcs) - 5), Math.max(185, d3.max(fcs) + 5)], [H - m.b, m.t]);
+  TP.yGrid(svg, y, m, W, v => v + ' bpm');
+  svg.append('rect').attr('x', m.l).attr('width', W - m.l - m.r).attr('y', y.range()[1]).attr('height', y(LEVE) - y.range()[1]).style('fill', 'var(--cds-chart-status-critical)').style('fill-opacity', 0.06);
+  svg.append('line').attr('x1', m.l).attr('x2', W - m.r).attr('y1', y(LEVE)).attr('y2', y(LEVE)).attr('stroke', 'var(--cds-chart-status-critical)').attr('stroke-dasharray', '5 4');
+  svg.append('text').attr('x', W - m.r).attr('y', y(LEVE) - 6).attr('text-anchor', 'end').style('fill', 'var(--cds-text-secondary)').style('font-size', 'var(--cds-font-size-caption)').text('teto do leve: 168');
+  svg.append('path').datum(rows).attr('d', d3.line().x(r => x(r.id)).y(r => y(Number(r.fc_media)))).attr('fill', 'none').attr('stroke', 'var(--cds-chart-axis)').attr('stroke-width', 1.5);
+  const tip = TP.tip(el);
+  svg.append('g').selectAll('circle').data(rows).join('circle').attr('cx', r => x(r.id)).attr('cy', r => y(Number(r.fc_media))).attr('r', 7)
+    .style('fill', r => Number(r.fc_media) > LEVE ? 'var(--cds-chart-status-critical)' : RUN_C()).style('stroke', 'var(--color-panel)').attr('stroke-width', 2)
+    .on('mousemove', (e, r) => { const [px, py] = d3.pointer(e, el); tip.show([TP.fmtDia(r.data), Math.round(r.fc_media) + ' bpm de média · máx. ' + Math.round(r.fc_max), TP.n(r.min) + ' min a ' + TP.pace(r.pace) + '/km'], px, py); }).on('mouseleave', () => tip.hide());
+  svg.append('g').selectAll('text').data(rows).join('text').attr('x', r => x(r.id)).attr('y', r => y(Number(r.fc_media)) - 13).attr('text-anchor', 'middle').style('fill', 'var(--color-fg)').style('font-size', 'var(--cds-font-size-caption)').style('font-weight', 600).text(r => Math.round(r.fc_media));
+  svg.append('g').selectAll('text.d').data(rows).join('text').attr('x', r => x(r.id)).attr('y', H - 18).attr('text-anchor', 'middle').style('fill', 'var(--cds-text-secondary)').style('font-size', 'var(--cds-font-size-caption)').text(r => TP.DIA[new Date(r.data + 'T12:00:00Z').getUTCDay()] + ' ' + r.data.slice(8, 10) + '/' + r.data.slice(5, 7));
+});
+dash.draw('ret-cards', (el) => {
+  const d = dash.data('retorno'); if (d.status !== 'ok') { el.replaceChildren(); return; }
+  const frag = document.createDocumentFragment();
+  d.data.slice().reverse().forEach(r => {
+    const card = TP.el('div', 'run'), top = TP.el('div', 'rt');
+    top.append(TP.el('h3', null, TP.DIA[new Date(r.data + 'T12:00:00Z').getUTCDay()] + ', ' + r.data.slice(8, 10) + '/' + r.data.slice(5, 7)), TP.el('span', 'muted', 'semana ' + r.semana_n + ' · ' + r.local.toLowerCase()));
+    const meta = TP.el('div', 'rm');
+    [[TP.n(r.min) + ' min', 'previsto ' + r.alvo_min], [TP.pace(r.pace), 'min/km'], [TP.n(r.fc_media), 'bpm de média']].forEach(([v, l]) => { const box = TP.el('div'); box.append(TP.el('b', null, v), TP.el('span', null, l)); meta.appendChild(box); });
+    const chips = TP.el('div', 'chips');
+    chips.appendChild(TP.el('span', 'chip ' + (Number(r.fc_media) > LEVE ? 'bad' : 'ok'), Number(r.fc_media) > LEVE ? 'FC acima do leve' : 'FC no leve'));
+    chips.appendChild(TP.el('span', 'chip ' + (Number(r.pace) >= 7 ? 'ok' : 'warn'), Number(r.pace) >= 7 ? 'ritmo acima de 7:00' : 'ritmo abaixo de 7:00'));
+    chips.appendChild(TP.el('span', 'chip ' + (r.forca_antes === 'logo antes' ? 'bad' : 'ok'), r.forca_antes === 'logo antes' ? 'musculação logo antes' : 'sem musculação antes'));
+    card.append(top, meta, chips); frag.appendChild(card);
+  });
+  el.replaceChildren(frag);
+});
+dash.draw('tb-retsem', (tb) => { const rows = TP.tbody('retorno_semanas', tb); if (!rows) return;
+  const frag = document.createDocumentFragment();
+  rows.slice().reverse().forEach(r => { const tr = document.createElement('tr'); tr.dataset.key = r.semana;
+    [[r.periodo], [r.corridas], [r.min_corrida], [r.natacao], [d3.format(',')(Number(r.m_natacao)).replace(/,/g, '.') + ' m', 'hide-narrow'], [r.min_bike], [r.forca], [r.descanso]]
+      .forEach(([v, c]) => { const td = document.createElement('td'); td.textContent = v; if (c) td.className = c; tr.appendChild(td); }); frag.appendChild(tr); });
+  tb.replaceChildren(frag); });
+
+// ---- natação
+const timeAxis = (svg, x, H, m, W) => svg.append('g').attr('transform', `translate(0,${H - m.b})`).call(d3.axisBottom(x).ticks(Math.max(3, Math.floor(W / 90))).tickFormat(TP.utcMes).tickSize(0).tickPadding(8)).call(TP.axis);
+dash.draw('ritmo', (el) => {
+  const rows = TP.ready(el, 'natacao'); if (!rows) return;
+  const R = rows.filter(r => !TP.e(r.ritmo_s)).map(r => ({ ...r, dt: new Date(r.data + 'T12:00:00Z'), p: Number(r.ritmo_s) }));
+  const { W, H, svg } = TP.svg(el, 300, 'Ritmo por 100 m de cada sessão de natação'), m = { t: 12, r: 12, b: 26, l: 44 };
+  const x = d3.scaleUtc(d3.extent(R, r => r.dt), [m.l, W - m.r]).nice();
+  const y = d3.scaleLinear([d3.max(R, r => r.p) + 5, d3.min(R, r => r.p) - 5], [H - m.b, m.t]);
+  TP.yGrid(svg, y, m, W, TP.mmss); timeAxis(svg, x, H, m, W);
+  const tip = TP.tip(el);
+  svg.append('g').selectAll('circle').data(R).join('circle').attr('cx', r => x(r.dt)).attr('cy', r => y(r.p)).attr('r', 5)
+    .style('fill', r => r.local === 'Piscina' ? TP.col(0) : TP.col(5)).style('fill-opacity', 0.85).style('stroke', 'var(--color-panel)').attr('stroke-width', 1.5)
+    .on('mousemove', (e, r) => { const [px, py] = d3.pointer(e, el); tip.show([TP.fmtDia(r.data) + ' · ' + r.local, r.ritmo_100m + ' /100 m · ' + r.metros + ' m', 'Swolf ' + TP.n(r.swolf) + ' · FC ' + TP.n(r.fc_media)], px, py); })
+    .on('mouseleave', () => tip.hide());
+});
+dash.draw('tb-nat', (tb) => { const rows = TP.tbody('natacao', tb); if (!rows) return;
+  TP.rowsTo(tb, rows.slice().reverse(), r => [[r.id], [r.local], [r.metros], [r.ritmo_100m], [TP.n(r.swolf)], [TP.n(r.fc_media), 'hide-narrow'], [TP.dec(r.min_nadando), 'hide-narrow']]); });
+
+// ---- bike
+dash.draw('bike-fc', (el) => {
+  const rows = TP.ready(el, 'bike'); if (!rows) return;
+  const R = rows.filter(r => r.categoria === 'Treino' && !TP.e(r.fc_media) && Number(r.min) >= 15).map(r => ({ ...r, dt: new Date(r.data + 'T12:00:00Z'), fc: Number(r.fc_media) }));
+  const { W, H, svg } = TP.svg(el, 300, 'FC média de cada treino de bike'), m = { t: 12, r: 12, b: 26, l: 44 };
+  const x = d3.scaleUtc(d3.extent(R, r => r.dt), [m.l, W - m.r]).nice(), y = d3.scaleLinear([100, 180], [H - m.b, m.t]);
+  TP.yGrid(svg, y, m, W, v => v + ' bpm'); timeAxis(svg, x, H, m, W);
+  svg.append('line').attr('x1', m.l).attr('x2', W - m.r).attr('y1', y(150)).attr('y2', y(150)).attr('stroke', 'var(--cds-chart-reference)').attr('stroke-dasharray', '5 4');
+  const tip = TP.tip(el);
+  svg.append('g').selectAll('circle').data(R).join('circle').attr('cx', r => x(r.dt)).attr('cy', r => y(Math.max(100, Math.min(180, r.fc)))).attr('r', 5)
+    .style('fill', r => r.ambiente === 'Rua' ? TP.col(1) : TP.col(4)).style('fill-opacity', 0.85).style('stroke', 'var(--color-panel)').attr('stroke-width', 1.5)
+    .on('mousemove', (e, r) => { const [px, py] = d3.pointer(e, el); tip.show([TP.fmtDia(r.data) + ' · ' + r.ambiente, r.titulo, Math.round(r.fc) + ' bpm · ' + Math.round(r.min) + ' min' + (Number(r.km) ? ' · ' + TP.dec(r.km) + ' km' : '')], px, py); })
+    .on('mouseleave', () => tip.hide());
+});
+dash.draw('tb-bike', (tb) => { const rows = TP.tbody('bike', tb); if (!rows) return;
+  TP.rowsTo(tb, rows.filter(r => r.categoria === 'Treino').reverse(), r => [[r.id], [r.ambiente], [r.titulo, 'hide-narrow'], [Number(r.km) ? TP.dec(r.km) : '—'], [Math.round(r.min)], [TP.e(r.vel_kmh) ? '—' : TP.dec(r.vel_kmh), 'hide-narrow'], [TP.n(r.fc_media)]]); });
+
+// ---- corrida
+dash.draw('run-mes', (el) => { const rows = TP.ready(el, 'meses'); if (!rows) return;
+  TP.bars(el, rows, { label: 'Km de corrida por mês', x: r => r.mes, y: r => Number(r.km_corrida), xFmt: s => TP.fmtMes(s + '-01'), ticks: ks => ks.filter((s, i) => i % 3 === 0), color: r => r.mes === '2026-03' ? 'var(--cds-chart-status-critical)' : TP.col(2), tip: r => [TP.fmtMes(r.mes + '-01'), TP.dec(Number(r.km_corrida), 1) + ' km', Number(r.n_corridas) + ' corridas'] }); });
+dash.draw('carga', (el) => {
+  const rows = TP.ready(el, 'semanas'); if (!rows) return;
+  const R = rows.filter(r => r.semana >= '2025-08-01');
+  const c = TP.bars(el, R, { H: 280, pad: 0.2, label: 'Km de corrida por semana e média das 4 semanas anteriores', x: r => r.semana, y: r => Number(r.km_corrida), xFmt: TP.fmtMes, ticks: TP.weekTicks,
+    color: r => Number(r.razao_carga) > 1.5 && Number(r.km_corrida) > 5 ? 'var(--cds-chart-status-critical)' : 'var(--cds-chart-muted)',
+    tip: r => ['Semana até ' + TP.fmtDia(r.semana), TP.dec(Number(r.km_corrida), 1) + ' km', 'Média 4 sem. anteriores: ' + (TP.e(r.media_4sem) ? '—' : TP.dec(Number(r.media_4sem), 1) + ' km'), 'Razão: ' + (TP.e(r.razao_carga) ? '—' : TP.dec(Number(r.razao_carga), 2) + '×')] });
+  c.svg.append('path').datum(R).attr('d', d3.line().defined(r => !TP.e(r.media_4sem)).x(r => c.x(r.semana) + c.x.bandwidth() / 2).y(r => c.y(Number(r.media_4sem)))).attr('fill', 'none').attr('stroke', 'var(--cds-chart-reference)').attr('stroke-width', 2).attr('stroke-linejoin', 'round').attr('stroke-linecap', 'round');
+});
+dash.draw('scatter', (el) => {
+  const rows = TP.ready(el, 'corridas'); if (!rows) return;
+  const R = rows.filter(r => r.tipo === 'Rua' && r.dado_valido === 'sim' && Number(r.km) >= 3.5 && !TP.e(r.fc_media)).map(r => ({ id: r.id, t: r.titulo, p: Number(r.pace_min_km), fc: Number(r.fc_media), leve: r.leve === 'sim', km: Number(r.km) })).sort((a, b) => a.leve - b.leve);
+  const { W, H, svg } = TP.svg(el, 300, 'Pace e FC média das corridas de rua'), m = { t: 10, r: 12, b: 40, l: 48 };
+  const x = d3.scaleLinear([d3.max(R, r => r.p) + 0.1, d3.min(R, r => r.p) - 0.1], [m.l, W - m.r]), y = d3.scaleLinear([150, 200], [H - m.b, m.t]);
+  TP.yGrid(svg, y, m, W, v => v + ' bpm');
+  svg.append('g').attr('transform', `translate(0,${H - m.b})`).call(d3.axisBottom(x).ticks(Math.max(3, Math.floor(W / 90))).tickFormat(TP.pace).tickSize(0).tickPadding(8)).call(TP.axis);
+  svg.append('text').attr('x', W - m.r).attr('y', H - 4).attr('text-anchor', 'end').style('fill', 'var(--cds-text-secondary)').style('font-size', 'var(--cds-font-size-caption)').text('pace (min/km) → mais rápido');
+  svg.append('line').attr('x1', m.l).attr('x2', W - m.r).attr('y1', y(LEVE)).attr('y2', y(LEVE)).attr('stroke', 'var(--cds-chart-reference)').attr('stroke-dasharray', '5 4');
+  const tip = TP.tip(el);
+  svg.append('g').selectAll('circle').data(R).join('circle').attr('cx', r => x(r.p)).attr('cy', r => y(Math.max(150, Math.min(200, r.fc)))).attr('r', 4.5)
+    .style('fill', r => r.leve ? 'var(--cds-chart-status-critical)' : 'var(--cds-chart-muted)').style('fill-opacity', 0.8)
+    .on('mousemove', (e, r) => { const [px, py] = d3.pointer(e, el); tip.show([TP.fmtDia(r.id.slice(0, 10)), r.t, TP.pace(r.p) + ' /km · ' + r.fc + ' bpm · ' + TP.dec(r.km) + ' km'], px, py); })
+    .on('mouseleave', () => tip.hide());
+});
+window.TPS = { runKey: 'id', runDir: -1, allKey: 'id', allDir: -1 };
+const sorter = (key, dir, numeric) => (a, b) => { const va = numeric.includes(key) ? (TP.e(a[key]) ? -1 : Number(a[key])) : a[key], vb = numeric.includes(key) ? (TP.e(b[key]) ? -1 : Number(b[key])) : b[key]; return (va > vb ? 1 : va < vb ? -1 : 0) * dir; };
+dash.draw('tb-runs', (tb) => { const rows = TP.tbody('corridas', tb); if (!rows) return;
+  const inp = document.getElementById('q'), q = ((inp && inp.value) || '').toLowerCase();
+  TP.rowsTo(tb, rows.filter(r => !q || (r.id + ' ' + r.titulo + ' ' + r.fase).toLowerCase().includes(q)).sort(sorter(TPS.runKey, TPS.runDir, ['km', 'pace_min_km', 'fc_media', 'pct_fcmax'])),
+    r => [[r.id], [r.titulo], [TP.dec(r.km)], [TP.pace(r.pace_min_km), r.dado_valido === 'não' ? 'bad' : ''], [TP.n(r.fc_media)], [TP.e(r.pct_fcmax) ? '—' : Math.round(r.pct_fcmax) + '%', 'hide-narrow'], [r.fase, 'hide-narrow']]); });
+document.querySelectorAll('#q').forEach(i => i.addEventListener('input', () => dash.draw('tb-runs')));
+document.querySelectorAll('#tb-runs th').forEach(th => th.addEventListener('click', () => { const f = th.dataset.field; if (TPS.runKey === f) TPS.runDir = -TPS.runDir; else { TPS.runKey = f; TPS.runDir = 1; }
+  document.querySelectorAll('#tb-runs th').forEach(h => h.setAttribute('aria-sort', h.dataset.field === TPS.runKey ? (TPS.runDir > 0 ? 'ascending' : 'descending') : 'none')); dash.draw('tb-runs'); }));
+
+// ---- musculação
+dash.draw('forca', (el) => { const rows = TP.ready(el, 'semanas'); if (!rows) return;
+  TP.bars(el, rows, { H: 260, pad: 0.18, label: 'Sessões de musculação por semana', x: r => r.semana, y: r => Number(r.n_forca), ref: 2, xFmt: TP.fmtMes, ticks: TP.weekTicks, yFmt: d3.format('d'), color: TP.col(3), tip: r => ['Semana até ' + TP.fmtDia(r.semana), Number(r.n_forca) + ' sessões · ' + TP.dec(Number(r.h_forca), 1) + ' h'] }); });
+
+// ---- mês escolhido (tela Início)
+window.TPM = { mes: null };
+TP.MESNOME = ['janeiro','fevereiro','março','abril','maio','junho','julho','agosto','setembro','outubro','novembro','dezembro'];
+TP.mesInfo = () => {
+  const d = dash.data('dias'); if (d.status !== 'ok' || !d.data.length) return null;
+  const rows = d.data, ultimo = rows[rows.length - 1].data, meses = [...new Set(rows.map(r => r.data.slice(0, 7)))];
+  const mes = TPM.mes && meses.includes(TPM.mes) ? TPM.mes : meses[meses.length - 1];
+  const atual = mes === ultimo.slice(0, 7), [yy, mm] = mes.split('-').map(Number);
+  const fimDia = atual ? Number(ultimo.slice(8, 10)) : new Date(Date.UTC(yy, mm, 0)).getUTCDate();
+  const prev = mm === 1 ? (yy - 1) + '-12' : yy + '-' + String(mm - 1).padStart(2, '0');
+  const sum = (m, k, ate) => rows.filter(r => r.data.slice(0, 7) === m && Number(r.data.slice(8, 10)) <= ate).reduce((a, r) => a + (Number(r[k]) || 0), 0);
+  const tot = (m, ate) => ({ h: TP.MODS.reduce((a, [k]) => a + sum(m, k, ate), 0), n: sum(m, 'n', ate), km_nat: sum(m, 'km_nat', ate), km_bike: sum(m, 'km_bike', ate), km_run: sum(m, 'km_run', ate),
+    n_forca: sum(m, 'n_forca', ate), n_nat: sum(m, 'n_nat', ate), n_bike: sum(m, 'n_bike', ate), n_run: sum(m, 'n_run', ate), h_bike: sum(m, 'h_bike', ate), h_corrida: sum(m, 'h_corrida', ate),
+    dias: rows.filter(r => r.data.slice(0, 7) === m && Number(r.data.slice(8, 10)) <= ate).length });
+  return { rows, meses, mes, prev, atual, fimDia, nome: TP.MESNOME[mm - 1], nomePrev: TP.MESNOME[(mm + 10) % 12], cur: tot(mes, 31), base: tot(prev, fimDia), diasMes: new Date(Date.UTC(yy, mm, 0)).getUTCDate() };
+};
+TP.MESK = { h: ['h', 1], n: ['', 0], km_nat: ['km', 1], km_bike: ['km', 0], km_run: ['km', 1], n_forca: ['', 0], n_nat: ['', 0], n_bike: ['', 0], n_run: ['', 0], h_bike: ['h', 1], h_corrida: ['h', 1], dias: ['', 0] };
+const redrawMes = () => ['mes-opts', 'mes-stat', 'mes-delta', 'mes-nome', 'mes-dias'].forEach(n => dash.draw(n));
+dash.draw('mes-opts', (sel) => { const m = TP.mesInfo(); if (!m) return;
+  sel.replaceChildren(...m.meses.slice().reverse().map(k => { const o = document.createElement('option'); o.value = k; o.textContent = TP.MESNOME[Number(k.slice(5, 7)) - 1] + ' de ' + k.slice(0, 4); o.selected = k === m.mes; return o; })); });
+dash.draw('mes-nome', (el) => { const m = TP.mesInfo(); if (!m) return; el.textContent = el.dataset.f === 'prev' ? m.nomePrev : (el.dataset.f === 'periodo' ? (m.atual ? '1 a ' + m.fimDia + ' de ' + m.nome : m.nome + ' inteiro') : m.nome); });
+dash.draw('mes-stat', (el) => { const m = TP.mesInfo(); if (!m) { el.textContent = '—'; return; } el.classList.remove('dash-skeleton');
+  const k = el.dataset.k, [, dp] = TP.MESK[k]; el.textContent = TP.dec(Number(m.cur[k].toFixed(dp)), dp ? dp : null); });
+dash.draw('mes-delta', (el) => { const m = TP.mesInfo(); if (!m) { el.textContent = ''; return; }
+  const k = el.dataset.k, [u, dp] = TP.MESK[k], d = m.cur[k] - m.base[k];
+  el.className = 'chip ' + (Math.abs(d) < (dp ? 0.05 : 0.5) ? 'ok' : d > 0 ? 'ok' : 'warn');
+  el.textContent = (d > 0 ? '+' : d < 0 ? '−' : '±') + TP.dec(Number(Math.abs(d).toFixed(dp)), dp ? dp : null) + (u ? ' ' + u : '') + ' vs ' + m.nomePrev.slice(0, 3) + (m.atual ? ' (1–' + m.fimDia + ')' : ''); });
+dash.draw('mes-dias', (el) => {
+  const ok = TP.ready(el, 'dias'); if (!ok) return; const m = TP.mesInfo();
+  const [yy, mm] = m.mes.split('-').map(Number), by = Object.fromEntries(m.rows.filter(r => r.data.slice(0, 7) === m.mes).map(r => [Number(r.data.slice(8, 10)), r]));
+  const R = d3.range(1, m.diasMes + 1).map(d => Object.assign({ dia: d }, ...TP.MODS.map(([k]) => ({ [k]: by[d] ? Number(by[d][k]) || 0 : 0 }))));
+  const { W, H, svg } = TP.svg(el, 260, 'Horas de treino por dia em ' + m.nome), mg = { t: 12, r: 8, b: 24, l: 36 };
+  const st = d3.stack().keys(TP.MODS.map(k => k[0]))(R), x = d3.scaleBand(R.map(r => r.dia), [mg.l, W - mg.r]).padding(0.2);
+  const y = d3.scaleLinear([0, Math.max(1.5, d3.max(st.at(-1), s => s[1]) * 1.1)], [H - mg.b, mg.t]).nice();
+  TP.yGrid(svg, y, mg, W, v => v + 'h', 3);
+  const step = W < 500 ? 5 : W < 800 ? 3 : 1, hoje = m.atual ? m.fimDia : 99;
+  svg.append('g').attr('transform', `translate(0,${H - mg.b})`).call(d3.axisBottom(x).tickValues(R.map(r => r.dia).filter(d => d === 1 || d % step === 0)).tickSize(0).tickPadding(6)).call(TP.axis);
+  svg.append('g').selectAll('rect.f').data(R.filter(r => r.dia > hoje)).join('rect').attr('x', r => x(r.dia)).attr('width', x.bandwidth()).attr('y', y(y.domain()[1]) ).attr('height', H - mg.b - mg.t).attr('rx', 3).style('fill', 'var(--cds-chart-grid)').style('fill-opacity', 0.35);
+  const tip = TP.tip(el);
+  svg.append('g').selectAll('g').data(st).join('g').style('fill', (_, i) => TP.col(TP.MODS[i][2])).selectAll('rect').data(s => s).join('rect')
+    .attr('x', s => x(s.data.dia)).attr('width', x.bandwidth()).attr('y', s => y(s[1])).attr('height', s => Math.max(0, y(s[0]) - y(s[1]))).attr('rx', 2)
+    .on('mousemove', (e, s) => { const [px, py] = d3.pointer(e, el); const l = TP.MODS.filter(([k]) => s.data[k] > 0).map(([k, n]) => n + ': ' + Math.round(s.data[k] * 60) + ' min'); tip.show([TP.DIA[new Date(Date.UTC(yy, mm - 1, s.data.dia)).getUTCDay()] + ', ' + s.data.dia + '/' + String(mm).padStart(2, '0')].concat(l.length ? l : ['descanso']), px, py); })
+    .on('mouseleave', () => tip.hide());
+});
+document.querySelectorAll('#f-mes').forEach(s => s.addEventListener('change', () => { TPM.mes = s.value; redrawMes(); }));
+
+// ---- divisão de musculação (A, B, C, D)
+dash.draw('musc', (el) => {
+  const rows = TP.ready(el, 'musculacao'); if (!rows) return;
+  const DIA = { A: 'Segunda · noite', B: 'Terça · noite', C: 'Quinta · noite', D: 'Sexta · noite' };
+  const COR = { A: '#d08aa3', B: '#6fa8c4', C: '#a594d4', D: '#e0a45e' };
+  const CHIP = { ok: null, atencao: ['warn', 'atenção'], ajustar: ['bad', 'ajustar'], sugerido: ['ok', 'sugestão'] };
+  const frag = document.createDocumentFragment();
+  [...new Set(rows.map(r => r.treino))].forEach(t => {
+    const ex = rows.filter(r => r.treino === t).sort((a, b) => Number(a.ordem) - Number(b.ordem));
+    const card = TP.el('div', 'treino'); card.style.setProperty('--tc', COR[t] || '#7fb08e');
+    const th = TP.el('div', 'th'); th.append(TP.el('h3', null, 'Treino ' + t + ' · ' + ex[0].nome_treino), TP.el('span', 'dia', DIA[t] || ''));
+    const ol = TP.el('ol');
+    ex.forEach(r => {
+      const li = TP.el('li', r.status === 'sugerido' ? 'sugerido' : null); li.dataset.key = r.id;
+      const left = TP.el('div'); left.append(TP.el('div', 'ex', r.exercicio), TP.el('div', 'gr', r.grupo));
+      const kg = TP.e(r.carga_kg) ? '' : (Number(r.carga_kg) === 0 ? '' : ' × ' + TP.dec(Number(r.carga_kg)) + ' kg');
+      const cg = TP.el('div', 'cg', TP.e(r.reps) ? (r.status === 'sugerido' ? '—' : '') : (Number(r.reps) + (kg || ' reps')));
+      li.append(left, cg);
+      const c = CHIP[r.status];
+      if (c || !TP.e(r.nota)) { const nt = TP.el('div', 'nt'); if (c) { nt.append(TP.el('span', 'chip ' + c[0], c[1]), document.createTextNode(' ')); } if (!TP.e(r.nota)) nt.append(document.createTextNode(r.nota)); li.appendChild(nt); }
+      ol.appendChild(li);
+    });
+    card.append(th, ol); frag.appendChild(card);
+  });
+  el.replaceChildren(frag);
+});
+
+// ---- todos os treinos
+const allRows = () => { const d = dash.data('atividades'); if (d.status !== 'ok') return null;
+  const sel = document.getElementById('f-mod'), inp = document.getElementById('q-all');
+  const mod = sel ? sel.value : '', q = ((inp && inp.value) || '').toLowerCase();
+  return { total: d.data.length, rows: d.data.filter(r => (!mod || r.modalidade === mod) && (!q || (r.id + ' ' + r.titulo + ' ' + r.tipo).toLowerCase().includes(q))).sort(sorter(TPS.allKey, TPS.allDir, ['min', 'fc_media', 'fc_max', 'te'])) }; };
+dash.draw('tb-all', (tb) => { const a = allRows(); if (!a) { tb.replaceChildren(); return; }
+  TP.rowsTo(tb, a.rows, r => [[r.id], [r.modalidade], [r.titulo], [r.distancia || '—'], [TP.n(r.min)], [r.ritmo || '—'], [TP.n(r.fc_media)], [TP.n(r.fc_max), 'hide-narrow'], [TP.e(r.te) ? '—' : TP.dec(r.te), 'hide-narrow']]); });
+dash.draw('n-all', (el) => { const a = allRows(); el.textContent = a ? a.rows.length + ' de ' + a.total + ' atividades' : ''; });
+const redrawAll = () => { dash.draw('tb-all'); dash.draw('n-all'); };
+document.querySelectorAll('#f-mod').forEach(s => s.addEventListener('change', redrawAll));
+document.querySelectorAll('#q-all').forEach(i => i.addEventListener('input', redrawAll));
+document.querySelectorAll('#tb-all th').forEach(th => th.addEventListener('click', () => { const f = th.dataset.field; if (TPS.allKey === f) TPS.allDir = -TPS.allDir; else { TPS.allKey = f; TPS.allDir = f === 'id' ? -1 : 1; }
+  document.querySelectorAll('#tb-all th').forEach(h => h.setAttribute('aria-sort', h.dataset.field === TPS.allKey ? (TPS.allDir > 0 ? 'ascending' : 'descending') : 'none')); redrawAll(); }));
+
+// ---- início: minigráficos, medidor e últimos treinos
+dash.draw('mini-bars', (el) => {
+  const rows = TP.ready(el, 'semanas'); if (!rows) return;
+  const R = rows.slice(-12), W = 96, H = 44, bw = W / R.length;
+  const y = d3.scaleLinear([0, d3.max(R, TP.htot) || 1], [0, H - 2]);
+  const svg = d3.select(el).append('svg').attr('width', W).attr('height', H).attr('role', 'img').attr('aria-label', 'Horas nas últimas 12 semanas');
+  const tip = TP.tip(el);
+  svg.selectAll('rect').data(R).join('rect').attr('x', (_, i) => i * bw + 1.5).attr('width', bw - 3).attr('y', r => H - Math.max(2, y(TP.htot(r)))).attr('height', r => Math.max(2, y(TP.htot(r)))).attr('rx', 2.5)
+    .style('fill', (_, i) => i === R.length - 1 ? 'var(--sage)' : 'color-mix(in srgb, var(--sage) 32%, transparent)')
+    .on('mousemove', (e, r) => { const [px, py] = d3.pointer(e, el); tip.show(['Semana até ' + TP.fmtDia(r.semana), TP.dec(TP.htot(r), 1) + ' h'], px - 90, py); }).on('mouseleave', () => tip.hide());
+});
+dash.draw('mini-ret', (el) => {
+  const rows = TP.ready(el, 'retorno'); if (!rows) return;
+  const W = 96, H = 44, x = d3.scalePoint(rows.map(r => r.id), [6, W - 6]), y = d3.scaleLinear([0, d3.max(rows, r => Number(r.min)) * 1.2], [H - 4, 4]);
+  const svg = d3.select(el).append('svg').attr('width', W).attr('height', H).attr('role', 'img').attr('aria-label', 'Minutos de cada corrida do retorno');
+  svg.append('path').datum(rows).attr('d', d3.line().x(r => x(r.id)).y(r => y(Number(r.min))).curve(d3.curveMonotoneX)).attr('fill', 'none').attr('stroke', '#fff').attr('stroke-width', 2.5).attr('stroke-linecap', 'round');
+  svg.selectAll('circle').data(rows).join('circle').attr('cx', r => x(r.id)).attr('cy', r => y(Number(r.min))).attr('r', 3.5).attr('fill', '#fff');
+});
+dash.draw('gauge', (el) => {
+  const d = dash.data('indicadores'); if (d.status === 'loading') return; el.classList.remove('dash-skeleton'); el.replaceChildren();
+  if (d.status !== 'ok') { el.textContent = '—'; return; }
+  const get = k => { const r = d.data.find(r => r.chave === k); return r ? Number(r.valor) : 0; };
+  const p = Math.max(0, Math.min(1, get('ret_pct') / 100)), W = 220, H = 120, R = 92, r0 = 70;
+  const svg = d3.select(el).append('svg').attr('viewBox', `0 0 ${W} ${H}`).attr('width', '100%').attr('role', 'img').attr('aria-label', Math.round(p * 100) + '% dos minutos previstos');
+  const g = svg.append('g').attr('transform', `translate(${W / 2},${H - 8})`), arc = d3.arc().innerRadius(r0).outerRadius(R).cornerRadius(10);
+  g.append('path').attr('d', arc({ startAngle: -Math.PI / 2, endAngle: Math.PI / 2 })).style('fill', 'color-mix(in srgb, var(--sage) 14%, transparent)');
+  g.append('path').attr('d', arc({ startAngle: -Math.PI / 2, endAngle: -Math.PI / 2 + Math.PI * p })).style('fill', 'var(--sage)');
+  g.append('text').attr('text-anchor', 'middle').attr('y', -14).style('fill', 'var(--color-fg)').style('font-size', '30px').style('font-weight', 600).text(Math.round(p * 100) + '%');
+  g.append('text').attr('text-anchor', 'middle').attr('y', 4).style('fill', 'var(--cds-text-secondary)').style('font-size', '11px').text('do previsto');
+});
+dash.draw('ultimos', (el) => {
+  const d = dash.data('atividades'); if (d.status !== 'ok') { el.replaceChildren(); return; }
+  const frag = document.createDocumentFragment();
+  d.data.slice().sort((a, b) => String(b.id).localeCompare(String(a.id))).slice(0, 6).forEach(r => {
+    const row = TP.el('div', 'row'), bar = TP.el('span', 'bar'), mid = TP.el('div'), c = TP.MODC[r.modalidade];
+    bar.style.background = TP.col(c == null ? -1 : c);
+    const dt = String(r.data).slice(0, 10), dist = TP.e(r.distancia) ? '' : ' · ' + r.distancia;
+    mid.append(TP.el('b', null, r.titulo), TP.el('span', 'muted', TP.DIA[new Date(dt + 'T12:00:00Z').getUTCDay()] + ', ' + dt.slice(8, 10) + '/' + dt.slice(5, 7) + ' · ' + (r.modalidade === 'Força' ? 'Musculação' : r.modalidade) + dist));
+    row.append(bar, mid, TP.el('span', 'chip ok', TP.n(r.min) + ' min')); frag.appendChild(row);
+  });
+  el.replaceChildren(frag);
+});
+

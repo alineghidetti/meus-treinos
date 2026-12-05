@@ -1,0 +1,54 @@
+chave,valor,rotulo
+atividades,786,Atividades registradas
+horas,516,Horas totais de treino
+h_forca,253,Horas de força
+h_corrida,105,Horas de corrida
+h_bike,77,Horas de bike
+h_natacao,45,Horas de natação
+pct_forca,49,% das horas em força
+pct_natacao,9,% das horas em natação
+km_corrida,978,Km corridos
+km_bike,1178,Km pedalados (com distância registrada)
+km_natacao,91.7,Km nadados
+n_natacao,69,Sessões de natação
+n_bike,158,Pedais
+n_corridas,185,Corridas ≥1 km
+n_forca,280,Sessões de força
+forca_sem,2.5,Sessões de força por semana (média)
+pct_sem_forca2,74,% das semanas com ≥2 sessões de força
+ritmo_pisc_ini,2:07,"Ritmo mediano na piscina, mai–jul/2025"
+ritmo_pisc_atual,1:50,"Ritmo mediano na piscina, desde 20/09/2026"
+ritmo_pisc_melhor,1:39,Melhor ritmo na piscina
+swolf_ini,47.0,"Swolf mediano, mai–jul/2025"
+swolf_atual,38.0,"Swolf mediano, desde 20/09/2026"
+ritmo_mar,2:33,Ritmo mediano no mar
+fc_bike_treino,154,FC mediana nos treinos de bike desde 20/09
+n_multi,11,Sessões multiesporte
+pace_10k,5:39,Pace 10 km São Paulo set/25
+fcmax_obs,215,FC máxima registrada
+ret_corridas,4,Corridas no retorno
+ret_min,50,Minutos corridos no retorno
+ret_fc,169,FC média nas corridas do retorno
+ret_km,6.9,Km no retorno
+ultima_data,05/12/2026,Último treino nos dados
+pct_leve_acima_85,59,"% dos treinos ""leves"" acima de 85% FCmáx"
+fc_leve_med,180,FC mediana nos treinos leves
+nat_delta,−17 s,Ritmo na piscina: diferença entre mai–jul/25 e desde 20/09/26
+bike_h_30d,3.4,Horas de bike nos últimos 30 dias
+bike_n_30d,4,Pedais nos últimos 30 dias
+forca_30d,18,Sessões de força nos últimos 30 dias
+nat_30d,8,Natações nos últimos 30 dias
+nat_km_30d,7.1,Km nadados nos últimos 30 dias
+ret_semana,2,Semana atual do retorno
+ret_semana_feitas,2,Corridas feitas na semana atual
+ret_semana_prev,3,Corridas previstas na semana atual
+ret_alvo_atual,15,Minutos por corrida na semana atual
+ret_forca_antes,4,Corridas do retorno feitas logo depois da força
+ret_fc_acima,3,Corridas do retorno com FC média acima de 168
+h_30d,23.3,Horas de treino nos últimos 30 dias
+n_30d,34,Atividades nos últimos 30 dias
+h_sem_media,4.6,"Horas por semana, média desde out/2024"
+ret_pct,67,% dos minutos previstos até agora que foram feitos
+ret_feito,50,Minutos feitos até agora no retorno
+ret_prev,75,Minutos previstos até o fim desta semana
+ret_semana_fim,06/12,Último dia da semana atual do retorno

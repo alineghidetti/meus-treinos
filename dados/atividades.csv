@@ -1,0 +1,787 @@
+id,data,modalidade,tipo,titulo,distancia,min,ritmo,fc_media,fc_max,te
+2026-12-05 05:24,2026-12-05,Bike,Ciclismo,Pedalada matinal,"40,47 km",156.0,"20,6 km/h",149.0,180.0,
+2026-12-04 19:02,2026-12-04,Corrida,Corrida em esteira,Corrida ao entardecer,"2,14 km",15.0,7:01 /km,172.0,183.0,
+2026-12-04 18:05,2026-12-04,Força,Treino de força,Musculação ao entardecer,,55.0,,,,
+2026-12-04 12:15,2026-12-04,Natação,Natação em piscina,Completando o treino,200 m,5.0,2:01 /100 m,159.0,182.0,
+2026-12-04 11:30,2026-12-04,Natação,Natação em alto mar,Natação na hora do almoço,811 m,33.0,2:20 /100 m,126.0,167.0,
+2026-12-02 10:51,2026-12-02,Força,Treino de força,Força,,48.0,,119.0,161.0,1.2
+2026-12-01 18:25,2026-12-01,Força,Treino de força,Força,,48.0,,98.0,139.0,0.3
+2026-12-01 07:18,2026-12-01,Natação,Natação em piscina,Natação em piscina,1050 m,38.0,1:39 /100 m,108.0,149.0,0.6
+2026-11-30 17:36,2026-11-30,Corrida,Corrida em esteira,Corrida em esteira,"1,95 km",15.0,7:10 /km,172.0,187.0,3.0
+2026-11-30 16:43,2026-11-30,Força,Treino de força,Força,,52.0,,114.0,151.0,0.8
+2026-11-27 11:23,2026-11-27,Bike,Ciclismo em local fechado,Ciclismo em local fechado,,10.0,,127.0,149.0,1.7
+2026-11-27 10:16,2026-11-27,Força,Treino de força,Força,,60.0,,87.0,133.0,0.2
+2026-11-25 18:10,2026-11-25,Corrida,Corrida em esteira,Corrida em esteira,"1,42 km",10.0,6:51 /km,162.0,178.0,2.4
+2026-11-25 17:39,2026-11-25,Força,Treino de força,Força,,30.0,,106.0,143.0,0.4
+2026-11-24 18:35,2026-11-24,Bike,Ciclismo em local fechado,Ciclismo em local fechado,,21.0,,134.0,149.0,2.1
+2026-11-24 17:37,2026-11-24,Força,Treino de força,Força,,52.0,,88.0,115.0,0.2
+2026-11-23 20:06,2026-11-23,Corrida,Corrida em esteira,Corrida em esteira,"1,41 km",10.0,6:55 /km,169.0,181.0,2.6
+2026-11-23 19:30,2026-11-23,Força,Treino de força,Força,,32.0,,97.0,123.0,0.2
+2026-11-23 06:45,2026-11-23,Natação,Natação em piscina,Natação em piscina,1000 m,30.0,1:50 /100 m,120.0,172.0,2.0
+2026-11-22 12:53,2026-11-22,Natação,Natação em alto mar,Vitória Natação em alto mar,325 m,8.0,2:25 /100 m,126.0,142.0,0.9
+2026-11-20 10:47,2026-11-20,Força,Treino de força,Força,,62.0,,136.0,171.0,2.4
+2026-11-18 10:27,2026-11-18,Força,Treino de força,Força,,50.0,,113.0,160.0,1.0
+2026-11-17 11:17,2026-11-17,Natação,Natação em piscina,Natação em piscina,1000 m,41.0,2:01 /100 m,111.0,159.0,1.5
+2026-11-17 09:37,2026-11-17,Força,Treino de força,Força,,53.0,,104.0,155.0,0.9
+2026-11-16 11:49,2026-11-16,Natação,Natação em piscina,Natação em piscina,1300 m,41.0,2:05 /100 m,130.0,181.0,2.6
+2026-11-16 10:21,2026-11-16,Força,Treino de força,Força,,48.0,,114.0,168.0,1.7
+2026-11-13 11:46,2026-11-13,Força,Treino de força,Força,,41.0,,105.0,153.0,0.7
+2026-11-12 18:20,2026-11-12,Força,Treino de força,Força,,68.0,,115.0,161.0,1.3
+2026-11-10 10:13,2026-11-10,Força,Treino de força,Força,,41.0,,93.0,146.0,0.5
+2026-11-09 19:04,2026-11-09,Bike,Ciclismo em local fechado,Ciclismo em local fechado,,15.0,,149.0,159.0,2.5
+2026-11-09 18:09,2026-11-09,Força,Treino de força,Força,,52.0,,108.0,156.0,0.8
+2026-11-08 10:53,2026-11-08,Força,Treino de força,Força,,57.0,,94.0,125.0,0.2
+2026-11-06 12:13,2026-11-06,Natação,Natação em piscina,Natação em piscina,1400 m,54.0,1:48 /100 m,123.0,173.0,2.0
+2026-11-06 10:50,2026-11-06,Força,Treino de força,Força,,47.0,,117.0,169.0,1.3
+2026-11-05 05:43,2026-11-05,Bike,Ciclismo,Vitória - Ciclismo,"28,69 km",68.0,"25,4 km/h",165.0,186.0,4.6
+2026-11-03 18:17,2026-11-03,Força,Treino de força,Força,,64.0,,98.0,142.0,0.4
+2026-11-03 06:11,2026-11-03,Bike,Ciclismo,Serra - Ciclismo,"27,88 km",92.0,"18,2 km/h",151.0,176.0,3.8
+2026-10-30 12:00,2026-10-30,Natação,Natação em piscina,Natação em piscina,800 m,30.0,1:50 /100 m,115.0,168.0,1.4
+2026-10-30 10:45,2026-10-30,Força,Treino de força,Força,,41.0,,107.0,144.0,0.4
+2026-10-29 11:27,2026-10-29,Natação,Natação em piscina,Natação em piscina,1500 m,55.0,1:50 /100 m,117.0,184.0,2.2
+2026-10-26 18:10,2026-10-26,Força,Treino de força,Força,,45.0,,96.0,133.0,0.2
+2026-10-26 06:53,2026-10-26,Natação,Natação em piscina,Natação em piscina,2000 m,64.0,1:44 /100 m,135.0,179.0,2.8
+2026-10-23 10:32,2026-10-23,Força,Treino de força,Força,,58.0,,100.0,141.0,0.3
+2026-10-22 07:07,2026-10-22,Bike,Ciclismo em local fechado,Ciclismo Regenerativo,,75.0,,140.0,155.0,3.1
+2026-10-21 10:55,2026-10-21,Força,Treino de força,Força,,68.0,,116.0,170.0,2.0
+2026-10-20 10:20,2026-10-20,Natação,Natação em piscina,Natação em piscina,1650 m,54.0,1:53 /100 m,126.0,176.0,2.2
+2026-10-20 06:16,2026-10-20,Bike,Ciclismo em local fechado,Ciclismo,,58.0,,152.0,173.0,3.5
+2026-10-19 18:40,2026-10-19,Força,Treino de força,Força,,60.0,,104.0,147.0,0.3
+2026-10-19 10:26,2026-10-19,Natação,Natação em piscina,Natação em piscina,1250 m,43.0,1:46 /100 m,139.0,187.0,2.9
+2026-10-15 06:14,2026-10-15,Bike,Ciclismo,Vitória - Ciclismo Regenerativo,"15,91 km",38.0,"25,3 km/h",156.0,177.0,3.5
+2026-10-14 10:59,2026-10-14,Força,Treino de força,Força,,47.0,,102.0,140.0,0.5
+2026-10-13 17:58,2026-10-13,Força,Treino de força,Força,,57.0,,88.0,128.0,0.2
+2026-10-13 10:27,2026-10-13,Natação,Natação em piscina,Natação em piscina,1700 m,59.0,1:39 /100 m,135.0,181.0,2.7
+2026-10-10 06:52,2026-10-10,Bike,Ciclismo,Serra Ciclismo,"10,79 km",26.0,"25,1 km/h",163.0,176.0,3.4
+2026-10-10 06:10,2026-10-10,Bike,Ciclismo,Vitória Ciclismo,"8,03 km",21.0,"23,4 km/h",165.0,186.0,3.2
+2026-10-09 06:18,2026-10-09,Natação,Natação em alto mar,Vitória Natação em alto mar,727 m,18.0,2:26 /100 m,143.0,201.0,2.4
+2026-10-08 19:03,2026-10-08,Força,Treino de força,Força,,30.0,,105.0,146.0,0.5
+2026-10-08 06:11,2026-10-08,Bike,Ciclismo,Vitória - Ciclismo Regenerativo,"23,67 km",59.0,"24,2 km/h",164.0,179.0,4.3
+2026-10-07 06:39,2026-10-07,Natação,Natação em piscina,Natação em piscina,1425 m,54.0,1:40 /100 m,117.0,165.0,1.7
+2026-10-06 17:52,2026-10-06,Força,Treino de força,Força,,57.0,,92.0,137.0,0.2
+2026-10-06 06:30,2026-10-06,Bike,Ciclismo em local fechado,Ciclismo Bloco Força,,58.0,,144.0,169.0,3.2
+2026-10-05 19:33,2026-10-05,Força,Treino de força,Força,,42.0,,92.0,144.0,0.3
+2026-10-05 06:32,2026-10-05,Natação,Natação em piscina,Natação em piscina,1600 m,60.0,1:48 /100 m,134.0,180.0,2.9
+2026-10-02 11:01,2026-10-02,Força,Treino de força,Força,,63.0,,113.0,157.0,1.4
+2026-09-30 08:05,2026-09-30,Natação,Natação em piscina,Natação em piscina,1200 m,50.0,1:55 /100 m,118.0,172.0,2.0
+2026-09-29 19:04,2026-09-29,Força,Treino de força,Força,,47.0,,93.0,127.0,0.2
+2026-09-29 05:59,2026-09-29,Bike,Ciclismo,Vitória Ciclismo,"11,95 km",30.0,"23,6 km/h",158.0,175.0,3.3
+2026-09-29 05:48,2026-09-29,Bike,Ciclismo,Vitória Ciclismo,"2,18 km",8.0,"15,4 km/h",137.0,162.0,1.9
+2026-09-28 19:47,2026-09-28,Força,Treino de força,Força,,50.0,,89.0,126.0,0.2
+2026-09-28 06:08,2026-09-28,Natação,Natação em alto mar,Vitória Natação em alto mar,2016 m,56.0,2:47 /100 m,134.0,181.0,2.7
+2026-09-27 09:30,2026-09-27,Força,Treino de força,Força,,39.0,,96.0,141.0,0.3
+2026-09-25 12:09,2026-09-25,Natação,Natação em piscina,Natação em piscina,1175 m,39.0,1:58 /100 m,132.0,174.0,2.5
+2026-09-25 11:03,2026-09-25,Força,Treino de força,Força,,41.0,,104.0,154.0,0.5
+2026-09-23 07:10,2026-09-23,Natação,Natação em piscina,Natação em piscina,1425 m,40.0,2:02 /100 m,128.0,169.0,2.1
+2026-09-21 17:50,2026-09-21,Força,Treino de força,Força,,56.0,,110.0,158.0,1.0
+2026-09-20 16:59,2026-09-20,Corrida,Corrida,Vitória Corrida,"3,00 km",18.0,5:49 /km,178.0,195.0,3.1
+2026-09-19 11:24,2026-09-19,Força,Treino de força,Força,,77.0,,120.0,162.0,1.6
+2026-09-17 18:56,2026-09-17,Força,Treino de força,Força,,85.0,,101.0,158.0,0.7
+2026-09-17 07:19,2026-09-17,Corrida,Corrida em esteira,Corrida em esteira,"4,52 km",28.0,5:29 /km,171.0,189.0,3.5
+2026-09-16 19:37,2026-09-16,Força,Treino de força,Força,,61.0,,85.0,120.0,0.1
+2026-09-14 19:46,2026-09-14,Força,Treino de força,Força,,73.0,,97.0,146.0,0.3
+2026-09-13 06:42,2026-09-13,Corrida,Corrida,Vitória Corrida,"5,01 km",34.0,6:45 /km,166.0,185.0,3.2
+2026-09-11 17:48,2026-09-11,Força,Treino de força,Força,,58.0,,100.0,152.0,0.4
+2026-09-10 06:39,2026-09-10,Corrida,Corrida,Vitória - Corrida  qui 10/09,"4,64 km",31.0,6:37 /km,173.0,191.0,3.3
+2026-09-07 07:36,2026-09-07,Corrida,Corrida,Rio de Janeiro Corrida,"5,04 km",29.0,5:48 /km,180.0,192.0,3.7
+2026-09-04 18:06,2026-09-04,Outros,Subir escada,Subir escada,,21.0,,152.0,163.0,2.5
+2026-09-04 17:12,2026-09-04,Força,Treino de força,Força,,50.0,,101.0,155.0,0.5
+2026-09-03 20:50,2026-09-03,Outros,Subir escada,Subir escada,,21.0,,158.0,179.0,2.9
+2026-09-03 19:49,2026-09-03,Força,Treino de força,Força,,59.0,,83.0,157.0,0.2
+2026-09-02 10:42,2026-09-02,Outros,Subir escada,Subir escada,,16.0,,144.0,159.0,2.1
+2026-09-02 09:52,2026-09-02,Força,Treino de força,Força,,48.0,,89.0,136.0,0.2
+2026-08-31 18:50,2026-08-31,Outros,Subir escada,Subir escada,,38.0,,149.0,168.0,2.9
+2026-08-31 18:01,2026-08-31,Força,Treino de força,Força,,47.0,,101.0,151.0,0.6
+2026-08-29 06:35,2026-08-29,Corrida,Corrida,Vitória - Corrida Longa,"6,15 km",40.0,6:30 /km,175.0,194.0,3.5
+2026-08-28 11:03,2026-08-28,Outros,Subir escada,Subir escada,,4.0,,149.0,165.0,1.3
+2026-08-28 09:46,2026-08-28,Força,Treino de força,Força,,73.0,,118.0,168.0,1.6
+2026-08-27 07:15,2026-08-27,Corrida,Corrida,Vitória - Corrida Confortável,"5,53 km",35.0,6:20 /km,183.0,193.0,3.6
+2026-08-26 19:33,2026-08-26,Força,Treino de força,Força,,50.0,,99.0,146.0,0.3
+2026-08-25 07:12,2026-08-25,Corrida,Corrida,Vitória - Corrida Confortável,"3,83 km",23.0,5:46 /km,173.0,189.0,3.1
+2026-08-25 06:27,2026-08-25,Bike,Ciclismo em local fechado,Bike Z2,,31.0,,152.0,166.0,3.2
+2026-08-24 19:19,2026-08-24,Força,Treino de força,Força,,58.0,,101.0,148.0,0.6
+2026-08-24 07:14,2026-08-24,Outros,Cardiovascular,Cardiovascular,,45.0,,133.0,181.0,2.2
+2026-08-22 06:34,2026-08-22,Corrida,Corrida,Vitória - Corrida Confortável,"6,11 km",38.0,6:00 /km,177.0,199.0,3.8
+2026-08-20 20:21,2026-08-20,Corrida,Corrida,São Paulo Corrida,"5,22 km",41.0,7:13 /km,169.0,187.0,2.9
+2026-08-19 20:34,2026-08-19,Outros,Subir escada,Subir escada,,20.0,,163.0,174.0,3.0
+2026-08-19 19:45,2026-08-19,Força,Treino de força,Força,,46.0,,103.0,148.0,0.5
+2026-08-18 11:19,2026-08-18,Corrida,Corrida em esteira,Corrida Confortável,"4,50 km",29.0,3:07 /km,175.0,194.0,3.7
+2026-08-18 10:12,2026-08-18,Bike,Ciclismo em local fechado,Bike Z2,,55.0,,162.0,175.0,4.5
+2026-08-17 20:04,2026-08-17,Outros,Subir escada,Subir escada,,15.0,,157.0,174.0,2.6
+2026-08-17 19:12,2026-08-17,Força,Treino de força,Força,,51.0,,87.0,120.0,0.2
+2026-08-16 10:25,2026-08-16,Força,Treino de força,Força,,52.0,,113.0,163.0,1.1
+2026-08-15 07:27,2026-08-15,Corrida,Corrida,Vitória Corrida,"3,72 km",27.0,6:35 /km,184.0,196.0,3.8
+2026-08-14 07:10,2026-08-14,Natação,Natação em piscina,Natação em piscina,1400 m,48.0,2:08 /100 m,123.0,159.0,2.0
+2026-08-13 07:06,2026-08-13,Corrida,Corrida,Vitória Corrida,"4,01 km",24.0,6:05 /km,180.0,193.0,3.4
+2026-08-12 11:46,2026-08-12,Força,Treino de força,Força,,72.0,,89.0,133.0,0.3
+2026-08-11 07:12,2026-08-11,Corrida,Corrida em esteira,Corrida de Adaptação,"2,75 km",27.0,7:06 /km,145.0,183.0,2.6
+2026-08-10 19:49,2026-08-10,Força,Treino de força,Força,,71.0,,106.0,161.0,0.9
+2026-08-07 15:49,2026-08-07,Força,Treino de força,Força,,27.0,,120.0,158.0,1.2
+2026-08-06 19:58,2026-08-06,Força,Treino de força,Força,,51.0,,89.0,142.0,0.2
+2026-08-06 06:08,2026-08-06,Corrida,Corrida,Vitória - Corrida de Adaptação,"4,67 km",33.0,7:02 /km,163.0,199.0,3.4
+2026-08-05 18:38,2026-08-05,Força,Treino de força,Força,,65.0,,117.0,161.0,1.5
+2026-08-04 06:39,2026-08-04,Corrida,Corrida em esteira,Corrida de Adaptação,"5,52 km",41.0,6:51 /km,164.0,191.0,3.4
+2026-08-01 06:38,2026-08-01,Corrida,Corrida,Vitória Corrida,"3,03 km",18.0,5:56 /km,154.0,187.0,2.8
+2026-07-31 16:50,2026-07-31,Força,Treino de força,Força,,78.0,,119.0,160.0,1.6
+2026-07-30 06:09,2026-07-30,Corrida,Corrida,Vitória - Corrida de Adaptação,"4,79 km",36.0,7:22 /km,159.0,197.0,3.3
+2026-07-29 17:51,2026-07-29,Força,Treino de força,Força,,81.0,,103.0,168.0,0.8
+2026-07-28 06:58,2026-07-28,Corrida,Corrida,Vitória - Corrida de Adaptação,"4,24 km",32.0,7:25 /km,164.0,194.0,3.2
+2026-07-27 17:44,2026-07-27,Força,Treino de força,Força,,79.0,,115.0,168.0,2.0
+2026-07-27 06:17,2026-07-27,Natação,Natação em piscina,Natação em piscina,1200 m,41.0,2:09 /100 m,122.0,161.0,2.0
+2026-07-15 19:24,2026-07-15,Força,Treino de força,Força,,47.0,,81.0,127.0,0.2
+2026-07-15 06:16,2026-07-15,Natação,Natação em piscina,Natação em piscina,1100 m,37.0,1:57 /100 m,111.0,150.0,0.7
+2026-07-14 06:02,2026-07-14,Corrida,Corrida,Vitória - Run E2 25' = Treino Leve,"4,01 km",25.0,6:19 /km,176.0,196.0,3.4
+2026-07-13 19:14,2026-07-13,Força,Treino de força,Força,,49.0,,95.0,146.0,0.3
+2026-07-12 07:36,2026-07-12,Outros,Cardiovascular,Cardiovascular,,49.0,,129.0,172.0,2.3
+2026-07-12 06:22,2026-07-12,Corrida,Corrida,Vitória - Run E2 20' = Treino Leve,"3,27 km",20.0,6:03 /km,175.0,194.0,3.2
+2026-07-10 18:40,2026-07-10,Outros,Cardiovascular,Cardiovascular,,45.0,,158.0,189.0,3.5
+2026-07-09 18:49,2026-07-09,Força,Treino de força,Força,,51.0,,85.0,147.0,0.2
+2026-07-09 05:53,2026-07-09,Corrida,Corrida,Vitória Corrida,"4,01 km",25.0,6:16 /km,179.0,198.0,3.4
+2026-07-08 18:13,2026-07-08,Força,Treino de força,Força,,50.0,,104.0,151.0,0.6
+2026-07-07 06:22,2026-07-07,Corrida,Corrida,Vitória Corrida,"3,24 km",20.0,6:08 /km,179.0,197.0,3.2
+2026-07-03 18:09,2026-07-03,Outros,Subir escada,Subir escada,,11.0,,149.0,166.0,2.1
+2026-07-03 17:24,2026-07-03,Força,Treino de força,Força,,43.0,,95.0,145.0,0.4
+2026-07-03 06:11,2026-07-03,Natação,Natação em piscina,Natação em piscina,1300 m,46.0,2:04 /100 m,115.0,162.0,2.0
+2026-07-02 19:08,2026-07-02,Força,Treino de força,Força,,60.0,,97.0,144.0,0.4
+2026-07-02 05:50,2026-07-02,Corrida,Corrida em esteira,Corrida em esteira,"2,30 km",17.0,4:13 /km,152.0,199.0,2.5
+2026-06-30 19:08,2026-06-30,Força,Treino de força,Força,,61.0,,98.0,150.0,0.5
+2026-06-30 06:02,2026-06-30,Corrida,Corrida em esteira,Run E2 28' = Treino leve,"3,57 km",28.0,4:25 /km,146.0,185.0,2.8
+2026-06-29 18:41,2026-06-29,Força,Treino de força,Força,,65.0,,105.0,157.0,0.8
+2026-06-26 18:03,2026-06-26,Força,Treino de força,Força,,41.0,,113.0,173.0,2.1
+2026-06-25 20:27,2026-06-25,Corrida,Corrida em esteira,Run E2 30' = Treino leve,"3,65 km",30.0,4:17 /km,138.0,177.0,2.5
+2026-06-25 19:34,2026-06-25,Força,Treino de força,Força,,51.0,,97.0,159.0,0.5
+2026-06-24 16:16,2026-06-24,Força,Treino de força,Força,,58.0,,92.0,132.0,0.2
+2026-06-24 06:11,2026-06-24,Corrida,Corrida em esteira,Corrida em esteira,"3,13 km",28.0,4:12 /km,135.0,167.0,2.1
+2026-06-22 18:56,2026-06-22,Força,Treino de força,Força,,52.0,,108.0,153.0,0.8
+2026-06-18 06:12,2026-06-18,Natação,Natação em piscina,Natação em piscina,1300 m,45.0,1:56 /100 m,120.0,158.0,1.6
+2026-06-16 06:14,2026-06-16,Natação,Natação em piscina,Natação em piscina,1300 m,44.0,1:59 /100 m,117.0,178.0,1.4
+2026-06-15 06:13,2026-06-15,Natação,Natação em piscina,Natação em piscina,1200 m,45.0,1:59 /100 m,125.0,171.0,2.0
+2026-06-14 10:57,2026-06-14,Força,Treino de força,Força,,54.0,,86.0,126.0,0.2
+2026-06-12 06:31,2026-06-12,Bike,Ciclismo em local fechado,Bike W2 45` = Recovery,,45.0,,134.0,141.0,2.3
+2026-06-11 19:30,2026-06-11,Força,Treino de força,Força,,50.0,,99.0,154.0,0.5
+2026-06-11 05:50,2026-06-11,Bike,Ciclismo em local fechado,Bike W2 1h = Treino leve,,60.0,,154.0,163.0,3.8
+2026-06-09 19:30,2026-06-09,Outros,Subir escada,Subir escada,,16.0,,147.0,164.0,2.2
+2026-06-09 18:34,2026-06-09,Força,Treino de força,Força,,54.0,,90.0,129.0,0.2
+2026-06-09 06:08,2026-06-09,Bike,Ciclismo em local fechado,Bike W2 50` = Treino leve,"23,81 km",50.0,"28,5 km/h",151.0,161.0,3.4
+2026-06-08 19:07,2026-06-08,Força,Treino de força,Força,,27.0,,103.0,143.0,0.5
+2026-06-08 06:07,2026-06-08,Bike,Ciclismo em local fechado,Bike W2 45` = Treino leve,,45.0,,158.0,169.0,4.0
+2026-06-05 16:28,2026-06-05,Força,Treino de força,Força,,51.0,,96.0,148.0,0.4
+2026-06-03 18:28,2026-06-03,Força,Treino de força,Força,,61.0,,86.0,130.0,0.2
+2026-06-01 20:13,2026-06-01,Outros,Subir escada,Subir escada,,12.0,,151.0,168.0,2.1
+2026-06-01 19:04,2026-06-01,Força,Treino de força,Força,,67.0,,91.0,154.0,0.6
+2026-06-01 06:34,2026-06-01,Bike,Ciclismo em local fechado,Bike W2 40` = Treino leve no pla,,40.0,,149.0,160.0,3.3
+2026-05-30 12:32,2026-05-30,Outros,Subir escada,Subir escada,,12.0,,150.0,166.0,2.1
+2026-05-30 11:29,2026-05-30,Força,Treino de força,Força,,62.0,,87.0,125.0,0.2
+2026-05-29 21:00,2026-05-29,Outros,Subir escada,Subir escada,,21.0,,161.0,175.0,3.0
+2026-05-29 19:56,2026-05-29,Força,Treino de força,Força,,62.0,,104.0,161.0,0.8
+2026-05-29 06:21,2026-05-29,Bike,Ciclismo em local fechado,Bike W2 45` = Treino leve no pla,,45.0,,145.0,162.0,3.3
+2026-05-28 18:52,2026-05-28,Força,Treino de força,Força,,28.0,,86.0,115.0,0.1
+2026-05-26 18:15,2026-05-26,Força,Treino de força,Força,,63.0,,94.0,142.0,0.4
+2026-05-26 06:06,2026-05-26,Corrida,Corrida,Vitória - Run E2 20' = Treino Leve,"3,36 km",20.0,5:57 /km,170.0,186.0,3.3
+2026-05-25 19:38,2026-05-25,Corrida,Corrida em esteira,Corrida em esteira,"0,02 km",5.0,,112.0,138.0,0.2
+2026-05-25 18:36,2026-05-25,Força,Treino de força,Força,,58.0,,78.0,113.0,0.1
+2026-05-25 06:14,2026-05-25,Bike,Ciclismo em local fechado,Ciclismo em local fechado,,35.0,,144.0,155.0,3.1
+2026-05-24 10:59,2026-05-24,Força,Treino de força,Força,,50.0,,102.0,140.0,0.5
+2026-05-23 07:10,2026-05-23,Corrida,Corrida,Vitória Corrida,"0,18 km",1.0,5:22 /km,149.0,173.0,0.4
+2026-05-23 06:25,2026-05-23,Corrida,Corrida,Vitória - Run E2 25' = Treino Leve,"4,80 km",29.0,5:59 /km,177.0,192.0,3.8
+2026-05-22 17:38,2026-05-22,Força,Treino de força,Força,,68.0,,89.0,185.0,0.3
+2026-05-21 19:29,2026-05-21,Força,Treino de força,Força,,48.0,,93.0,156.0,0.4
+2026-05-21 05:42,2026-05-21,Corrida,Corrida,Vitória - Run E2 20' = Treino Leve,"3,23 km",20.0,6:12 /km,168.0,187.0,3.2
+2026-05-20 05:39,2026-05-20,Bike,Ciclismo em local fechado,Bike W2 35` = Treino leve no pla,,35.0,,148.0,159.0,3.2
+2026-05-19 18:04,2026-05-19,Outros,Subir escada,Subir escada,,30.0,,152.0,163.0,2.8
+2026-05-19 17:07,2026-05-19,Força,Treino de força,Força,,53.0,,85.0,126.0,0.1
+2026-05-19 06:26,2026-05-19,Corrida,Corrida,Vitória - Run E2 15' = Treino Leve,"3,06 km",19.0,6:02 /km,175.0,192.0,3.2
+2026-05-18 18:45,2026-05-18,Força,Treino de força,Força,,59.0,,95.0,132.0,0.3
+2026-05-09 07:11,2026-05-09,Corrida,Corrida,Vitória Corrida,"4,27 km",26.0,6:10 /km,179.0,189.0,3.6
+2026-05-08 17:09,2026-05-08,Outros,Cardiovascular,Cardiovascular,,60.0,,121.0,171.0,2.0
+2026-05-07 06:05,2026-05-07,Corrida,Corrida,Vitória - Run E2 20' = Treino Leve,"3,19 km",20.0,6:14 /km,175.0,192.0,3.2
+2026-05-05 18:05,2026-05-05,Outros,Cardiovascular,Cardiovascular,,57.0,,133.0,175.0,2.3
+2026-05-05 06:25,2026-05-05,Corrida,Corrida,Vitória - Run E2 15' = Treino Leve,"3,01 km",18.0,5:49 /km,173.0,187.0,3.2
+2026-05-04 17:41,2026-05-04,Força,Treino de força,Força,,22.0,,133.0,179.0,2.2
+2026-04-23 19:36,2026-04-23,Corrida,Corrida,Vitória Corrida,"5,01 km",30.0,5:54 /km,183.0,198.0,3.9
+2026-04-20 19:07,2026-04-20,Força,Treino de força,Força,,58.0,,113.0,164.0,1.4
+2026-04-19 07:58,2026-04-19,Corrida,Corrida,Vitória - Run E2 35' = Treino leve,"5,50 km",35.0,6:25 /km,180.0,201.0,3.9
+2026-04-17 16:36,2026-04-17,Força,Treino de força,Força,,68.0,,96.0,134.0,0.3
+2026-04-17 06:01,2026-04-17,Bike,Ciclismo,Vitória - Bike W2 35` = Treino leve no pla,"14,27 km",36.0,"23,9 km/h",140.0,171.0,2.7
+2026-04-16 05:55,2026-04-16,Corrida,Corrida,Vitória - Run E2 30' = Treino leve,"4,56 km",30.0,6:35 /km,165.0,194.0,3.4
+2026-04-15 19:38,2026-04-15,Força,Treino de força,Força,,59.0,,91.0,144.0,0.3
+2026-04-15 05:48,2026-04-15,Bike,Ciclismo,Vitória - Bike W2 30` = Treino leve no pla,"12,64 km",30.0,"25,2 km/h",149.0,161.0,3.0
+2026-04-14 05:47,2026-04-14,Corrida,Corrida,Vitória - Run E2 25' = Treino leve,"3,44 km",23.0,6:42 /km,167.0,191.0,3.1
+2026-04-13 10:53,2026-04-13,Força,Treino de força,Força,,64.0,,123.0,169.0,2.0
+2026-04-09 19:52,2026-04-09,Força,Treino de força,Força,,57.0,,98.0,142.0,0.4
+2026-04-09 05:19,2026-04-09,Corrida,Corrida,Vitória Corrida,"3,02 km",18.0,6:02 /km,181.0,195.0,3.3
+2026-04-08 19:02,2026-04-08,Força,Treino de força,Força,,28.0,,88.0,136.0,0.2
+2026-04-07 20:09,2026-04-07,Bike,Ciclismo em local fechado,Ciclismo em local fechado,,5.0,,128.0,147.0,0.8
+2026-04-07 19:01,2026-04-07,Força,Treino de força,Força,,63.0,,98.0,158.0,0.5
+2026-04-07 05:33,2026-04-07,Corrida,Corrida,Vitória - Run E2 21' = Treino leve,"2,87 km",26.0,9:09 /km,130.0,160.0,2.0
+2026-04-06 19:55,2026-04-06,Força,Treino de força,Força,,67.0,,117.0,167.0,1.7
+2026-04-06 18:43,2026-04-06,Corrida,Corrida em esteira,Corrida em esteira,"0,95 km",6.0,5:48 /km,164.0,180.0,2.0
+2026-04-06 18:13,2026-04-06,Força,Treino de força,Força,,28.0,,87.0,127.0,0.2
+2026-04-04 06:42,2026-04-04,Outros,Trilha,Serra Trilha,"13,51 km",479.0,,120.0,185.0,3.5
+2026-03-31 05:15,2026-03-31,Corrida,Corrida,Vitória - Run E2 21' = Treino leve,"3,37 km",24.0,7:01 /km,168.0,187.0,3.0
+2026-03-30 19:22,2026-03-30,Força,Treino de força,Força,,57.0,,106.0,158.0,0.7
+2026-03-30 14:32,2026-03-30,Força,Treino de força,Força,,11.0,,90.0,147.0,0.2
+2026-03-29 06:00,2026-03-29,Corrida,Corrida,Vitória - Run E2 18' = Treino leve,"2,76 km",21.0,7:23 /km,163.0,187.0,2.7
+2026-03-28 11:56,2026-03-28,Força,Treino de força,Força,,49.0,,123.0,165.0,1.6
+2026-03-26 19:06,2026-03-26,Força,Treino de força,Força,,74.0,,102.0,154.0,0.5
+2026-03-26 14:25,2026-03-26,Força,Treino de força,Força,,18.0,,82.0,126.0,0.1
+2026-03-25 19:32,2026-03-25,Força,Treino de força,Força,,57.0,,99.0,146.0,0.4
+2026-03-24 14:23,2026-03-24,Força,Treino de força,Força,,37.0,,85.0,119.0,0.1
+2026-03-23 19:37,2026-03-23,Força,Treino de força,Força,,43.0,,123.0,172.0,1.7
+2026-03-23 19:17,2026-03-23,Corrida,Corrida em esteira,Corrida em esteira,"1,67 km",10.0,5:53 /km,174.0,186.0,2.5
+2026-03-23 19:05,2026-03-23,Força,Treino de força,Força,,9.0,,99.0,130.0,0.1
+2026-03-18 19:16,2026-03-18,Bike,Ciclismo em local fechado,Ciclismo em local fechado,,30.0,,133.0,150.0,2.0
+2026-03-18 18:15,2026-03-18,Força,Treino de força,Força,,57.0,,93.0,141.0,0.3
+2026-03-18 14:17,2026-03-18,Força,Treino de força,Força,,18.0,,99.0,140.0,0.2
+2026-03-17 19:42,2026-03-17,Bike,Ciclismo em local fechado,Ciclismo em local fechado,,15.0,,157.0,168.0,2.6
+2026-03-17 18:40,2026-03-17,Força,Treino de força,Força,,60.0,,120.0,162.0,1.5
+2026-03-14 11:36,2026-03-14,Bike,Ciclismo em local fechado,Ciclismo em local fechado,,60.0,,141.0,153.0,2.8
+2026-03-14 10:22,2026-03-14,Força,Treino de força,Força,,71.0,,103.0,163.0,0.9
+2026-03-12 19:24,2026-03-12,Bike,Ciclismo em local fechado,Ciclismo em local fechado,,33.0,,136.0,152.0,2.3
+2026-03-12 18:16,2026-03-12,Força,Treino de força,Força,,64.0,,116.0,166.0,1.4
+2026-03-10 17:12,2026-03-10,Força,Treino de força,Força,,54.0,,82.0,120.0,0.1
+2026-03-10 05:16,2026-03-10,Corrida,Corrida,Vitória - Leve,"7,14 km",44.0,6:08 /km,167.0,192.0,3.9
+2026-03-09 16:27,2026-03-09,Força,Treino de força,Força,,56.0,,111.0,159.0,1.0
+2026-03-07 06:15,2026-03-07,Corrida,Corrida,Vitória - Leve/Moderado,"10,19 km",62.0,6:02 /km,186.0,202.0,5.0
+2026-03-06 17:37,2026-03-06,Bike,Ciclismo em local fechado,Ciclismo em local fechado,,20.0,,119.0,131.0,0.9
+2026-03-06 16:30,2026-03-06,Força,Treino de força,Força,,63.0,,105.0,148.0,0.6
+2026-03-05 05:41,2026-03-05,Corrida,Corrida,Vitória - Leve/Moderado,"5,51 km",32.0,5:45 /km,181.0,196.0,4.0
+2026-03-04 15:51,2026-03-04,Força,Treino de força,Força,,56.0,,123.0,168.0,2.0
+2026-03-03 05:53,2026-03-03,Corrida,Corrida,Vitória Corrida,"3,01 km",15.0,5:05 /km,185.0,199.0,3.3
+2026-03-03 05:27,2026-03-03,Corrida,Corrida,Vitória Corrida,"2,00 km",14.0,6:53 /km,157.0,170.0,2.4
+2026-03-02 15:32,2026-03-02,Força,Treino de força,Força,,77.0,,85.0,131.0,0.2
+2026-03-02 06:56,2026-03-02,Corrida,Corrida,Recuperação,,0.0,,,,0.0
+2026-03-02 06:54,2026-03-02,Corrida,Corrida,Corrida,,0.0,,67.0,91.0,0.0
+2026-03-01 06:24,2026-03-01,Corrida,Corrida,Vitória - Fartlek 2'/2' (moderado),"5,39 km",32.0,5:57 /km,177.0,192.0,3.9
+2026-02-28 11:17,2026-02-28,Bike,Ciclismo em local fechado,Ciclismo em local fechado,,23.0,,112.0,123.0,0.8
+2026-02-28 10:10,2026-02-28,Força,Treino de força,Força,,64.0,,116.0,164.0,1.2
+2026-02-27 15:54,2026-02-27,Força,Treino de força,Força,,53.0,,107.0,150.0,0.7
+2026-02-27 05:24,2026-02-27,Corrida,Corrida,Vitória - 5km leve,"5,01 km",31.0,6:16 /km,173.0,195.0,3.6
+2026-02-26 16:37,2026-02-26,Força,Treino de força,Força,,60.0,,121.0,166.0,1.6
+2026-02-25 05:19,2026-02-25,Corrida,Corrida,Vitória - Run Workout,"5,42 km",34.0,6:19 /km,178.0,194.0,3.8
+2026-02-24 20:33,2026-02-24,Outros,Cardiovascular,Cardiovascular,,64.0,,97.0,156.0,0.6
+2026-02-23 18:07,2026-02-23,Força,Treino de força,Força,,51.0,,123.0,169.0,2.0
+2026-02-21 05:54,2026-02-21,Corrida,Corrida,Vitória - 6km Moderado,"6,01 km",37.0,6:07 /km,185.0,202.0,4.3
+2026-02-20 18:04,2026-02-20,Bike,Ciclismo em local fechado,Ciclismo em local fechado,,20.0,,125.0,174.0,2.0
+2026-02-20 16:59,2026-02-20,Força,Treino de força,Força,,62.0,,101.0,135.0,0.3
+2026-02-19 05:32,2026-02-19,Corrida,Corrida,Vitória - 5km leve,"5,01 km",32.0,6:21 /km,186.0,201.0,3.8
+2026-02-18 16:16,2026-02-18,Bike,Ciclismo em local fechado,Ciclismo em local fechado,,20.0,,149.0,157.0,2.8
+2026-02-18 15:26,2026-02-18,Força,Treino de força,Força,,47.0,,132.0,181.0,2.1
+2026-02-13 16:00,2026-02-13,Força,Treino de força,Força,,44.0,,121.0,168.0,1.8
+2026-02-11 09:44,2026-02-11,Força,Treino de força,Força,,39.0,,135.0,174.0,2.1
+2026-02-09 17:15,2026-02-09,Força,Treino de força,Força,,52.0,,133.0,173.0,2.2
+2026-02-07 10:33,2026-02-07,Força,Treino de força,Força,,41.0,,128.0,170.0,2.0
+2026-02-02 19:29,2026-02-02,Força,Treino de força,Força,,51.0,,105.0,157.0,0.4
+2026-01-30 14:45,2026-01-30,Força,Treino de força,Força,,52.0,,108.0,159.0,1.0
+2026-01-29 05:15,2026-01-29,Corrida,Corrida,Vitória - Run E2 40' = Treino leve,"6,44 km",40.0,6:13 /km,171.0,190.0,3.8
+2026-01-27 16:49,2026-01-27,Força,Treino de força,Força,,54.0,,89.0,152.0,0.4
+2026-01-27 05:17,2026-01-27,Corrida,Corrida,Vitória - Run E2 35' = Treino leve,"5,63 km",35.0,6:13 /km,171.0,186.0,3.7
+2026-01-26 17:45,2026-01-26,Força,Treino de força,Força,,37.0,,97.0,162.0,0.7
+2026-01-25 06:15,2026-01-25,Corrida,Corrida,Vitória Corrida,"6,57 km",40.0,6:05 /km,180.0,194.0,4.1
+2026-01-23 17:04,2026-01-23,Força,Treino de força,Força,,35.0,,107.0,149.0,0.4
+2026-01-22 17:23,2026-01-22,Força,Treino de força,Força,,56.0,,109.0,155.0,0.9
+2026-01-22 05:36,2026-01-22,Corrida,Corrida,Vitória - Run E2 35' = Treino leve,"5,62 km",35.0,6:13 /km,179.0,195.0,3.9
+2026-01-20 17:00,2026-01-20,Força,Treino de força,Força,,50.0,,120.0,159.0,1.4
+2026-01-20 05:35,2026-01-20,Corrida,Corrida,Vitória - Run E2 30' = Treino leve,"5,01 km",32.0,6:17 /km,181.0,194.0,3.7
+2026-01-17 06:12,2026-01-17,Corrida,Corrida,Vitória - Run E2 35' = Treino leve,"5,83 km",36.0,6:08 /km,181.0,199.0,4.2
+2026-01-15 18:03,2026-01-15,Corrida,Corrida,Vitória - Run E2 30' = Treino leve,"5,06 km",31.0,6:05 /km,181.0,199.0,3.9
+2026-01-14 12:45,2026-01-14,Bike,Ciclismo em local fechado,Ciclismo em local fechado,,10.0,,141.0,159.0,2.2
+2026-01-14 12:00,2026-01-14,Força,Treino de força,Força,,43.0,,110.0,171.0,1.4
+2026-01-13 16:51,2026-01-13,Força,Treino de força,Força,,63.0,,86.0,142.0,0.2
+2026-01-13 06:20,2026-01-13,Corrida,Corrida,Vitória Corrida,"4,08 km",25.0,6:07 /km,178.0,195.0,3.5
+2026-01-12 10:58,2026-01-12,Força,Treino de força,Força,,65.0,,123.0,169.0,2.1
+2026-01-09 17:25,2026-01-09,Força,Treino de força,Força,,55.0,,106.0,165.0,1.1
+2026-01-08 11:16,2026-01-08,Força,Treino de força,Força,,60.0,,128.0,165.0,2.1
+2026-01-08 06:17,2026-01-08,Corrida,Corrida,Vitória - Run E2 30' = Treino leve,"5,01 km",31.0,6:07 /km,188.0,201.0,4.0
+2026-01-07 12:15,2026-01-07,Outros,Subir escada,Subir escada,,10.0,,165.0,178.0,2.4
+2026-01-07 11:17,2026-01-07,Força,Treino de força,Força,,53.0,,135.0,175.0,2.4
+2026-01-05 11:29,2026-01-05,Força,Treino de força,Força,,63.0,,109.0,158.0,1.7
+2025-12-28 09:10,2025-12-28,Natação,Natação em alto mar,Marataízes Natação em alto mar,323 m,10.0,2:58 /100 m,140.0,161.0,2.0
+2025-12-26 14:53,2025-12-26,Outros,Trilha,Vargem Alta Trilha,"3,14 km",94.0,,111.0,171.0,1.5
+2025-12-18 14:50,2025-12-18,Corrida,Corrida em esteira,Corrida em esteira,"5,67 km",35.0,5:37 /km,177.0,191.0,3.8
+2025-12-18 13:55,2025-12-18,Força,Treino de força,Força,,52.0,,108.0,165.0,0.7
+2025-12-16 06:20,2025-12-16,Corrida,Corrida,Vitória - Run E2 30' = Treino leve,"5,05 km",31.0,6:02 /km,186.0,200.0,3.6
+2025-12-15 16:58,2025-12-15,Força,Treino de força,Força,,59.0,,121.0,168.0,1.9
+2025-12-11 19:47,2025-12-11,Corrida,Corrida,Vitória - Run E2 30' = Treino leve,"5,02 km",31.0,6:08 /km,188.0,203.0,3.6
+2025-12-09 20:22,2025-12-09,Força,Treino de força,Força,,46.0,,96.0,134.0,0.2
+2025-12-09 06:06,2025-12-09,Corrida,Corrida,Vitória - Run E2 25' = Treino leve,"4,29 km",26.0,5:56 /km,185.0,202.0,3.5
+2025-12-08 11:19,2025-12-08,Força,Treino de força,Força,,77.0,,107.0,163.0,1.2
+2025-12-04 11:14,2025-12-04,Força,Treino de força,Força,,37.0,,110.0,155.0,0.8
+2025-12-03 11:49,2025-12-03,Bike,Ciclismo em local fechado,Ciclismo em local fechado,,10.0,,118.0,129.0,0.5
+2025-12-03 10:54,2025-12-03,Força,Treino de força,Força,,52.0,,94.0,136.0,0.2
+2025-12-02 16:47,2025-12-02,Força,Treino de força,Força,,54.0,,96.0,150.0,0.4
+2025-11-30 07:27,2025-11-30,Multiesporte,Multiesporte,Vila Velha Multiesporte,"26,95 km",100.0,"16,2 km/h",,202.0,5.0
+2025-11-28 11:23,2025-11-28,Natação,Natação em piscina,Natação em piscina,1400 m,42.0,1:57 /100 m,129.0,165.0,2.1
+2025-11-27 06:10,2025-11-27,Corrida,Corrida,Vitória - Run E3 34' = Estimulos em ritmo,"6,02 km",36.0,5:58 /km,183.0,199.0,3.8
+2025-11-25 06:53,2025-11-25,Corrida,Corrida,Vitória - Run E2 22' = Estimulos curtos,"3,56 km",21.0,5:52 /km,188.0,201.0,3.4
+2025-11-25 06:07,2025-11-25,Bike,Ciclismo em local fechado,Zwift - Bike W3 42  = Treino em ritmo de prova on Tick Tock in Watopia,"18,84 km",32.0,"26,6 km/h",153.0,175.0,3.0
+2025-11-24 11:44,2025-11-24,Natação,Natação em piscina,Natação em piscina,2250 m,63.0,2:01 /100 m,138.0,175.0,2.9
+2025-11-22 06:30,2025-11-22,Corrida,Corrida,Vitória - Run E3 20'= Potência aeróbia,"3,78 km",20.0,5:18 /km,186.0,199.0,3.4
+2025-11-22 05:46,2025-11-22,Bike,Ciclismo em local fechado,Zwift - Bike W3 1h = Tempo contnuo com retomadas on Tempus Fugit in Wa,"14,67 km",30.0,"29,2 km/h",147.0,170.0,2.8
+2025-11-18 07:03,2025-11-18,Corrida,Corrida,Vitória Corrida,"1,03 km",6.0,5:50 /km,184.0,194.0,2.1
+2025-11-18 06:25,2025-11-18,Corrida,Corrida,Vitória - Run E4 43' = Fartlek Progressivo,"4,83 km",28.0,5:46 /km,179.0,197.0,3.4
+2025-11-17 08:33,2025-11-17,Bike,Ciclismo em local fechado,Zwift - Bike W4 51  = Retomadas curtas (acelerao) on Tick Tock in Wato,"25,49 km",51.0,"29,4 km/h",156.0,174.0,3.6
+2025-11-15 07:27,2025-11-15,Multiesporte,Multiesporte,Vitória Multiesporte,"3,11 km",20.0,"9,3 km/h",,189.0,2.6
+2025-11-15 06:17,2025-11-15,Multiesporte,Multiesporte,Vitória Multiesporte,"2,89 km",26.0,"6,6 km/h",,202.0,3.2
+2025-11-14 11:18,2025-11-14,Natação,Natação em piscina,Natação em piscina,2600 m,84.0,1:51 /100 m,136.0,179.0,2.7
+2025-11-13 06:52,2025-11-13,Bike,Ciclismo em local fechado,Zwift - Bike W4 54  = Retomadas curtas (acelerao) on Tick Tock in Wato,"25,92 km",54.0,"28,5 km/h",162.0,178.0,4.0
+2025-11-10 11:03,2025-11-10,Outros,Subir escada,Subir escada,,15.0,,162.0,181.0,2.5
+2025-11-10 10:08,2025-11-10,Força,Treino de força,Força,,49.0,,97.0,155.0,0.4
+2025-11-08 06:41,2025-11-08,Corrida,Corrida,Vitória - Run E3 15'= Potência aeróbia,"2,80 km",15.0,5:21 /km,181.0,194.0,3.0
+2025-11-08 05:35,2025-11-08,Bike,Ciclismo em local fechado,Zwift - Bike W3 50 = Tempo contnuo com retomadas on Tick Tock in Watop,"25,04 km",50.0,"29,6 km/h",153.0,166.0,3.3
+2025-11-07 06:35,2025-11-07,Corrida,Corrida,Vitória - Run E3 37' = Fartlek (6/2/2),"6,20 km",37.0,6:01 /km,177.0,198.0,3.7
+2025-11-06 16:48,2025-11-06,Bike,Ciclismo em local fechado,Zwift - Bike W2 45` = Treino leve no plano on Volcano Flat in Watopia,"21,85 km",45.0,"28,8 km/h",157.0,169.0,3.5
+2025-11-06 14:50,2025-11-06,Natação,Natação em piscina,Natação piscina,2175 m,89.0,1:57 /100 m,125.0,177.0,2.3
+2025-11-05 11:09,2025-11-05,Natação,Natação em piscina,Natação piscina,2100 m,47.0,1:41 /100 m,147.0,174.0,2.8
+2025-11-04 06:51,2025-11-04,Bike,Ciclismo em local fechado,Zwift - Bike W5 42  = Microintervalos VO on Tick Tock in Watopia,"20,93 km",42.0,"29,4 km/h",158.0,175.0,3.7
+2025-11-03 18:33,2025-11-03,Outros,Subir escada,Stepper,,20.0,,169.0,184.0,3.0
+2025-11-03 17:31,2025-11-03,Força,Treino de força,Força,,52.0,,113.0,167.0,1.3
+2025-11-01 11:54,2025-11-01,Bike,Ciclismo em local fechado,Zwift - Bike W2 1h 30  = Endurance on Tick Tock in Watopia,"45,98 km",90.0,"30,3 km/h",169.0,184.0,5.0
+2025-10-30 05:54,2025-10-30,Corrida,Corrida,Vitória - Run E2 45' = Treino leve,"5,27 km",32.0,5:58 /km,185.0,199.0,3.7
+2025-10-29 10:00,2025-10-29,Outros,Subir escada,Stepper,,10.0,,164.0,176.0,2.3
+2025-10-29 09:12,2025-10-29,Força,Treino de força,Força,,47.0,,110.0,169.0,1.4
+2025-10-28 07:15,2025-10-28,Bike,Ciclismo em local fechado,Zwift - Bike W3 55  = Big gear on Beach Island Loop in Watopia,"23,13 km",55.0,"26,4 km/h",156.0,175.0,3.7
+2025-10-21 06:49,2025-10-21,Bike,Ciclismo em local fechado,Zwift - Bike W2 40` = Treino leve no plano on Tick Tock in Watopia,"18,62 km",40.0,"27,4 km/h",152.0,166.0,3.3
+2025-10-20 18:08,2025-10-20,Força,Treino de força,Força,,43.0,,122.0,170.0,1.9
+2025-10-19 06:55,2025-10-19,Corrida,Corrida,Vitória - Run E2 40' = Treino leve,"6,76 km",40.0,5:55 /km,182.0,198.0,3.8
+2025-10-18 18:23,2025-10-18,Bike,Ciclismo em local fechado,Zwift - Bike W2 1h 20  = Treino leve no plano on Tick Tock in Watopia,"35,10 km",80.0,"26,2 km/h",143.0,164.0,3.2
+2025-10-17 12:57,2025-10-17,Natação,Natação em piscina,Natação piscina,2100 m,50.0,1:55 /100 m,144.0,175.0,2.8
+2025-10-17 11:55,2025-10-17,Força,Treino de força,Força,,42.0,,114.0,167.0,1.1
+2025-10-16 07:52,2025-10-16,Bike,Ciclismo em local fechado,Bicicleta estática,,12.0,,168.0,192.0,3.0
+2025-10-16 07:06,2025-10-16,Bike,Ciclismo em local fechado,Zwift - FTP Ramp Test on Tick Tock in Watopia,"10,61 km",24.0,"28,6 km/h",155.0,188.0,3.1
+2025-10-15 11:12,2025-10-15,Natação,Natação em piscina,Natação piscina,1650 m,47.0,2:10 /100 m,132.0,164.0,2.2
+2025-10-14 16:44,2025-10-14,Força,Treino de força,Força,,54.0,,112.0,159.0,0.9
+2025-10-14 06:52,2025-10-14,Força,Treino de força,Força,,27.0,,105.0,138.0,0.2
+2025-10-14 06:01,2025-10-14,Corrida,Corrida,Vitória - Fitness Test: Threshold Pace and,"4,62 km",26.0,5:34 /km,188.0,202.0,3.8
+2025-10-13 17:36,2025-10-13,Força,Treino de força,Força,,68.0,,102.0,158.0,0.9
+2025-10-13 06:20,2025-10-13,Natação,Natação em alto mar,Vitória Natação em águas abertas,2005 m,55.0,2:43 /100 m,152.0,179.0,3.2
+2025-10-12 08:59,2025-10-12,Bike,Ciclismo em local fechado,Zwift - Watopia,"31,70 km",74.0,"27,1 km/h",149.0,167.0,3.3
+2025-10-11 07:24,2025-10-11,Bike,Ciclismo em local fechado,Bicicleta estática,,28.0,,136.0,168.0,2.6
+2025-10-08 11:10,2025-10-08,Natação,Natação em piscina,Natação piscina,1600 m,49.0,2:12 /100 m,137.0,166.0,2.5
+2025-10-07 06:34,2025-10-07,Corrida,Corrida,Vitória - Fitness Test: Threshold Pace and,"5,87 km",32.0,5:26 /km,180.0,203.0,3.9
+2025-10-06 06:19,2025-10-06,Natação,Natação em alto mar,Vitória Natação em águas abertas,1610 m,45.0,2:48 /100 m,139.0,178.0,2.5
+2025-10-04 12:44,2025-10-04,Bike,Ciclismo em local fechado,Zwift - Bike W2 1h = Treino leve no plano on Tick Tock in Watopia,"31,40 km",60.0,"31,1 km/h",161.0,180.0,4.2
+2025-10-02 18:53,2025-10-02,Força,Treino de força,Força,,59.0,,108.0,153.0,0.8
+2025-10-02 07:25,2025-10-02,Bike,Ciclismo em local fechado,Zwift - Bike W2 50` = Treino leve no plano on Tick Tock in Watopia,"25,40 km",50.0,"29,9 km/h",155.0,169.0,3.5
+2025-10-01 10:31,2025-10-01,Força,Treino de força,Força,,70.0,,95.0,148.0,0.4
+2025-09-30 06:19,2025-09-30,Corrida,Corrida,Vitória - Run E2 40' = Treino leve,"6,60 km",40.0,6:03 /km,175.0,190.0,3.8
+2025-09-29 17:27,2025-09-29,Força,Treino de força,Força,,63.0,,97.0,152.0,0.4
+2025-09-28 06:54,2025-09-28,Corrida,Corrida,Vitória Corrida,"16,28 km",103.0,6:16 /km,184.0,198.0,5.0
+2025-09-27 08:35,2025-09-27,Corrida,Corrida,Vitória - Run E2 22' = Soltura Pré-prova,"4,03 km",23.0,5:43 /km,177.0,190.0,3.3
+2025-09-23 08:31,2025-09-23,Força,Treino de força,Força,,10.0,,107.0,128.0,0.2
+2025-09-23 07:37,2025-09-23,Corrida,Corrida em esteira,Jogging em passadeira,"6,60 km",40.0,5:05 /km,173.0,189.0,3.6
+2025-09-22 19:37,2025-09-22,Força,Treino de força,Força,,49.0,,88.0,139.0,0.2
+2025-09-22 06:16,2025-09-22,Natação,Natação em alto mar,Vitória Natação em águas abertas,1326 m,42.0,3:08 /100 m,130.0,159.0,2.2
+2025-09-20 06:40,2025-09-20,Corrida,Corrida,Vitória Corrida,"10,02 km",61.0,6:05 /km,178.0,194.0,4.5
+2025-09-19 07:21,2025-09-19,Corrida,Corrida,Vitória - Fartlek 2x1,"3,27 km",19.0,5:56 /km,167.0,189.0,3.0
+2025-09-19 06:30,2025-09-19,Corrida,Corrida em esteira,Run E3 39'= Fartlek 2x1,"2,56 km",15.0,5:18 /km,162.0,180.0,2.5
+2025-09-16 18:47,2025-09-16,Força,Treino de força,Força,,46.0,,120.0,151.0,1.1
+2025-09-16 17:55,2025-09-16,Corrida,Corrida em esteira,Jogging em passadeira,"6,70 km",40.0,5:15 /km,181.0,194.0,4.1
+2025-09-14 06:32,2025-09-14,Corrida,Corrida,São Paulo Corrida,"10,10 km",57.0,5:39 /km,185.0,198.0,5.0
+2025-09-13 07:39,2025-09-13,Corrida,Corrida,São Paulo - Run E2 22' = Soltura Pré-prova,"4,02 km",23.0,5:36 /km,178.0,192.0,3.5
+2025-09-10 12:54,2025-09-10,Bike,Ciclismo,Rio de Janeiro Ciclismo,"5,28 km",24.0,"13,5 km/h",124.0,156.0,2.0
+2025-09-10 09:55,2025-09-10,Bike,Ciclismo,Rio de Janeiro Ciclismo,"4,64 km",21.0,"13,2 km/h",119.0,141.0,0.9
+2025-09-10 07:24,2025-09-10,Bike,Ciclismo,Rio de Janeiro Ciclismo,"5,96 km",28.0,"12,8 km/h",133.0,160.0,2.2
+2025-09-10 06:14,2025-09-10,Corrida,Corrida,Rio de Janeiro - Run E3 41'= Polimento,"6,76 km",42.0,6:06 /km,157.0,192.0,3.5
+2025-09-08 17:39,2025-09-08,Bike,Ciclismo,Rio de Janeiro Ciclismo,"9,49 km",44.0,"12,9 km/h",118.0,143.0,1.5
+2025-09-08 10:06,2025-09-08,Corrida,Corrida,Rio de Janeiro Corrida,"1,96 km",16.0,8:18 /km,172.0,186.0,2.3
+2025-09-08 06:21,2025-09-08,Corrida,Corrida,Rio de Janeiro - Run E2 45' = Treino Leve,"7,53 km",45.0,5:58 /km,185.0,198.0,4.3
+2025-09-03 17:30,2025-09-03,Força,Treino de força,Força,,42.0,,101.0,154.0,0.6
+2025-09-02 08:09,2025-09-02,Natação,Natação em piscina,Natação piscina,1600 m,46.0,1:58 /100 m,127.0,168.0,2.2
+2025-09-02 06:34,2025-09-02,Corrida,Corrida,Vitória - Run E3 42' = Corrida Progressiva,"6,06 km",35.0,5:46 /km,176.0,195.0,3.5
+2025-09-01 20:02,2025-09-01,Força,Treino de força,Força,,18.0,,101.0,127.0,0.2
+2025-09-01 19:15,2025-09-01,Força,Treino de força,Força,,43.0,,120.0,164.0,1.8
+2025-08-30 15:44,2025-08-30,Corrida,Corrida,Vitória - Run E2 40' = Treino Leve,"7,01 km",43.0,6:04 /km,181.0,196.0,3.8
+2025-08-26 18:40,2025-08-26,Força,Treino de força,Força,,46.0,,113.0,161.0,1.3
+2025-08-26 05:44,2025-08-26,Corrida,Corrida,Vitória - Run E3 35 min = Corrida Progress,"6,15 km",35.0,5:41 /km,180.0,199.0,4.0
+2025-08-23 09:24,2025-08-23,Corrida,Corrida,Vitória Corrida,"2,90 km",17.0,5:46 /km,178.0,191.0,3.1
+2025-08-23 06:57,2025-08-23,Corrida,Corrida,Vitória Corrida,"8,01 km",49.0,5:52 /km,182.0,196.0,4.3
+2025-08-22 18:31,2025-08-22,Força,Treino de força,Força,,76.0,,106.0,159.0,0.8
+2025-08-21 19:49,2025-08-21,Força,Treino de força,Força,,41.0,,125.0,167.0,1.8
+2025-08-21 06:39,2025-08-21,Corrida,Corrida,Vitória Corrida,"5,01 km",29.0,5:47 /km,188.0,202.0,3.8
+2025-08-19 06:37,2025-08-19,Força,Treino de força,Força,,46.0,,115.0,166.0,1.2
+2025-08-18 18:02,2025-08-18,Força,Treino de força,Força,,62.0,,96.0,158.0,0.5
+2025-08-17 07:12,2025-08-17,Corrida,Corrida,Vitória Corrida,"5,01 km",30.0,5:59 /km,181.0,198.0,3.5
+2025-08-16 17:38,2025-08-16,Corrida,Corrida,Vitória Corrida,"5,00 km",28.0,5:39 /km,172.0,198.0,3.3
+2025-08-15 12:06,2025-08-15,Força,Treino de força,Força,,49.0,,116.0,169.0,1.2
+2025-08-14 11:55,2025-08-14,Corrida,Corrida,Vitória - Corrida Técnico  qui 14/08,"4,32 km",27.0,5:43 /km,174.0,196.0,3.4
+2025-08-13 18:56,2025-08-13,Força,Treino de força,Força,,48.0,,117.0,169.0,1.2
+2025-08-12 07:10,2025-08-12,Bike,Ciclismo,Vitória Ciclismo,"4,75 km",15.0,"18,8 km/h",123.0,157.0,1.6
+2025-08-12 06:04,2025-08-12,Multiesporte,Multiesporte,Vitória Multidesportos,"5,73 km",40.0,"8,5 km/h",,198.0,3.7
+2025-08-12 05:56,2025-08-12,Multiesporte,Multiesporte,Vitória Multidesportos,"1,24 km",6.0,"13,4 km/h",,182.0,1.9
+2025-08-12 05:37,2025-08-12,Bike,Ciclismo,Vitória Ciclismo,"3,85 km",12.0,"19,0 km/h",131.0,151.0,1.5
+2025-08-11 19:55,2025-08-11,Força,Treino de força,Força,,50.0,,94.0,146.0,0.6
+2025-08-10 06:19,2025-08-10,Corrida,Corrida,Vitória Corrida,"5,02 km",32.0,6:20 /km,175.0,191.0,3.2
+2025-08-10 06:09,2025-08-10,Corrida,Corrida,Vitória Corrida,"1,03 km",9.0,8:15 /km,147.0,159.0,0.7
+2025-08-09 11:12,2025-08-09,Força,Treino de força,Força,,61.0,,112.0,167.0,1.6
+2025-08-05 07:16,2025-08-05,Bike,Ciclismo,Vitória Ciclismo,"4,81 km",14.0,"20,7 km/h",136.0,152.0,1.9
+2025-08-05 06:06,2025-08-05,Bike,Ciclismo,Vitória Ciclismo,"25,16 km",60.0,"25,3 km/h",156.0,182.0,3.8
+2025-08-05 05:55,2025-08-05,Bike,Ciclismo,Vitória Ciclismo,"2,38 km",7.0,"21,0 km/h",110.0,140.0,0.3
+2025-08-04 16:40,2025-08-04,Bike,Ciclismo em local fechado,Bicicleta estática,,20.0,,168.0,180.0,3.2
+2025-08-04 15:36,2025-08-04,Força,Treino de força,Força,,58.0,,132.0,174.0,2.3
+2025-07-28 09:05,2025-07-28,Bike,Ciclismo,Vitória Ciclismo,"5,65 km",17.0,"20,2 km/h",148.0,166.0,2.4
+2025-07-26 06:31,2025-07-26,Multiesporte,Multiesporte,Guarapari Multidesportos,"27,03 km",100.0,"16,3 km/h",,192.0,4.4
+2025-07-24 06:18,2025-07-24,Corrida,Corrida,Vitória - Corrida Intervalado qui 24/07,"7,09 km",48.0,5:29 /km,172.0,192.0,3.6
+2025-07-23 18:05,2025-07-23,Natação,Natação em piscina,Natação piscina,1600 m,43.0,2:04 /100 m,145.0,174.0,2.7
+2025-07-22 19:32,2025-07-22,Força,Treino de força,Força,,66.0,,98.0,148.0,0.2
+2025-07-22 07:31,2025-07-22,Bike,Ciclismo,Vitória Ciclismo,"4,68 km",15.0,"18,7 km/h",124.0,155.0,1.2
+2025-07-22 06:10,2025-07-22,Bike,Ciclismo,Vitória Ciclismo,"33,25 km",70.0,"28,5 km/h",156.0,179.0,3.6
+2025-07-22 05:54,2025-07-22,Bike,Ciclismo,Vitória Ciclismo,"3,85 km",11.0,"20,4 km/h",121.0,137.0,0.7
+2025-07-21 19:57,2025-07-21,Força,Treino de força,Força,,60.0,,112.0,154.0,0.7
+2025-07-21 07:15,2025-07-21,Bike,Ciclismo,Vitória Ciclismo,"3,71 km",44.0,"5,0 km/h",120.0,144.0,0.9
+2025-07-21 06:10,2025-07-21,Natação,Natação em alto mar,Vitória Natação em águas abertas,1405 m,35.0,2:29 /100 m,148.0,173.0,2.6
+2025-07-19 06:26,2025-07-19,Corrida,Corrida,Vitória Corrida,"10,01 km",59.0,5:56 /km,178.0,190.0,4.0
+2025-07-18 18:00,2025-07-18,Bike,Ciclismo,Vitória Ciclismo,"6,72 km",18.0,"22,4 km/h",129.0,171.0,2.0
+2025-07-18 15:09,2025-07-18,Bike,Ciclismo,Vitória Ciclismo,"5,84 km",19.0,"18,6 km/h",135.0,163.0,2.1
+2025-07-17 08:49,2025-07-17,Outros,Trilha,Vila Velha Pedestrianismo,"1,25 km",74.0,,125.0,172.0,1.8
+2025-07-17 05:44,2025-07-17,Corrida,Corrida,Vitória - Corrida Regenerativo qui 17/07,"8,02 km",51.0,6:17 /km,181.0,195.0,3.9
+2025-07-16 12:08,2025-07-16,Força,Treino de força,Força,,64.0,,119.0,163.0,1.4
+2025-07-15 07:09,2025-07-15,Bike,Ciclismo,Vitória Ciclismo,"3,06 km",10.0,"17,5 km/h",111.0,127.0,0.4
+2025-07-15 06:32,2025-07-15,Corrida,Corrida,Vitória Corrida,"0,61 km",4.0,5:56 /km,146.0,164.0,0.8
+2025-07-15 05:52,2025-07-15,Multiesporte,Multiesporte,Vitória Multidesportos,"10,74 km",27.0,"23,9 km/h",,175.0,2.5
+2025-07-15 05:33,2025-07-15,Bike,Ciclismo,Vitória Ciclismo,"3,86 km",12.0,"19,4 km/h",111.0,134.0,0.2
+2025-07-13 06:41,2025-07-13,Corrida,Corrida,Vitória Corrida,"5,00 km",28.0,5:30 /km,185.0,203.0,3.6
+2025-07-12 06:37,2025-07-12,Corrida,Corrida,Vitória Corrida,"16,20 km",101.0,6:13 /km,181.0,195.0,4.9
+2025-07-10 19:54,2025-07-10,Força,Treino de força,Força,,44.0,,123.0,169.0,1.2
+2025-07-10 19:19,2025-07-10,Corrida,Corrida em esteira,Jogging em passadeira,"5,01 km",28.0,5:34 /km,176.0,187.0,3.3
+2025-07-09 17:38,2025-07-09,Força,Treino de força,Força,,71.0,,104.0,146.0,0.4
+2025-07-09 07:19,2025-07-09,Bike,Ciclismo,Vitória Ciclismo,"4,16 km",15.0,"16,2 km/h",120.0,146.0,0.4
+2025-07-09 06:06,2025-07-09,Natação,Natação em alto mar,Vitória Natação em águas abertas,1226 m,30.0,2:25 /100 m,161.0,189.0,3.0
+2025-07-09 05:39,2025-07-09,Bike,Ciclismo,Vitória Ciclismo,"3,61 km",14.0,"15,2 km/h",120.0,146.0,0.5
+2025-07-08 05:51,2025-07-08,Multiesporte,Multiesporte,Vitória Multidesportos,"10,64 km",25.0,"25,3 km/h",,186.0,3.2
+2025-07-08 05:29,2025-07-08,Bike,Ciclismo,Vitória Ciclismo,"3,90 km",12.0,"20,0 km/h",154.0,165.0,2.0
+2025-07-07 19:50,2025-07-07,Força,Treino de força,Força,,80.0,,101.0,157.0,0.6
+2025-07-06 05:52,2025-07-06,Corrida,Corrida,Vitória Corrida,"8,00 km",49.0,6:09 /km,189.0,206.0,4.6
+2025-07-05 12:21,2025-07-05,Outros,Subir escada,Stepper,,10.0,,165.0,183.0,2.2
+2025-07-05 11:18,2025-07-05,Força,Treino de força,Força,,63.0,,122.0,166.0,1.6
+2025-07-03 19:02,2025-07-03,Força,Treino de força,Força,,63.0,,125.0,165.0,1.9
+2025-07-02 19:09,2025-07-02,Força,Treino de força,Força,,65.0,,103.0,159.0,0.7
+2025-07-02 07:25,2025-07-02,Bike,Ciclismo,Vitória Ciclismo,"3,89 km",15.0,"15,9 km/h",119.0,142.0,0.4
+2025-07-02 06:09,2025-07-02,Natação,Natação em alto mar,Vitória Natação em águas abertas,1490 m,38.0,2:32 /100 m,147.0,180.0,2.7
+2025-07-01 19:44,2025-07-01,Bike,Ciclismo,Vitória Ciclismo,"9,88 km",32.0,"18,5 km/h",155.0,187.0,2.6
+2025-07-01 19:10,2025-07-01,Bike,Ciclismo,Vitória Ciclismo,"5,01 km",14.0,"21,6 km/h",140.0,162.0,1.6
+2025-06-30 19:45,2025-06-30,Força,Treino de força,Força,,59.0,,109.0,158.0,0.7
+2025-06-30 07:11,2025-06-30,Bike,Ciclismo,Vitória Ciclismo,"3,83 km",15.0,"15,7 km/h",130.0,148.0,0.9
+2025-06-30 06:15,2025-06-30,Natação,Natação em alto mar,Vitória Natação em águas abertas,1266 m,32.0,2:29 /100 m,153.0,181.0,2.9
+2025-06-29 05:46,2025-06-29,Bike,Ciclismo,Vitória Ciclismo,"63,02 km",162.0,"23,4 km/h",144.0,182.0,3.1
+2025-06-28 10:58,2025-06-28,Bike,Ciclismo,Vitória Ciclismo,"5,23 km",17.0,"19,0 km/h",144.0,163.0,1.9
+2025-06-28 06:43,2025-06-28,Multiesporte,Multiesporte,Vitória Multidesportos,"15,87 km",73.0,"13,0 km/h",,201.0,4.6
+2025-06-26 07:12,2025-06-26,Corrida,Corrida,Vitória Corrida,"0,07 km",0.0,2:23 /km,153.0,154.0,1.2
+2025-06-26 06:42,2025-06-26,Corrida,Corrida,Vitória - Corrida Intervalado qui 26/06,"4,40 km",26.0,5:51 /km,186.0,197.0,3.4
+2025-06-26 06:09,2025-06-26,Corrida,Corrida,Vitória - Corrida Intervalado qui 26/06,"4,72 km",29.0,6:03 /km,182.0,199.0,3.5
+2025-06-24 20:48,2025-06-24,Outros,Subir escada,Stepper,,11.0,,158.0,180.0,2.2
+2025-06-24 19:42,2025-06-24,Força,Treino de força,Força,,65.0,,99.0,141.0,0.3
+2025-06-23 17:21,2025-06-23,Outros,Subir escada,Stepper,,10.0,,169.0,182.0,2.3
+2025-06-23 16:16,2025-06-23,Força,Treino de força,Força,,64.0,,123.0,163.0,1.5
+2025-06-23 06:07,2025-06-23,Natação,Natação em alto mar,Vitória Natação em águas abertas,1303 m,35.0,2:40 /100 m,163.0,193.0,3.3
+2025-06-22 07:23,2025-06-22,Corrida,Corrida,Vitória Corrida,"5,00 km",30.0,5:57 /km,191.0,207.0,3.9
+2025-06-20 07:24,2025-06-20,Corrida,Corrida,Rio de Janeiro Corrida,"10,18 km",64.0,6:09 /km,195.0,210.0,5.0
+2025-06-19 16:20,2025-06-19,Corrida,Corrida,Rio de Janeiro Corrida,"5,10 km",29.0,5:44 /km,199.0,215.0,4.6
+2025-06-19 08:23,2025-06-19,Corrida,Corrida,Rio de Janeiro Corrida,"0,12 km",1.0,6:56 /km,124.0,137.0,0.1
+2025-06-17 18:42,2025-06-17,Corrida,Corrida,Rio de Janeiro - Corrida Fartlek ter 17/06,"6,01 km",36.0,5:55 /km,184.0,199.0,3.9
+2025-06-15 09:00,2025-06-15,Natação,Natação em alto mar,Vitória Natação em águas abertas,1840 m,42.0,2:16 /100 m,142.0,162.0,2.4
+2025-06-12 06:17,2025-06-12,Natação,Natação em piscina,Natação piscina,1700 m,47.0,2:14 /100 m,150.0,175.0,3.0
+2025-06-12 05:34,2025-06-12,Corrida,Corrida,Vitória - Corrida Fartlek qui 12/06,"4,63 km",30.0,6:25 /km,169.0,193.0,3.4
+2025-06-11 18:00,2025-06-11,Natação,Natação em piscina,Natação piscina,1300 m,43.0,2:00 /100 m,128.0,172.0,2.0
+2025-06-11 08:15,2025-06-11,Força,Treino de força,Força,,31.0,,89.0,125.0,0.1
+2025-06-10 19:50,2025-06-10,Força,Treino de força,Força,,56.0,,110.0,142.0,0.5
+2025-06-10 19:13,2025-06-10,Outros,Elíptico,Bicicleta elíptica,,31.0,,171.0,181.0,3.4
+2025-06-04 06:08,2025-06-04,Natação,Natação em alto mar,Vitória Natação em águas abertas,2014 m,52.0,2:34 /100 m,149.0,172.0,3.0
+2025-06-03 20:46,2025-06-03,Outros,Subir escada,Stepper,,30.0,,168.0,181.0,3.2
+2025-06-03 19:42,2025-06-03,Força,Treino de força,Força,,60.0,,87.0,115.0,0.1
+2025-06-01 05:35,2025-06-01,Bike,Ciclismo,Vitória Ciclismo,"60,09 km",155.0,"23,3 km/h",146.0,175.0,3.0
+2025-05-31 08:55,2025-05-31,Corrida,Corrida em esteira,Jogging em passadeira,"2,22 km",14.0,5:30 /km,159.0,175.0,2.4
+2025-05-29 18:28,2025-05-29,Bike,Ciclismo em local fechado,Bicicleta estática,,63.0,,131.0,145.0,2.0
+2025-05-29 17:23,2025-05-29,Força,Treino de força,Força,,54.0,,97.0,147.0,0.3
+2025-05-28 19:05,2025-05-28,Força,Treino de força,Força,,64.0,,96.0,148.0,0.3
+2025-05-28 06:09,2025-05-28,Natação,Natação em alto mar,Vitória Natação em águas abertas,873 m,21.0,2:27 /100 m,150.0,187.0,2.9
+2025-05-27 19:27,2025-05-27,Força,Treino de força,Força,,52.0,,109.0,143.0,0.5
+2025-05-27 17:44,2025-05-27,Corrida,Corrida,Vitória - Corrida Fartlek ter 27/05,"6,61 km",39.0,5:56 /km,179.0,197.0,3.7
+2025-05-26 18:30,2025-05-26,Força,Treino de força,Força,,61.0,,112.0,161.0,0.8
+2025-05-26 06:18,2025-05-26,Natação,Natação em alto mar,Vitória Natação em águas abertas,1322 m,33.0,2:29 /100 m,154.0,188.0,2.7
+2025-05-25 10:21,2025-05-25,Bike,Ciclismo,Vitória Ciclismo,"25,86 km",70.0,"22,1 km/h",150.0,173.0,2.9
+2025-05-23 06:11,2025-05-23,Natação,Natação em piscina,Natação piscina,1600 m,38.0,2:18 /100 m,135.0,179.0,2.2
+2025-05-22 05:51,2025-05-22,Bike,Ciclismo,Vitória Ciclismo,"20,29 km",45.0,"26,8 km/h",150.0,165.0,2.4
+2025-05-21 19:07,2025-05-21,Natação,Natação em piscina,Natação piscina,1400 m,31.0,2:07 /100 m,126.0,163.0,1.6
+2025-05-21 17:22,2025-05-21,Força,Treino de força,Força,,67.0,,107.0,161.0,0.8
+2025-05-20 19:33,2025-05-20,Força,Treino de força,Força,,63.0,,89.0,128.0,0.2
+2025-05-20 05:58,2025-05-20,Corrida,Corrida,Vitória - Corrida Fartlek ter 20/05,"7,01 km",43.0,6:10 /km,177.0,196.0,3.8
+2025-05-19 19:43,2025-05-19,Força,Treino de força,Força,,49.0,,104.0,156.0,0.6
+2025-05-19 18:44,2025-05-19,Bike,Ciclismo,Vitória Ciclismo,"6,39 km",18.0,"20,8 km/h",126.0,159.0,1.0
+2025-05-19 06:14,2025-05-19,Natação,Natação em alto mar,Vitória Natação em águas abertas,1425 m,35.0,2:27 /100 m,146.0,179.0,2.9
+2025-05-17 06:07,2025-05-17,Corrida,Corrida,Vitória Corrida,"12,01 km",75.0,6:08 /km,186.0,200.0,5.0
+2025-05-15 18:04,2025-05-15,Natação,Natação em piscina,Natação piscina,1500 m,36.0,2:05 /100 m,136.0,162.0,2.2
+2025-05-15 06:38,2025-05-15,Corrida,Corrida,Vitória Corrida,"0,32 km",2.0,6:34 /km,185.0,189.0,0.7
+2025-05-15 06:00,2025-05-15,Corrida,Corrida,Vitória - Corrida Fartlek qui 15/05,"6,01 km",37.0,6:06 /km,187.0,200.0,3.9
+2025-05-14 17:59,2025-05-14,Natação,Natação em piscina,Natação piscina,1400 m,36.0,2:16 /100 m,129.0,163.0,2.0
+2025-05-13 18:25,2025-05-13,Força,Treino de força,Força,,50.0,,113.0,171.0,1.2
+2025-05-13 05:52,2025-05-13,Corrida,Corrida,Vitória - Corrida Fartlek ter 13/05,"7,01 km",43.0,6:07 /km,186.0,199.0,3.9
+2025-05-12 17:43,2025-05-12,Força,Treino de força,Força,,79.0,,124.0,178.0,2.2
+2025-05-10 17:15,2025-05-10,Corrida,Corrida,Vitória - Corrida Estabilidade sáb 10/05,"4,18 km",26.0,6:07 /km,184.0,195.0,3.3
+2025-05-07 19:06,2025-05-07,Força,Treino de força,Força,,78.0,,113.0,168.0,0.9
+2025-05-07 07:27,2025-05-07,Bike,Ciclismo,Vitória Ciclismo,"3,86 km",14.0,"16,7 km/h",122.0,136.0,0.5
+2025-05-07 06:13,2025-05-07,Natação,Natação em alto mar,Vitória Natação em águas abertas,1164 m,31.0,2:41 /100 m,134.0,169.0,2.3
+2025-05-07 05:45,2025-05-07,Bike,Ciclismo,Vitória Ciclismo,"3,68 km",23.0,"9,8 km/h",97.0,121.0,0.2
+2025-05-06 09:08,2025-05-06,Bike,Ciclismo,Vitória Ciclismo,"1,46 km",6.0,"15,5 km/h",129.0,140.0,0.4
+2025-05-06 05:43,2025-05-06,Multiesporte,Multiesporte,Vitória Multidesportos,"14,58 km",59.0,"14,9 km/h",,193.0,3.4
+2025-05-06 05:23,2025-05-06,Bike,Ciclismo,Vitória Ciclismo,"3,74 km",14.0,"16,3 km/h",121.0,140.0,0.5
+2025-05-05 07:09,2025-05-05,Bike,Ciclismo,Vitória Ciclismo,"3,84 km",13.0,"17,1 km/h",134.0,147.0,0.9
+2025-05-05 06:11,2025-05-05,Natação,Natação em alto mar,Vitória Natação em águas abertas,1115 m,31.0,2:44 /100 m,144.0,189.0,2.6
+2025-05-05 05:48,2025-05-05,Bike,Ciclismo,Vitória Ciclismo,"3,66 km",14.0,"15,9 km/h",115.0,132.0,0.3
+2025-05-03 07:01,2025-05-03,Bike,Ciclismo,Vitória Ciclismo,"1,76 km",7.0,"14,2 km/h",113.0,122.0,0.2
+2025-05-03 06:12,2025-05-03,Corrida,Corrida,Vitória - Corrida  sáb 03/05,"5,15 km",31.0,6:04 /km,178.0,191.0,3.6
+2025-05-02 19:06,2025-05-02,Força,Treino de força,Força,,18.0,,91.0,140.0,0.1
+2025-05-01 09:11,2025-05-01,Bike,Ciclismo,Vitória Ciclismo,"30,19 km",87.0,"20,8 km/h",155.0,176.0,3.2
+2025-05-01 05:50,2025-05-01,Corrida,Corrida,Vitória - Corrida Fartlek qui 01/05,"5,45 km",32.0,5:51 /km,181.0,199.0,3.6
+2025-04-30 17:14,2025-04-30,Força,Treino de força,Força,,57.0,,103.0,152.0,0.4
+2025-04-30 07:16,2025-04-30,Bike,Ciclismo,Vitória Ciclismo,"3,31 km",12.0,"17,2 km/h",119.0,131.0,0.4
+2025-04-30 06:08,2025-04-30,Natação,Natação em alto mar,Vitória Natação em águas abertas,1534 m,39.0,2:33 /100 m,147.0,175.0,2.5
+2025-04-30 05:40,2025-04-30,Bike,Ciclismo,Vitória Ciclismo,"3,69 km",14.0,"15,9 km/h",121.0,139.0,0.5
+2025-04-29 19:43,2025-04-29,Força,Treino de força,Força,,62.0,,89.0,140.0,0.1
+2025-04-28 10:33,2025-04-28,Força,Treino de força,Força,,59.0,,105.0,150.0,0.6
+2025-04-26 05:52,2025-04-26,Corrida,Corrida,Vitória Corrida,"10,01 km",61.0,6:06 /km,183.0,194.0,4.3
+2025-04-24 05:49,2025-04-24,Bike,Ciclismo,Vitória Ciclismo,"25,21 km",75.0,"20,1 km/h",146.0,164.0,2.6
+2025-04-24 05:27,2025-04-24,Bike,Ciclismo,Vitória Ciclismo,"4,09 km",15.0,"16,1 km/h",120.0,137.0,0.5
+2025-04-23 18:23,2025-04-23,Força,Treino de força,Força,,54.0,,91.0,128.0,0.1
+2025-04-23 17:58,2025-04-23,Força,Treino de força,Força,,22.0,,106.0,130.0,0.2
+2025-04-23 16:45,2025-04-23,Corrida,Corrida,Vitória - Corrida Fartlek ter 22/04,"6,02 km",36.0,5:57 /km,185.0,200.0,3.7
+2025-04-22 19:13,2025-04-22,Força,Treino de força,Força,,62.0,,118.0,170.0,1.4
+2025-04-21 11:23,2025-04-21,Bike,Ciclismo,Vitória Ciclismo,"20,02 km",58.0,"20,8 km/h",153.0,170.0,3.0
+2025-04-20 11:34,2025-04-20,Corrida,Corrida,Vitória Corrida,"0,87 km",5.0,5:47 /km,168.0,182.0,1.8
+2025-04-20 10:22,2025-04-20,Bike,Ciclismo,Vitória Ciclismo,"3,35 km",15.0,"13,1 km/h",128.0,156.0,0.7
+2025-04-20 10:02,2025-04-20,Corrida,Corrida,Vitória Corrida,"0,91 km",5.0,5:51 /km,166.0,181.0,1.9
+2025-04-20 07:32,2025-04-20,Corrida,Corrida,Vila Velha Corrida,"7,14 km",42.0,5:50 /km,193.0,208.0,4.5
+2025-04-18 11:21,2025-04-18,Bike,Ciclismo,Vitória Ciclismo,"2,54 km",7.0,"20,6 km/h",135.0,154.0,0.8
+2025-04-18 10:32,2025-04-18,Bike,Ciclismo em local fechado,Bicicleta estática,,46.0,,157.0,185.0,3.1
+2025-04-18 10:11,2025-04-18,Bike,Ciclismo,Vitória Ciclismo,"2,49 km",10.0,"14,8 km/h",127.0,157.0,0.8
+2025-04-17 17:14,2025-04-17,Força,Treino de força,Força,,64.0,,126.0,174.0,2.0
+2025-04-17 12:02,2025-04-17,Multiesporte,Multiesporte,Multidesportos,"4,53 km",52.0,"4,2 km/h",,190.0,3.5
+2025-04-17 11:46,2025-04-17,Corrida,Corrida em esteira,Jogging em passadeira,"0,83 km",5.0,5:48 /km,162.0,175.0,1.5
+2025-04-16 07:23,2025-04-16,Bike,Ciclismo,Vitória Ciclismo,"3,72 km",15.0,"14,9 km/h",114.0,133.0,0.3
+2025-04-16 06:06,2025-04-16,Natação,Natação em alto mar,Vitória Natação em águas abertas,1566 m,41.0,2:37 /100 m,148.0,177.0,2.9
+2025-04-16 05:41,2025-04-16,Bike,Ciclismo,Vitória Ciclismo,"3,69 km",13.0,"16,5 km/h",121.0,139.0,0.5
+2025-04-15 17:50,2025-04-15,Força,Treino de força,Força,,69.0,,130.0,172.0,2.1
+2025-04-15 06:58,2025-04-15,Bike,Ciclismo,Vitória Ciclismo,"1,97 km",8.0,"15,3 km/h",126.0,136.0,0.4
+2025-04-15 06:12,2025-04-15,Corrida,Corrida,Vitória Corrida,"5,01 km",30.0,5:58 /km,183.0,199.0,3.6
+2025-04-14 17:38,2025-04-14,Força,Treino de força,Força,,76.0,,100.0,140.0,0.3
+2025-04-14 07:31,2025-04-14,Bike,Ciclismo,Vitória Ciclismo,"3,88 km",18.0,"13,1 km/h",121.0,140.0,0.7
+2025-04-14 06:06,2025-04-14,Natação,Natação em alto mar,Vitória Natação em águas abertas,1331 m,34.0,2:35 /100 m,125.0,148.0,1.3
+2025-04-13 07:05,2025-04-13,Corrida,Corrida,Vitória Corrida,"4,90 km",27.0,5:30 /km,188.0,203.0,3.8
+2025-04-06 11:00,2025-04-06,Outros,Cardiovascular,Cardiovascular,,5.0,,157.0,172.0,1.2
+2025-04-06 10:55,2025-04-06,Corrida,Corrida em esteira,Jogging em passadeira,"0,86 km",5.0,5:17 /km,170.0,186.0,1.5
+2025-04-06 10:48,2025-04-06,Outros,Cardiovascular,Cardiovascular,,5.0,,145.0,176.0,0.9
+2025-04-06 10:42,2025-04-06,Corrida,Corrida em esteira,Jogging em passadeira,"0,81 km",6.0,5:17 /km,161.0,189.0,1.6
+2025-04-06 10:36,2025-04-06,Outros,Cardiovascular,Cardiovascular,,5.0,,143.0,168.0,0.8
+2025-04-06 10:26,2025-04-06,Corrida,Corrida em esteira,Jogging em passadeira,"1,54 km",8.0,4:59 /km,165.0,184.0,2.1
+2025-04-05 20:03,2025-04-05,Corrida,Corrida,Vila Velha Corrida,"5,28 km",28.0,5:22 /km,191.0,201.0,4.0
+2025-04-05 07:53,2025-04-05,Bike,Ciclismo,Vitória Ciclismo,"3,83 km",15.0,"15,4 km/h",101.0,120.0,0.2
+2025-04-05 07:01,2025-04-05,Natação,Natação em alto mar,Vitória Natação em águas abertas,504 m,13.0,2:41 /100 m,145.0,169.0,2.1
+2025-04-05 06:14,2025-04-05,Corrida,Corrida,Vitória Corrida,"3,17 km",20.0,6:14 /km,173.0,189.0,3.0
+2025-04-05 05:45,2025-04-05,Bike,Ciclismo,Vitória Ciclismo,"3,58 km",13.0,"16,2 km/h",110.0,128.0,0.3
+2025-04-03 08:44,2025-04-03,Bike,Ciclismo,Vitória Ciclismo,"1,84 km",20.0,"5,6 km/h",105.0,139.0,0.4
+2025-04-03 06:48,2025-04-03,Bike,Ciclismo,Vitória Ciclismo,"4,60 km",19.0,"14,3 km/h",120.0,139.0,0.6
+2025-04-03 06:24,2025-04-03,Corrida,Corrida,Vitória Corrida,"0,60 km",3.0,5:20 /km,169.0,179.0,1.2
+2025-04-03 06:19,2025-04-03,Bike,Ciclismo,Vitória Ciclismo,"1,84 km",5.0,"23,2 km/h",154.0,165.0,1.1
+2025-04-03 06:14,2025-04-03,Corrida,Corrida,Vitória Corrida,"0,61 km",3.0,5:18 /km,163.0,178.0,1.1
+2025-04-03 06:08,2025-04-03,Bike,Ciclismo,Vitória Ciclismo,"1,84 km",4.0,"24,6 km/h",156.0,168.0,1.1
+2025-04-03 06:01,2025-04-03,Corrida,Corrida,Vitória Corrida,"0,61 km",3.0,5:11 /km,162.0,170.0,1.2
+2025-04-03 05:56,2025-04-03,Bike,Ciclismo,Vitória Ciclismo,"1,83 km",4.0,"24,5 km/h",151.0,167.0,1.2
+2025-04-03 05:37,2025-04-03,Corrida,Corrida,Vitória Corrida,"0,60 km",4.0,5:53 /km,151.0,164.0,1.0
+2025-04-03 05:16,2025-04-03,Bike,Ciclismo,Vitória Ciclismo,"3,84 km",14.0,"16,0 km/h",121.0,151.0,0.6
+2025-04-02 18:40,2025-04-02,Bike,Ciclismo,Vitória Ciclismo,"2,64 km",10.0,"15,6 km/h",120.0,138.0,0.4
+2025-04-02 17:36,2025-04-02,Bike,Ciclismo em local fechado,Bicicleta estática,,45.0,,155.0,187.0,3.2
+2025-04-02 15:45,2025-04-02,Bike,Ciclismo,Vitória Ciclismo,"2,45 km",9.0,"15,9 km/h",118.0,148.0,0.4
+2025-04-02 07:32,2025-04-02,Bike,Ciclismo,Vitória Ciclismo,"3,72 km",14.0,"15,6 km/h",115.0,132.0,0.3
+2025-04-02 06:09,2025-04-02,Natação,Natação em alto mar,Vitória Natação em águas abertas,806 m,22.0,2:42 /100 m,126.0,163.0,1.8
+2025-04-01 18:33,2025-04-01,Força,Treino de força,Força,,51.0,,132.0,171.0,2.1
+2025-04-01 16:11,2025-04-01,Força,Treino de força,Força,,19.0,,104.0,147.0,0.3
+2025-04-01 06:37,2025-04-01,Corrida,Corrida,Vitória Corrida,"2,04 km",11.0,5:33 /km,181.0,197.0,2.7
+2025-04-01 06:28,2025-04-01,Corrida,Corrida,Vitória Corrida,"0,92 km",6.0,6:34 /km,168.0,174.0,2.0
+2025-03-31 19:07,2025-03-31,Força,Treino de força,Força,,78.0,,86.0,129.0,0.1
+2025-03-30 19:03,2025-03-30,Corrida,Corrida,Vitória - Longo Z2 Z3,"8,35 km",51.0,6:03 /km,180.0,196.0,4.0
+2025-03-30 14:10,2025-03-30,Bike,Ciclismo,Vitória Ciclismo,"5,02 km",30.0,"10,1 km/h",122.0,157.0,1.0
+2025-03-30 11:47,2025-03-30,Outros,Caminhada,Vitória Caminhar,"1,45 km",22.0,,107.0,132.0,0.3
+2025-03-30 09:54,2025-03-30,Natação,Natação em alto mar,Vitória Natação em águas abertas,375 m,9.0,2:26 /100 m,134.0,154.0,1.7
+2025-03-29 12:34,2025-03-29,Bike,Ciclismo em local fechado,Bicicleta estática,,10.0,,154.0,173.0,2.1
+2025-03-29 11:15,2025-03-29,Força,Treino de força,Força,,78.0,,115.0,175.0,1.7
+2025-03-28 17:06,2025-03-28,Outros,Tênis,Vitória Ténis,"1,12 km",53.0,,108.0,171.0,1.1
+2025-03-27 19:28,2025-03-27,Força,Treino de força,Força,,56.0,,118.0,179.0,1.4
+2025-03-26 18:22,2025-03-26,Força,Treino de força,Força,,62.0,,91.0,139.0,0.3
+2025-03-25 18:38,2025-03-25,Força,Treino de força,Força,,68.0,,123.0,172.0,1.9
+2025-03-25 06:38,2025-03-25,Bike,Ciclismo,Vitória Ciclismo,"3,66 km",15.0,"14,5 km/h",127.0,136.0,0.8
+2025-03-25 05:50,2025-03-25,Corrida,Corrida,Vitória - Regenerativo 75 40',"6,38 km",40.0,6:16 /km,178.0,193.0,3.7
+2025-03-24 19:18,2025-03-24,Força,Treino de força,Força,,64.0,,94.0,128.0,0.2
+2025-03-24 07:19,2025-03-24,Bike,Ciclismo em local fechado,Bicicleta estática,,41.0,,169.0,188.0,3.5
+2025-03-23 07:30,2025-03-23,Bike,Ciclismo,Vitória Ciclismo,"2,78 km",9.0,"18,1 km/h",130.0,143.0,0.7
+2025-03-23 05:45,2025-03-23,Corrida,Corrida,Vitória - Longo 10km,"10,05 km",62.0,6:07 /km,182.0,201.0,4.6
+2025-03-22 11:21,2025-03-22,Força,Treino de força,Força,,55.0,,101.0,149.0,0.4
+2025-03-21 07:12,2025-03-21,Bike,Ciclismo,Vitória Ciclismo,"1,80 km",9.0,"12,1 km/h",106.0,128.0,0.2
+2025-03-21 06:08,2025-03-21,Outros,Tênis,Vitória Ténis,"0,90 km",56.0,,105.0,159.0,0.6
+2025-03-21 05:38,2025-03-21,Bike,Ciclismo,Vitória Ciclismo,"2,01 km",8.0,"15,4 km/h",100.0,111.0,0.1
+2025-03-20 09:03,2025-03-20,Bike,Ciclismo em local fechado,Bicicleta estática,,10.0,,150.0,169.0,2.0
+2025-03-20 07:44,2025-03-20,Força,Treino de força,Força,,78.0,,121.0,167.0,1.8
+2025-03-19 19:27,2025-03-19,Força,Treino de força,Força,,53.0,,95.0,143.0,0.2
+2025-03-14 08:11,2025-03-14,Bike,Ciclismo,Vitória Ciclismo,"1,79 km",7.0,"14,5 km/h",110.0,128.0,0.2
+2025-03-14 07:04,2025-03-14,Outros,Tênis,Vitória Ténis,"1,03 km",60.0,,112.0,160.0,0.9
+2025-03-13 18:47,2025-03-13,Força,Treino de força,Força,,65.0,,115.0,168.0,1.7
+2025-03-13 06:49,2025-03-13,Bike,Ciclismo,Vitória Ciclismo,"1,54 km",8.0,"12,2 km/h",129.0,143.0,0.5
+2025-03-13 05:52,2025-03-13,Corrida,Corrida,Vitória - HIIT 10x300,"7,25 km",45.0,6:10 /km,170.0,195.0,3.8
+2025-03-12 20:41,2025-03-12,Força,Treino de força,Força,,57.0,,80.0,113.0,0.1
+2025-03-12 07:49,2025-03-12,Bike,Ciclismo,Vitória Ciclismo,"1,64 km",6.0,"15,6 km/h",84.0,119.0,0.0
+2025-03-12 07:32,2025-03-12,Outros,Tênis,Vitória Ténis,"0,27 km",8.0,,121.0,155.0,0.5
+2025-03-11 19:21,2025-03-11,Força,Treino de força,Força,,65.0,,107.0,166.0,0.7
+2025-03-11 06:55,2025-03-11,Bike,Ciclismo,Vitória Ciclismo,"1,55 km",7.0,"12,8 km/h",132.0,144.0,0.6
+2025-03-11 05:59,2025-03-11,Corrida,Corrida,Vitória - Progressivo 45',"7,47 km",45.0,6:01 /km,178.0,198.0,4.1
+2025-03-10 19:28,2025-03-10,Força,Treino de força,Força,,66.0,,92.0,134.0,0.2
+2025-03-08 09:51,2025-03-08,Bike,Ciclismo,Vitória Ciclismo,"3,64 km",13.0,"16,6 km/h",139.0,154.0,1.3
+2025-03-08 08:36,2025-03-08,Natação,Natação em alto mar,Vitória Natação em águas abertas,1035 m,24.0,2:21 /100 m,146.0,168.0,2.6
+2025-03-08 07:36,2025-03-08,Bike,Ciclismo,Vitória Ciclismo,"3,46 km",13.0,"16,4 km/h",144.0,159.0,1.8
+2025-03-08 05:44,2025-03-08,Corrida,Corrida,Vitória - Longo 60',"10,02 km",62.0,6:11 /km,181.0,198.0,4.6
+2025-03-07 15:42,2025-03-07,Bike,Ciclismo em local fechado,Bicicleta estática,,10.0,,131.0,153.0,0.9
+2025-03-07 14:33,2025-03-07,Força,Treino de força,Força,,66.0,,90.0,138.0,0.2
+2025-03-06 19:21,2025-03-06,Bike,Ciclismo,Vitória Ciclismo,"2,28 km",9.0,"15,6 km/h",131.0,149.0,0.7
+2025-03-06 18:19,2025-03-06,Corrida,Corrida,Vitória - Intervalado 10X200,"6,36 km",43.0,6:44 /km,175.0,202.0,3.7
+2025-03-06 10:42,2025-03-06,Força,Treino de força,Força,,57.0,,134.0,182.0,2.5
+2025-03-04 13:55,2025-03-04,Bike,Ciclismo,Vitória Ciclismo,"4,00 km",16.0,"15,5 km/h",126.0,140.0,0.8
+2025-03-04 12:58,2025-03-04,Natação,Natação em alto mar,Vitória Natação em águas abertas,265 m,6.0,2:23 /100 m,146.0,178.0,2.1
+2025-03-04 11:58,2025-03-04,Natação,Natação em alto mar,Vitória Natação em águas abertas,245 m,6.0,2:36 /100 m,139.0,177.0,2.0
+2025-03-04 11:06,2025-03-04,Bike,Ciclismo,Vitória Ciclismo,"3,95 km",30.0,"7,8 km/h",106.0,135.0,0.3
+2025-03-02 12:02,2025-03-02,Bike,Ciclismo,Vitória Ciclismo,"3,05 km",17.0,"10,6 km/h",106.0,142.0,0.3
+2025-03-01 10:00,2025-03-01,Força,Treino de força,Força,,64.0,,93.0,141.0,0.2
+2025-02-27 17:05,2025-02-27,Força,Treino de força,Força,,90.0,,109.0,170.0,1.9
+2025-02-27 05:48,2025-02-27,Corrida,Corrida em esteira,"Intervalado HIIT 81 10x1'30""",,45.0,,160.0,179.0,3.2
+2025-02-26 19:07,2025-02-26,Força,Treino de força,Força,,59.0,,86.0,117.0,0.1
+2025-02-25 19:02,2025-02-25,Corrida,Corrida,Vitória - Pirâmide 40',"6,72 km",40.0,5:57 /km,180.0,199.0,4.1
+2025-02-23 09:08,2025-02-23,Força,Treino de força,Força,,60.0,,89.0,124.0,0.2
+2025-02-22 20:36,2025-02-22,Corrida,Corrida,Vitória Corrida,"3,01 km",17.0,5:35 /km,182.0,200.0,3.3
+2025-02-22 18:29,2025-02-22,Corrida,Corrida,Vitória - Longo 9km,"3,90 km",24.0,6:13 /km,168.0,191.0,3.2
+2025-02-20 19:06,2025-02-20,Força,Treino de força,Força,,58.0,,117.0,161.0,1.4
+2025-02-20 05:51,2025-02-20,Corrida,Corrida,Vitória - Progressivo 40',"4,08 km",25.0,6:06 /km,174.0,193.0,3.6
+2025-02-19 07:04,2025-02-19,Força,Treino de força,Força,,66.0,,100.0,137.0,0.3
+2025-02-17 06:56,2025-02-17,Força,Treino de força,Força,,65.0,,113.0,165.0,1.7
+2025-02-16 05:57,2025-02-16,Corrida,Corrida,Vitória - Longo 8km,"8,02 km",50.0,6:16 /km,178.0,195.0,4.4
+2025-02-14 18:30,2025-02-14,Corrida,Corrida,Vitória - Fartlek 500x500,"6,01 km",36.0,5:54 /km,177.0,195.0,4.0
+2025-02-14 07:47,2025-02-14,Bike,Ciclismo em local fechado,Bicicleta estática,,10.0,,142.0,162.0,1.8
+2025-02-14 06:57,2025-02-14,Força,Treino de força,Força,,50.0,,98.0,147.0,0.3
+2025-02-13 07:25,2025-02-13,Força,Treino de força,Força,,54.0,,101.0,156.0,0.8
+2025-02-12 06:40,2025-02-12,Bike,Ciclismo,Vitória Ciclismo,"1,64 km",7.0,"13,3 km/h",135.0,146.0,0.8
+2025-02-12 05:47,2025-02-12,Corrida,Corrida,Vitória - Contínuo 80 45',"7,40 km",45.0,6:04 /km,181.0,200.0,4.4
+2025-02-09 18:45,2025-02-09,Bike,Ciclismo,Vitória Ciclismo,"1,55 km",9.0,"10,2 km/h",127.0,139.0,0.7
+2025-02-09 17:45,2025-02-09,Corrida,Corrida,Vitória - Longo 7km,"7,01 km",43.0,6:09 /km,180.0,199.0,4.0
+2025-02-06 19:12,2025-02-06,Força,Treino de força,Força,,49.0,,112.0,169.0,1.7
+2025-02-05 19:03,2025-02-05,Força,Treino de força,Força,,56.0,,93.0,138.0,0.3
+2025-02-04 18:49,2025-02-04,Bike,Ciclismo em local fechado,Bicicleta estática,,20.0,,152.0,170.0,2.7
+2025-02-04 17:53,2025-02-04,Força,Treino de força,Força,,55.0,,113.0,181.0,2.0
+2025-02-04 06:05,2025-02-04,Corrida,Corrida,Vitória - Regenerativo 40',"5,07 km",33.0,6:25 /km,172.0,190.0,3.4
+2025-02-03 07:16,2025-02-03,Força,Treino de força,Força,,52.0,,112.0,157.0,0.9
+2025-01-31 18:49,2025-01-31,Bike,Ciclismo,Vitória Ciclismo,"12,37 km",59.0,"12,5 km/h",103.0,125.0,0.5
+2025-01-30 07:37,2025-01-30,Força,Treino de força,Força,,42.0,,128.0,172.0,2.0
+2025-01-23 19:25,2025-01-23,Força,Treino de força,Força,,55.0,,104.0,169.0,0.7
+2025-01-23 05:49,2025-01-23,Corrida,Corrida,Vitória - Progressivo 45',"5,10 km",31.0,5:59 /km,160.0,187.0,3.3
+2025-01-22 18:45,2025-01-22,Força,Treino de força,Força,,57.0,,78.0,154.0,0.2
+2025-01-21 11:15,2025-01-21,Bike,Ciclismo em local fechado,Bicicleta estática,,11.0,,140.0,166.0,1.8
+2025-01-21 10:22,2025-01-21,Força,Treino de força,Força,,52.0,,117.0,174.0,1.7
+2025-01-20 12:26,2025-01-20,Corrida,Corrida em esteira,Jogging em passadeira,"0,54 km",12.0,12:08 /km,144.0,172.0,2.1
+2025-01-20 11:27,2025-01-20,Força,Treino de força,Força,,58.0,,94.0,145.0,0.2
+2025-01-19 18:01,2025-01-19,Corrida,Corrida,Vila Velha - Longo 75',"11,68 km",75.0,6:24 /km,175.0,197.0,4.3
+2025-01-17 11:12,2025-01-17,Corrida,Corrida em esteira,Jogging em passadeira,"2,05 km",21.0,9:05 /km,148.0,171.0,2.3
+2025-01-17 10:33,2025-01-17,Força,Treino de força,Força,,37.0,,103.0,140.0,0.3
+2025-01-17 09:33,2025-01-17,Força,Treino de força,Força,,58.0,,98.0,153.0,0.5
+2025-01-16 17:55,2025-01-16,Corrida,Corrida,Vitória - Fartlek 7k 600/400,"7,50 km",46.0,6:06 /km,177.0,195.0,3.8
+2025-01-15 10:48,2025-01-15,Bike,Ciclismo em local fechado,Bicicleta estática,,11.0,,135.0,146.0,1.1
+2025-01-15 09:52,2025-01-15,Força,Treino de força,Força,,54.0,,103.0,149.0,0.4
+2025-01-14 16:32,2025-01-14,Corrida,Corrida,Vitória - Contínuo 45',"7,16 km",45.0,6:16 /km,184.0,196.0,4.3
+2025-01-07 13:25,2025-01-07,Força,Treino de força,Força,,33.0,,114.0,160.0,1.1
+2025-01-06 07:43,2025-01-06,Outros,Cardiovascular,Cardiovascular,,2.0,,136.0,159.0,0.3
+2025-01-06 06:29,2025-01-06,Corrida,Corrida,Conceição da Barra - Longo 9km,"5,01 km",32.0,6:15 /km,174.0,192.0,3.4
+2025-01-03 11:31,2025-01-03,Força,Treino de força,Força,,88.0,,97.0,149.0,0.5
+2025-01-02 16:53,2025-01-02,Bike,Ciclismo em local fechado,Bicicleta estática,,20.0,,144.0,161.0,2.2
+2025-01-02 16:13,2025-01-02,Força,Treino de força,Força,,39.0,,124.0,165.0,1.6
+2025-01-02 15:42,2025-01-02,Força,Treino de força,Força,,31.0,,116.0,143.0,0.7
+2025-01-02 05:44,2025-01-02,Corrida,Corrida,Vitória - Intervalado 6x500 84,"7,24 km",47.0,6:24 /km,173.0,196.0,3.7
+2024-12-31 06:32,2024-12-31,Bike,Ciclismo,Vitória Ciclismo,"1,59 km",12.0,"7,9 km/h",125.0,158.0,0.8
+2024-12-31 05:38,2024-12-31,Corrida,Corrida,Vitória - Progressivo 6.5lm,"6,51 km",41.0,6:13 /km,181.0,199.0,3.8
+2024-12-30 12:55,2024-12-30,Força,Treino de força,Força,,78.0,,131.0,173.0,2.2
+2024-12-28 11:02,2024-12-28,Bike,Ciclismo,Vitória Ciclismo,"1,63 km",7.0,"13,5 km/h",137.0,147.0,0.8
+2024-12-28 10:41,2024-12-28,Corrida,Corrida,Vitória Corrida,"2,53 km",15.0,5:53 /km,181.0,196.0,3.0
+2024-12-26 11:42,2024-12-26,Força,Treino de força,Força,,52.0,,93.0,152.0,0.5
+2024-12-24 10:28,2024-12-24,Força,Treino de força,Força,,54.0,,116.0,159.0,1.0
+2024-12-24 10:05,2024-12-24,Corrida,Corrida em esteira,Regenerativo 75 40',"3,00 km",19.0,6:15 /km,174.0,191.0,3.2
+2024-12-23 15:46,2024-12-23,Força,Treino de força,Força,,70.0,,91.0,149.0,0.3
+2024-12-22 10:03,2024-12-22,Bike,Ciclismo em local fechado,Bicicleta estática,,20.0,,132.0,147.0,1.2
+2024-12-22 09:01,2024-12-22,Força,Treino de força,Força,,61.0,,112.0,170.0,1.5
+2024-12-21 08:35,2024-12-21,Força,Treino de força,Força,,48.0,,90.0,141.0,0.2
+2024-12-20 07:05,2024-12-20,Bike,Ciclismo,Vitória Ciclismo,"2,04 km",21.0,"5,9 km/h",120.0,146.0,0.6
+2024-12-20 05:57,2024-12-20,Corrida,Corrida,"Vitória - Intervalado HIIT 81 10x1'30""",,45.0,,167.0,190.0,3.4
+2024-12-18 18:38,2024-12-18,Força,Treino de força,Força,,52.0,,85.0,127.0,0.1
+2024-12-17 16:07,2024-12-17,Força,Treino de força,Força,,49.0,,99.0,150.0,0.6
+2024-12-17 06:48,2024-12-17,Bike,Ciclismo,Vitória Ciclismo,"1,47 km",6.0,"14,3 km/h",134.0,144.0,0.6
+2024-12-17 05:57,2024-12-17,Corrida,Corrida,Vitória - Contínuo 45',"6,61 km",41.0,6:09 /km,180.0,198.0,4.0
+2024-12-15 07:24,2024-12-15,Bike,Ciclismo,Vitória Ciclismo,"1,61 km",9.0,"11,1 km/h",133.0,148.0,0.7
+2024-12-15 07:15,2024-12-15,Corrida,Corrida,Vitória Corrida,"1,01 km",6.0,6:08 /km,172.0,188.0,2.1
+2024-12-15 06:48,2024-12-15,Corrida,Corrida,Vitória Corrida,"3,08 km",19.0,6:11 /km,176.0,190.0,3.2
+2024-12-15 05:44,2024-12-15,Corrida,Corrida,Vitória - Longo 70 70',"5,02 km",33.0,6:34 /km,173.0,184.0,3.3
+2024-12-12 20:00,2024-12-12,Força,Treino de força,Força,,51.0,,109.0,149.0,0.6
+2024-12-12 19:34,2024-12-12,Corrida,Corrida em esteira,Treadmill Running,"3,15 km",20.0,6:17 /km,176.0,191.0,3.3
+2024-12-10 19:40,2024-12-10,Força,Treino de força,Força,,58.0,,105.0,163.0,1.0
+2024-12-09 18:48,2024-12-09,Força,Treino de força,Força,,54.0,,85.0,136.0,0.2
+2024-12-07 18:28,2024-12-07,Corrida,Corrida,Vitória - Longo 9km,"10,00 km",65.0,6:26 /km,184.0,192.0,4.7
+2024-12-07 08:30,2024-12-07,Outros,Meditação,Meditação,,61.0,,83.0,118.0,0.1
+2024-12-07 08:19,2024-12-07,Outros,Cardiovascular,Cardiovascular,,6.0,,130.0,172.0,1.0
+2024-12-07 07:58,2024-12-07,Outros,Ioga,Yoga,,16.0,,100.0,161.0,0.5
+2024-12-05 18:58,2024-12-05,Corrida,Corrida,Vitória - Fartlek 7k 500x500,"7,00 km",42.0,5:58 /km,185.0,198.0,4.7
+2024-12-03 18:14,2024-12-03,Força,Treino de força,Força,,59.0,,106.0,164.0,1.6
+2024-12-03 05:46,2024-12-03,Corrida,Corrida,Vitória - Contínuo 6KM,"5,01 km",30.0,5:56 /km,185.0,197.0,4.1
+2024-12-01 07:20,2024-12-01,Corrida,Corrida,Vitória Running,"1,72 km",10.0,5:37 /km,179.0,192.0,2.7
+2024-12-01 05:58,2024-12-01,Corrida,Corrida,Vitória - Longo 70',"5,34 km",34.0,6:25 /km,174.0,190.0,3.7
+2024-11-30 08:48,2024-11-30,Força,Treino de força,Força,,34.0,,92.0,126.0,0.2
+2024-11-28 19:15,2024-11-28,Força,Treino de força,Força,,56.0,,106.0,156.0,1.0
+2024-11-28 05:49,2024-11-28,Corrida,Corrida,"Vitória - Intervalado SIT 2 80 15x30 (Up""","7,02 km",45.0,6:12 /km,182.0,198.0,4.3
+2024-11-27 18:33,2024-11-27,Bike,Ciclismo em local fechado,Indoor Cycling,,20.0,,130.0,150.0,1.6
+2024-11-27 17:42,2024-11-27,Força,Treino de força,Força,,49.0,,90.0,127.0,0.2
+2024-11-26 19:23,2024-11-26,Corrida,Corrida,Vitória - Contínuo 76 40',"6,84 km",42.0,6:07 /km,181.0,198.0,4.3
+2024-11-19 06:08,2024-11-19,Corrida,Corrida,Vitória - Pirâmide 79 45',"3,10 km",19.0,5:59 /km,173.0,192.0,3.3
+2024-11-17 10:35,2024-11-17,Força,Treino de força,Força,,68.0,,75.0,113.0,0.1
+2024-11-15 18:45,2024-11-15,Corrida,Corrida,"Vitória - Intervalado HIIT 81 10x1'30""",,49.0,,177.0,194.0,4.2
+2024-11-15 10:04,2024-11-15,Força,Treino de força,Força,,49.0,,88.0,137.0,0.3
+2024-11-12 17:40,2024-11-12,Força,Treino de força,Força,,51.0,,,,0.1
+2024-11-12 06:09,2024-11-12,Corrida,Corrida,Vitória - Contínuo 2 82 45',"4,87 km",30.0,6:01 /km,,,1.1
+2024-11-12 05:55,2024-11-12,Corrida,Corrida,Vitória - Contínuo 2 82 45',"1,60 km",11.0,6:10 /km,,,0.6
+2024-11-10 09:43,2024-11-10,Força,Treino de força,Força,,47.0,,108.0,158.0,0.7
+2024-11-07 19:25,2024-11-07,Força,Treino de força,Força,,60.0,,90.0,144.0,0.4
+2024-11-05 20:08,2024-11-05,Força,Treino de força,Força,,47.0,,125.0,174.0,2.1
+2024-11-05 19:42,2024-11-05,Corrida,Corrida em esteira,Regenerativo 40',"3,12 km",20.0,6:20 /km,176.0,188.0,3.3
+2024-11-03 07:11,2024-11-03,Corrida,Corrida,Domingos Martins Corrida,"5,35 km",33.0,6:14 /km,191.0,201.0,4.4
+2024-11-01 16:19,2024-11-01,Força,Treino de força,Força,,57.0,,97.0,160.0,0.8
+2024-10-29 20:28,2024-10-29,Força,Treino de força,Força,,33.0,,109.0,162.0,0.6
+2024-10-29 19:41,2024-10-29,Corrida,Corrida em esteira,Corrida em esteira,"6,30 km",40.0,6:18 /km,172.0,190.0,4.0
+2024-10-28 18:02,2024-10-28,Bike,Ciclismo em local fechado,Ciclismo em local fechado,,12.0,,132.0,153.0,1.3
+2024-10-28 17:03,2024-10-28,Força,Treino de força,Força,,57.0,,85.0,148.0,0.2
+2024-10-26 20:00,2024-10-26,Corrida,Corrida,Vitória Corrida,"10,00 km",63.0,6:16 /km,195.0,204.0,5.0
+2024-10-24 19:09,2024-10-24,Outros,Elíptico,Elíptico,,6.0,,159.0,178.0,1.8
+2024-10-24 18:18,2024-10-24,Força,Treino de força,Força,,50.0,,106.0,162.0,1.2
+2024-10-22 19:40,2024-10-22,Força,Treino de força,Força,,52.0,,101.0,166.0,1.2
+2024-10-22 06:10,2024-10-22,Corrida,Corrida,Vitória - Regenerativo 75 40',"6,26 km",40.0,6:23 /km,183.0,196.0,4.5
+2024-10-21 18:34,2024-10-21,Outros,Elíptico,Elíptico,,10.0,,147.0,167.0,2.2
+2024-10-21 17:42,2024-10-21,Força,Treino de força,Força,,50.0,,80.0,118.0,0.2
+2024-10-20 10:35,2024-10-20,Corrida,Corrida em esteira,Corrida em esteira,"2,05 km",13.0,6:16 /km,171.0,187.0,3.1
+2024-10-20 09:51,2024-10-20,Corrida,Corrida,Vitória Corrida,"3,01 km",19.0,6:07 /km,170.0,191.0,3.3
+2024-10-18 18:15,2024-10-18,Força,Treino de força,Força,,63.0,,96.0,164.0,1.1
+2024-10-17 07:31,2024-10-17,Outros,Caminhada,Vitória Caminhada,"0,47 km",15.0,,105.0,137.0,0.3
+2024-10-17 07:28,2024-10-17,Corrida,Corrida,Vitória Corrida,"0,09 km",1.0,5:33 /km,113.0,124.0,0.0
+2024-10-17 07:25,2024-10-17,Corrida,Corrida,Vitória Corrida,"0,12 km",1.0,5:33 /km,126.0,151.0,0.2
+2024-10-17 07:22,2024-10-17,Corrida,Corrida,Vitória Corrida,"0,14 km",2.0,8:34 /km,114.0,129.0,0.1
+2024-10-17 07:18,2024-10-17,Corrida,Corrida,Vitória Corrida,"0,15 km",1.0,6:27 /km,143.0,152.0,0.3
+2024-10-17 07:16,2024-10-17,Corrida,Corrida,Vitória Corrida,"0,12 km",1.0,6:23 /km,127.0,141.0,0.2
+2024-10-17 07:14,2024-10-17,Corrida,Corrida,Vitória Corrida,"0,09 km",1.0,8:09 /km,136.0,147.0,0.1
+2024-10-17 06:56,2024-10-17,Bike,Ciclismo,Vitória Ciclismo,"1,43 km",7.0,"11,5 km/h",135.0,142.0,1.4
+2024-10-17 06:24,2024-10-17,Corrida,Corrida,"Vitória - Intervalado SIT 81 15x30""",,23.0,,177.0,196.0,3.4
+2024-10-17 05:50,2024-10-17,Bike,Ciclismo,Vitória Ciclismo,"1,88 km",10.0,"11,1 km/h",118.0,143.0,0.9
+2024-10-16 19:33 Cic,2024-10-16,Bike,Ciclismo,Ciclismo,,0.0,,116.0,116.0,0.0
+2024-10-16 19:33 Cic,2024-10-16,Bike,Ciclismo,Vitória Ciclismo,,0.0,,126.0,126.0,0.0
+2024-10-16 19:33 Cic,2024-10-16,Bike,Ciclismo,Ciclismo,,0.0,,131.0,131.0,0.0
+2024-10-16 19:33 Cic,2024-10-16,Bike,Ciclismo,Vitória Ciclismo,,0.0,"2,4 km/h",115.0,115.0,0.0
+2024-10-16 19:33 Cic,2024-10-16,Bike,Ciclismo,Ciclismo,,0.0,,109.0,109.0,0.0
+2024-10-16 19:29,2024-10-16,Bike,Ciclismo,Ciclismo,,0.0,,133.0,133.0,0.0
+2024-10-16 19:26,2024-10-16,Bike,Ciclismo,Vitória Ciclismo,,0.0,,74.0,74.0,0.0
+2024-10-16 18:18,2024-10-16,Força,Treino de força,Força,,62.0,,79.0,124.0,0.2

@@ -1,0 +1,159 @@
+id,data,ambiente,categoria,titulo,km,min,vel_kmh,fc_media,te_aerobico
+2024-10-17 05:50,2024-10-17,Rua,Deslocamento,Vitória Ciclismo,1.9,10.2,11.1,118.0,0.9
+2024-10-17 06:56,2024-10-17,Rua,Deslocamento,Vitória Ciclismo,1.4,7.4,11.5,135.0,1.4
+2024-10-28 18:02,2024-10-28,Indoor,Treino,Ciclismo em local fechado,0.0,12.1,,132.0,1.3
+2024-11-27 18:33,2024-11-27,Indoor,Treino,Indoor Cycling,0.0,20.5,,130.0,1.6
+2024-12-15 07:24,2024-12-15,Rua,Deslocamento,Vitória Ciclismo,1.6,8.7,11.1,133.0,0.7
+2024-12-17 06:48,2024-12-17,Rua,Deslocamento,Vitória Ciclismo,1.5,6.2,14.3,134.0,0.6
+2024-12-20 07:05,2024-12-20,Rua,Deslocamento,Vitória Ciclismo,2.0,20.8,5.9,120.0,0.6
+2024-12-22 10:03,2024-12-22,Indoor,Treino,Bicicleta estática,0.0,20.1,,132.0,1.2
+2024-12-28 11:02,2024-12-28,Rua,Deslocamento,Vitória Ciclismo,1.6,7.3,13.5,137.0,0.8
+2024-12-31 06:32,2024-12-31,Rua,Deslocamento,Vitória Ciclismo,1.6,12.0,7.9,125.0,0.8
+2025-01-02 16:53,2025-01-02,Indoor,Treino,Bicicleta estática,0.0,20.1,,144.0,2.2
+2025-01-15 10:48,2025-01-15,Indoor,Treino,Bicicleta estática,0.0,10.6,,135.0,1.1
+2025-01-21 11:15,2025-01-21,Indoor,Treino,Bicicleta estática,0.0,11.2,,140.0,1.8
+2025-01-31 18:49,2025-01-31,Rua,Treino,Vitória Ciclismo,12.4,59.2,12.5,103.0,0.5
+2025-02-04 18:49,2025-02-04,Indoor,Treino,Bicicleta estática,0.0,20.3,,152.0,2.7
+2025-02-09 18:45,2025-02-09,Rua,Deslocamento,Vitória Ciclismo,1.6,9.2,10.2,127.0,0.7
+2025-02-12 06:40,2025-02-12,Rua,Deslocamento,Vitória Ciclismo,1.6,7.4,13.3,135.0,0.8
+2025-02-14 07:47,2025-02-14,Indoor,Treino,Bicicleta estática,0.0,10.2,,142.0,1.8
+2025-03-02 12:02,2025-03-02,Rua,Deslocamento,Vitória Ciclismo,3.0,17.3,10.6,106.0,0.3
+2025-03-04 11:06,2025-03-04,Rua,Deslocamento,Vitória Ciclismo,4.0,30.4,7.8,106.0,0.3
+2025-03-04 13:55,2025-03-04,Rua,Deslocamento,Vitória Ciclismo,4.0,15.5,15.5,126.0,0.8
+2025-03-06 19:21,2025-03-06,Rua,Deslocamento,Vitória Ciclismo,2.3,8.8,15.6,131.0,0.7
+2025-03-07 15:42,2025-03-07,Indoor,Treino,Bicicleta estática,0.0,10.2,,131.0,0.9
+2025-03-08 07:36,2025-03-08,Rua,Deslocamento,Vitória Ciclismo,3.5,12.7,16.4,144.0,1.8
+2025-03-08 09:51,2025-03-08,Rua,Deslocamento,Vitória Ciclismo,3.6,13.1,16.6,139.0,1.3
+2025-03-11 06:55,2025-03-11,Rua,Deslocamento,Vitória Ciclismo,1.6,7.3,12.8,132.0,0.6
+2025-03-12 07:49,2025-03-12,Rua,Deslocamento,Vitória Ciclismo,1.6,6.3,15.6,84.0,0.0
+2025-03-13 06:49,2025-03-13,Rua,Deslocamento,Vitória Ciclismo,1.5,7.6,12.2,129.0,0.5
+2025-03-14 08:11,2025-03-14,Rua,Deslocamento,Vitória Ciclismo,1.8,7.4,14.5,110.0,0.2
+2025-03-20 09:03,2025-03-20,Indoor,Treino,Bicicleta estática,0.0,10.1,,150.0,2.0
+2025-03-21 05:38,2025-03-21,Rua,Deslocamento,Vitória Ciclismo,2.0,7.8,15.4,100.0,0.1
+2025-03-21 07:12,2025-03-21,Rua,Deslocamento,Vitória Ciclismo,1.8,8.9,12.1,106.0,0.2
+2025-03-23 07:30,2025-03-23,Rua,Deslocamento,Vitória Ciclismo,2.8,9.2,18.1,130.0,0.7
+2025-03-24 07:19,2025-03-24,Indoor,Treino,Bicicleta estática,0.0,40.6,,169.0,3.5
+2025-03-25 06:38,2025-03-25,Rua,Deslocamento,Vitória Ciclismo,3.7,15.2,14.5,127.0,0.8
+2025-03-29 12:34,2025-03-29,Indoor,Treino,Bicicleta estática,0.0,10.1,,154.0,2.1
+2025-03-30 14:10,2025-03-30,Rua,Deslocamento,Vitória Ciclismo,5.0,29.9,10.1,122.0,1.0
+2025-04-02 07:32,2025-04-02,Rua,Deslocamento,Vitória Ciclismo,3.7,14.3,15.6,115.0,0.3
+2025-04-02 15:45,2025-04-02,Rua,Deslocamento,Vitória Ciclismo,2.4,9.2,15.9,118.0,0.4
+2025-04-02 17:36,2025-04-02,Indoor,Treino,Bicicleta estática,0.0,44.8,,155.0,3.2
+2025-04-02 18:40,2025-04-02,Rua,Deslocamento,Vitória Ciclismo,2.6,10.1,15.6,120.0,0.4
+2025-04-03 05:16,2025-04-03,Rua,Deslocamento,Vitória Ciclismo,3.8,14.4,16.0,121.0,0.6
+2025-04-03 05:56,2025-04-03,Rua,Deslocamento,Vitória Ciclismo,1.8,4.5,24.5,151.0,1.2
+2025-04-03 06:08,2025-04-03,Rua,Deslocamento,Vitória Ciclismo,1.8,4.5,24.6,156.0,1.1
+2025-04-03 06:19,2025-04-03,Rua,Deslocamento,Vitória Ciclismo,1.8,4.8,23.2,154.0,1.1
+2025-04-03 06:48,2025-04-03,Rua,Deslocamento,Vitória Ciclismo,4.6,19.3,14.3,120.0,0.6
+2025-04-03 08:44,2025-04-03,Rua,Deslocamento,Vitória Ciclismo,1.8,19.6,5.6,105.0,0.4
+2025-04-05 05:45,2025-04-05,Rua,Deslocamento,Vitória Ciclismo,3.6,13.2,16.2,110.0,0.3
+2025-04-05 07:53,2025-04-05,Rua,Deslocamento,Vitória Ciclismo,3.8,14.9,15.4,101.0,0.2
+2025-04-14 07:31,2025-04-14,Rua,Deslocamento,Vitória Ciclismo,3.9,17.8,13.1,121.0,0.7
+2025-04-15 06:58,2025-04-15,Rua,Deslocamento,Vitória Ciclismo,2.0,7.7,15.3,126.0,0.4
+2025-04-16 05:41,2025-04-16,Rua,Deslocamento,Vitória Ciclismo,3.7,13.4,16.5,121.0,0.5
+2025-04-16 07:23,2025-04-16,Rua,Deslocamento,Vitória Ciclismo,3.7,15.0,14.9,114.0,0.3
+2025-04-18 10:11,2025-04-18,Rua,Deslocamento,Vitória Ciclismo,2.5,10.1,14.8,127.0,0.8
+2025-04-18 10:32,2025-04-18,Indoor,Treino,Bicicleta estática,0.0,46.0,,157.0,3.1
+2025-04-18 11:21,2025-04-18,Rua,Deslocamento,Vitória Ciclismo,2.5,7.4,20.6,135.0,0.8
+2025-04-20 10:22,2025-04-20,Rua,Deslocamento,Vitória Ciclismo,3.4,15.4,13.1,128.0,0.7
+2025-04-21 11:23,2025-04-21,Rua,Treino,Vitória Ciclismo,20.0,57.8,20.8,153.0,3.0
+2025-04-24 05:27,2025-04-24,Rua,Deslocamento,Vitória Ciclismo,4.1,15.2,16.1,120.0,0.5
+2025-04-24 05:49,2025-04-24,Rua,Treino,Vitória Ciclismo,25.2,75.3,20.1,146.0,2.6
+2025-04-30 05:40,2025-04-30,Rua,Deslocamento,Vitória Ciclismo,3.7,13.9,15.9,121.0,0.5
+2025-04-30 07:16,2025-04-30,Rua,Deslocamento,Vitória Ciclismo,3.3,11.5,17.2,119.0,0.4
+2025-05-01 09:11,2025-05-01,Rua,Treino,Vitória Ciclismo,30.2,87.1,20.8,155.0,3.2
+2025-05-03 07:01,2025-05-03,Rua,Deslocamento,Vitória Ciclismo,1.8,7.4,14.2,113.0,0.2
+2025-05-05 05:48,2025-05-05,Rua,Deslocamento,Vitória Ciclismo,3.7,13.8,15.9,115.0,0.3
+2025-05-05 07:09,2025-05-05,Rua,Deslocamento,Vitória Ciclismo,3.8,13.5,17.1,134.0,0.9
+2025-05-06 05:23,2025-05-06,Rua,Deslocamento,Vitória Ciclismo,3.7,13.7,16.3,121.0,0.5
+2025-05-06 09:08,2025-05-06,Rua,Deslocamento,Vitória Ciclismo,1.5,5.7,15.5,129.0,0.4
+2025-05-07 05:45,2025-05-07,Rua,Deslocamento,Vitória Ciclismo,3.7,22.6,9.8,97.0,0.2
+2025-05-07 07:27,2025-05-07,Rua,Deslocamento,Vitória Ciclismo,3.9,13.9,16.7,122.0,0.5
+2025-05-19 18:44,2025-05-19,Rua,Deslocamento,Vitória Ciclismo,6.4,18.5,20.8,126.0,1.0
+2025-05-22 05:51,2025-05-22,Rua,Treino,Vitória Ciclismo,20.3,45.4,26.8,150.0,2.4
+2025-05-25 10:21,2025-05-25,Rua,Treino,Vitória Ciclismo,25.9,70.2,22.1,150.0,2.9
+2025-05-29 18:28,2025-05-29,Indoor,Treino,Bicicleta estática,0.0,63.2,,131.0,2.0
+2025-06-01 05:35,2025-06-01,Rua,Treino,Vitória Ciclismo,60.1,155.1,23.3,146.0,3.0
+2025-06-28 10:58,2025-06-28,Rua,Deslocamento,Vitória Ciclismo,5.2,16.5,19.0,144.0,1.9
+2025-06-29 05:46,2025-06-29,Rua,Treino,Vitória Ciclismo,63.0,161.8,23.4,144.0,3.1
+2025-06-30 07:11,2025-06-30,Rua,Deslocamento,Vitória Ciclismo,3.8,14.6,15.7,130.0,0.9
+2025-07-01 19:10,2025-07-01,Rua,Deslocamento,Vitória Ciclismo,5.0,13.9,21.6,140.0,1.6
+2025-07-01 19:44,2025-07-01,Rua,Treino,Vitória Ciclismo,9.9,32.0,18.5,155.0,2.6
+2025-07-02 07:25,2025-07-02,Rua,Deslocamento,Vitória Ciclismo,3.9,14.7,15.9,119.0,0.4
+2025-07-08 05:29,2025-07-08,Rua,Deslocamento,Vitória Ciclismo,3.9,11.7,20.0,154.0,2.0
+2025-07-09 05:39,2025-07-09,Rua,Deslocamento,Vitória Ciclismo,3.6,14.3,15.2,120.0,0.5
+2025-07-09 07:19,2025-07-09,Rua,Deslocamento,Vitória Ciclismo,4.2,15.4,16.2,120.0,0.4
+2025-07-15 05:33,2025-07-15,Rua,Deslocamento,Vitória Ciclismo,3.9,11.9,19.4,111.0,0.2
+2025-07-15 07:09,2025-07-15,Rua,Deslocamento,Vitória Ciclismo,3.1,10.5,17.5,111.0,0.4
+2025-07-18 15:09,2025-07-18,Rua,Deslocamento,Vitória Ciclismo,5.8,18.8,18.6,135.0,2.1
+2025-07-18 18:00,2025-07-18,Rua,Deslocamento,Vitória Ciclismo,6.7,18.0,22.4,129.0,2.0
+2025-07-21 07:15,2025-07-21,Rua,Deslocamento,Vitória Ciclismo,3.7,44.5,5.0,120.0,0.9
+2025-07-22 05:54,2025-07-22,Rua,Deslocamento,Vitória Ciclismo,3.8,11.3,20.4,121.0,0.7
+2025-07-22 06:10,2025-07-22,Rua,Treino,Vitória Ciclismo,33.2,69.9,28.5,156.0,3.6
+2025-07-22 07:31,2025-07-22,Rua,Deslocamento,Vitória Ciclismo,4.7,15.0,18.7,124.0,1.2
+2025-07-28 09:05,2025-07-28,Rua,Deslocamento,Vitória Ciclismo,5.6,16.8,20.2,148.0,2.4
+2025-08-04 16:40,2025-08-04,Indoor,Treino,Bicicleta estática,0.0,20.1,,168.0,3.2
+2025-08-05 05:55,2025-08-05,Rua,Deslocamento,Vitória Ciclismo,2.4,6.8,21.0,110.0,0.3
+2025-08-05 06:06,2025-08-05,Rua,Treino,Vitória Ciclismo,25.2,59.7,25.3,156.0,3.8
+2025-08-05 07:16,2025-08-05,Rua,Deslocamento,Vitória Ciclismo,4.8,13.9,20.7,136.0,1.9
+2025-08-12 05:37,2025-08-12,Rua,Deslocamento,Vitória Ciclismo,3.8,12.2,19.0,131.0,1.5
+2025-08-12 07:10,2025-08-12,Rua,Deslocamento,Vitória Ciclismo,4.8,15.1,18.8,123.0,1.6
+2025-09-08 17:39,2025-09-08,Rua,Treino,Rio de Janeiro Ciclismo,9.5,44.2,12.9,118.0,1.5
+2025-09-10 07:24,2025-09-10,Rua,Deslocamento,Rio de Janeiro Ciclismo,6.0,28.0,12.8,133.0,2.2
+2025-09-10 09:55,2025-09-10,Rua,Deslocamento,Rio de Janeiro Ciclismo,4.6,21.1,13.2,119.0,0.9
+2025-09-10 12:54,2025-09-10,Rua,Deslocamento,Rio de Janeiro Ciclismo,5.3,23.5,13.5,124.0,2.0
+2025-10-02 07:25,2025-10-02,Indoor,Treino,Bike W2 50` = Treino leve no plano on Tick Tock in Watopia,25.4,50.2,29.9,155.0,3.5
+2025-10-04 12:44,2025-10-04,Indoor,Treino,Bike W2 1h = Treino leve no plano on Tick Tock in Watopia,31.4,60.2,31.1,161.0,4.2
+2025-10-11 07:24,2025-10-11,Indoor,Treino,Bicicleta estática,0.0,27.6,,136.0,2.6
+2025-10-12 08:59,2025-10-12,Indoor,Treino,Watopia,31.7,73.8,27.1,149.0,3.3
+2025-10-16 07:06,2025-10-16,Indoor,Treino,FTP Ramp Test on Tick Tock in Watopia,10.6,23.6,28.6,155.0,3.1
+2025-10-16 07:52,2025-10-16,Indoor,Treino,Bicicleta estática,0.0,12.4,,168.0,3.0
+2025-10-18 18:23,2025-10-18,Indoor,Treino,Bike W2 1h 20  = Treino leve no plano on Tick Tock in Watopi,35.1,80.1,26.2,143.0,3.2
+2025-10-21 06:49,2025-10-21,Indoor,Treino,Bike W2 40` = Treino leve no plano on Tick Tock in Watopia,18.6,40.3,27.4,152.0,3.3
+2025-10-28 07:15,2025-10-28,Indoor,Treino,Bike W3 55  = Big gear on Beach Island Loop in Watopia,23.1,55.0,26.4,156.0,3.7
+2025-11-01 11:54,2025-11-01,Indoor,Treino,Bike W2 1h 30  = Endurance on Tick Tock in Watopia,46.0,90.1,30.3,169.0,5.0
+2025-11-04 06:51,2025-11-04,Indoor,Treino,Bike W5 42  = Microintervalos VO on Tick Tock in Watopia,20.9,42.3,29.4,158.0,3.7
+2025-11-06 16:48,2025-11-06,Indoor,Treino,Bike W2 45` = Treino leve no plano on Volcano Flat in Watopi,21.8,45.1,28.8,157.0,3.5
+2025-11-08 05:35,2025-11-08,Indoor,Treino,Bike W3 50 = Tempo contnuo com retomadas on Tick Tock in Wat,25.0,50.0,29.6,153.0,3.3
+2025-11-13 06:52,2025-11-13,Indoor,Treino,Bike W4 54  = Retomadas curtas (acelerao) on Tick Tock in Wa,25.9,54.2,28.5,162.0,4.0
+2025-11-17 08:33,2025-11-17,Indoor,Treino,Bike W4 51  = Retomadas curtas (acelerao) on Tick Tock in Wa,25.5,51.0,29.4,156.0,3.6
+2025-11-22 05:46,2025-11-22,Indoor,Treino,Bike W3 1h = Tempo contnuo com retomadas on Tempus Fugit in ,14.7,30.2,29.2,147.0,2.8
+2025-11-25 06:07,2025-11-25,Indoor,Treino,Bike W3 42  = Treino em ritmo de prova on Tick Tock in Watop,18.8,32.0,26.6,153.0,3.0
+2025-12-03 11:49,2025-12-03,Indoor,Treino,Ciclismo em local fechado,0.0,10.2,,118.0,0.5
+2026-01-14 12:45,2026-01-14,Indoor,Treino,Ciclismo em local fechado,0.0,10.5,,141.0,2.2
+2026-02-18 16:16,2026-02-18,Indoor,Treino,Ciclismo em local fechado,0.0,20.0,,149.0,2.8
+2026-02-20 18:04,2026-02-20,Indoor,Treino,Ciclismo em local fechado,0.0,20.1,,125.0,2.0
+2026-02-28 11:17,2026-02-28,Indoor,Treino,Ciclismo em local fechado,0.0,22.6,,112.0,0.8
+2026-03-06 17:37,2026-03-06,Indoor,Treino,Ciclismo em local fechado,0.0,20.3,,119.0,0.9
+2026-03-12 19:24,2026-03-12,Indoor,Treino,Ciclismo em local fechado,0.0,32.7,,136.0,2.3
+2026-03-14 11:36,2026-03-14,Indoor,Treino,Ciclismo em local fechado,0.0,60.1,,141.0,2.8
+2026-03-17 19:42,2026-03-17,Indoor,Treino,Ciclismo em local fechado,0.0,15.0,,157.0,2.6
+2026-03-18 19:16,2026-03-18,Indoor,Treino,Ciclismo em local fechado,0.0,30.0,,133.0,2.0
+2026-04-07 20:09,2026-04-07,Indoor,Treino,Ciclismo em local fechado,0.0,5.1,,128.0,0.8
+2026-04-15 05:48,2026-04-15,Rua,Treino,Vitória - Bike W2 30` = Treino leve no pla,12.6,30.2,25.2,149.0,3.0
+2026-04-17 06:01,2026-04-17,Rua,Treino,Vitória - Bike W2 35` = Treino leve no pla,14.3,35.9,23.9,140.0,2.7
+2026-05-20 05:39,2026-05-20,Indoor,Treino,Bike W2 35` = Treino leve no pla,0.0,35.2,,148.0,3.2
+2026-05-25 06:14,2026-05-25,Indoor,Treino,Ciclismo em local fechado,0.0,35.0,,144.0,3.1
+2026-05-29 06:21,2026-05-29,Indoor,Treino,Bike W2 45` = Treino leve no pla,0.0,45.0,,145.0,3.3
+2026-06-01 06:34,2026-06-01,Indoor,Treino,Bike W2 40` = Treino leve no pla,0.0,40.0,,149.0,3.3
+2026-06-08 06:07,2026-06-08,Indoor,Treino,Bike W2 45` = Treino leve,0.0,45.1,,158.0,4.0
+2026-06-09 06:08,2026-06-09,Indoor,Treino,Bike W2 50` = Treino leve,23.8,50.1,28.5,151.0,3.4
+2026-06-11 05:50,2026-06-11,Indoor,Treino,Bike W2 1h = Treino leve,0.0,60.2,,154.0,3.8
+2026-06-12 06:31,2026-06-12,Indoor,Treino,Bike W2 45` = Recovery,0.0,45.0,,134.0,2.3
+2026-08-18 10:12,2026-08-18,Indoor,Treino,Bike Z2,0.0,55.0,,162.0,4.5
+2026-08-25 06:27,2026-08-25,Indoor,Treino,Bike Z2,0.0,30.7,,152.0,3.2
+2026-09-29 05:48,2026-09-29,Rua,Deslocamento,Vitória Ciclismo,2.2,8.5,15.4,137.0,1.9
+2026-09-29 05:59,2026-09-29,Rua,Treino,Vitória Ciclismo,12.0,30.4,23.6,158.0,3.3
+2026-10-06 06:30,2026-10-06,Indoor,Treino,Ciclismo Bloco Força,0.0,58.1,,144.0,3.2
+2026-10-08 06:11,2026-10-08,Rua,Treino,Vitória - Ciclismo Regenerativo,23.7,58.6,24.2,164.0,4.3
+2026-10-10 06:10,2026-10-10,Rua,Treino,Vitória Ciclismo,8.0,20.6,23.4,165.0,3.2
+2026-10-10 06:52,2026-10-10,Rua,Treino,Serra Ciclismo,10.8,25.8,25.1,163.0,3.4
+2026-10-15 06:14,2026-10-15,Rua,Treino,Vitória - Ciclismo Regenerativo,15.9,37.8,25.3,156.0,3.5
+2026-10-20 06:16,2026-10-20,Indoor,Treino,Ciclismo,0.0,58.4,,152.0,3.5
+2026-10-22 07:07,2026-10-22,Indoor,Treino,Ciclismo Regenerativo,0.0,75.1,,140.0,3.1
+2026-11-03 06:11,2026-11-03,Rua,Treino,Serra - Ciclismo,27.9,91.9,18.2,151.0,3.8
+2026-11-05 05:43,2026-11-05,Rua,Treino,Vitória - Ciclismo,28.7,67.9,25.4,165.0,4.6
+2026-11-09 19:04,2026-11-09,Indoor,Treino,Ciclismo em local fechado,0.0,15.2,,149.0,2.5
+2026-11-24 18:35,2026-11-24,Indoor,Treino,Ciclismo em local fechado,0.0,20.6,,134.0,2.1
+2026-11-27 11:23,2026-11-27,Indoor,Treino,Ciclismo em local fechado,0.0,10.4,,127.0,1.7
+2026-12-05 05:24,2026-12-05,Rua,Treino,Pedalada matinal,40.5,155.9,20.6,149.0,
