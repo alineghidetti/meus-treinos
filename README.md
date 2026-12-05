@@ -10,6 +10,7 @@ css/estilo.css      visual (cores, cartões, layout)
 js/dados.js         carrega as tabelas da pasta dados/
 js/app.js           gráficos e tabelas (D3)
 dados/*.csv         os dados, uma tabela por arquivo
+dados/treinos/      detalhe de cada treino (parciais e séries para os gráficos)
 scripts/            sincronização com o Strava e recálculo dos resumos
 .github/workflows/  atualização automática (2x por dia)
 ```
@@ -35,7 +36,11 @@ o GitHub busca os treinos novos no Strava e atualiza a pasta `dados/` sozinho.
 - Continuam à mão: `musculacao.csv` (cargas), as tabelas `retorno*.csv` (protocolo do retorno da corrida)
   e os textos e indicadores de referência (pace dos 10 km, ritmos de referência etc.).
 - O histórico não muda: só os períodos com treino novo são recalculados.
-- **Mapas:** o trajeto dos treinos ao ar livre vai para `dados/rotas.csv` e aparece no card "Treinos na rua".
+- **Página do treino:** clicar em qualquer treino abre os detalhes, como no Strava: números do treino,
+  mapa (treinos na rua), gráficos de ritmo/velocidade, FC, altimetria e cadência, e as parciais
+  (por km na corrida, a cada 5 km na bike, a cada 100 m na natação). O detalhe de cada treino fica em
+  `dados/treinos/<data_hora>.json` (sem coordenadas); a sincronização baixa até 40 por vez.
+- **Mapas:** o trajeto dos treinos ao ar livre vai para `dados/rotas.csv` e aparece na página do treino.
   Como o site é público, os primeiros e os últimos 400 m de cada pedalada e corrida são cortados
   (para não mostrar de onde você sai). Natação no mar não é cortada.
   Para preencher os mapas dos treinos antigos: **Actions → Sincroniza treinos do Strava → Run workflow**

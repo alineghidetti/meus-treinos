@@ -504,7 +504,7 @@ TP.decodifica = (str) => {
   }
   return pts;
 };
-window.TPT = { id: null, voltar: 'inicio' };
+window.TPT = { id: null, voltar: 'inicio', det: null };
 // procura pelo id exato e, se não achar, pelo mesmo início com 1 minuto de diferença
 TP.porId = (tabela, id) => {
   const d = dash.data(tabela); if (d.status !== 'ok' || !id) return null;
@@ -518,13 +518,28 @@ TP.treino = () => {
   const rota = TP.porId('rotas', a.id);
   return { a, det: tab ? TP.porId(tab, a.id) : null, rota: rota && rota.polyline ? rota.polyline : null };
 };
+// detalhe do treino (parciais e séries), gerado por scripts/detalhes.py
+TP.DET = {};
+TP.indiceDet = null;
+TP.carregaDet = (id) => {
+  const nome = id.replace(' ', '_').replace(/:/g, '');
+  TP.indiceDet = TP.indiceDet || fetch('dados/treinos/indice.json', { cache: 'no-cache' }).then(r => r.ok ? r.json() : []).catch(() => []);
+  return TP.DET[id] || (TP.DET[id] = TP.indiceDet.then(lista => !lista.includes(nome) ? null
+    : fetch('dados/treinos/' + nome + '.json', { cache: 'no-cache' }).then(r => r.ok ? r.json() : null).catch(() => null)));
+};
 TP.abreTreino = (id) => {
   const atual = document.querySelector('.tp .side button[aria-selected="true"]');
   if (atual) TPT.voltar = atual.dataset.tab;
   TPT.id = id; showTab('treino');
   try { history.replaceState(null, '', '#treino/' + encodeURIComponent(id)); } catch (e) {}
-  ['treino-cab', 'treino-stats', 'treino-mapa'].forEach(n => dash.draw(n));
+  TPT.det = null;
+  ['treino-cab', 'treino-stats', 'treino-mapa', 'treino-graf', 'treino-parc'].forEach(n => dash.draw(n));
   document.querySelector('.tp .top').scrollIntoView({ block: 'start' });
+  const x = TP.treino();
+  if (x) TP.carregaDet(x.a.id).then(d => {
+    if (TPT.id !== id || !d) return;
+    TPT.det = d; ['treino-stats', 'treino-graf', 'treino-parc'].forEach(n => dash.draw(n));
+  });
 };
 document.getElementById('t-voltar').addEventListener('click', () => TP.abre(TPT.voltar || 'inicio'));
 // linhas das tabelas (natação, bike, corrida, todos os treinos)
@@ -573,6 +588,14 @@ TP.stats = (a, det) => {
 dash.draw('treino-stats', (el) => {
   const x = TP.treino(); if (!x) { el.replaceChildren(); return; }
   const lista = TP.stats(x.a, x.det), grade = TP.el('div', 't-grade');
+  const r = (TPT.det && TPT.det.resumo) || {}, tem = (l) => lista.some(s => s[1] === l);
+  const dur = (s) => s >= 3600 ? Math.floor(s / 3600) + 'h ' + String(Math.round(s % 3600 / 60)).padStart(2, '0') + 'min' : Math.round(s / 60) + ' min';
+  if (r.mov_s && r.tot_s && r.tot_s - r.mov_s >= 60) lista.push([dur(r.mov_s), 'Tempo em movimento']);
+  if (r.elev_m) lista.push([r.elev_m + ' m', 'Ganho de elevação']);
+  if (r.watts && x.a.modalidade === 'Bike') lista.push([r.watts + ' W', 'Potência média']);
+  if (r.vel_max_kmh && x.a.modalidade === 'Bike') lista.push([TP.dec(r.vel_max_kmh, 1) + ' km/h', 'Velocidade máxima']);
+  if (r.cal) lista.push([r.cal + ' kcal', 'Calorias']);
+  if (r.esforco && !tem('Esforço relativo')) lista.push([r.esforco, 'Esforço relativo']);
   lista.forEach(([v, l], i) => { const d = TP.el('div', i < 3 ? 't-big' : 't-sm'); d.append(TP.el('b', null, String(v)), TP.el('span', 'muted', l)); grade.appendChild(d); });
   const extra = [];
   if (TP.ABA_MOD[x.a.modalidade]) { const b = TP.el('button', 'link', 'Ver evolução em ' + x.a.modalidade + ' →'); b.type = 'button'; b.onclick = () => TP.abre(TP.ABA_MOD[x.a.modalidade]); extra.push(b); }
@@ -610,6 +633,122 @@ dash.draw('treino-mapa', (el) => {
   m.fitBounds(el._linha.getBounds(), { padding: [20, 20] });
 });
 TP_CHARTS.push('treino-mapa');
+
+// gráficos do treino: painéis empilhados com o mesmo eixo (distância ou tempo) e cursor sincronizado
+TP.paineis = (mod, s) => {
+  const P = [], v = s.v, ok = (a) => a && a.some(n => n != null && n > 0);
+  const media = (a) => { const b = a.filter(n => n != null); return b.length ? d3.mean(b) : null; };
+  if (ok(v)) {
+    if (mod === 'Corrida') P.push({ nome: 'Pace', y: v.map(n => n > 0.8 ? Math.min(12, 1000 / n / 60) : null), inv: true, fmt: (n) => TP.pace(n) + ' /km', tick: TP.pace });
+    else if (mod === 'Natação') P.push({ nome: 'Ritmo', y: v.map(n => n > 0.2 ? Math.min(300, 100 / n) : null), inv: true, fmt: (n) => TP.mmss(n) + ' /100 m', tick: TP.mmss });
+    else P.push({ nome: 'Velocidade', y: v.map(n => n == null ? null : n * 3.6), fmt: (n) => TP.dec(n, 1) + ' km/h', tick: (n) => n });
+  }
+  if (ok(s.fc)) P.push({ nome: 'Frequência cardíaca', y: s.fc.map(n => n > 0 ? n : null), fmt: (n) => Math.round(n) + ' bpm', tick: (n) => n });
+  if (s.alt && s.alt.length && d3.max(s.alt) - d3.min(s.alt) >= 3) P.push({ nome: 'Altimetria', y: s.alt, area: true, fmt: (n) => Math.round(n) + ' m', tick: (n) => n });
+  if (ok(s.cad)) P.push({ nome: 'Cadência', y: s.cad.map(n => n > 0 ? n : null), fmt: (n) => Math.round(n) + (mod === 'Corrida' ? ' ppm' : mod === 'Bike' ? ' rpm' : '/min'), tick: (n) => n });
+  P.forEach(p => { p.med = media(p.y); });
+  // velocidade/ritmo médio oficial: distância total ÷ tempo em movimento
+  const fim = s.d && s.mov ? s.d.length - 1 : -1, vm = fim > 0 && s.mov[fim] > 0 ? s.d[fim] * 1000 / s.mov[fim] : null;
+  if (vm && P.length && ok(v)) P[0].med = mod === 'Corrida' ? 1000 / vm / 60 : mod === 'Natação' ? 100 / vm : vm * 3.6;
+  return P;
+};
+dash.draw('treino-graf', (el) => {
+  const x = TP.treino(), card = el.closest('.c'), det = TPT.det, s = det && det.series;
+  el.replaceChildren();
+  if (!x || !s || !(s.d || s.t)) { card.hidden = true; return; }
+  const mod = x.a.modalidade, ci = TP.MODC[mod], cor = TP.col(ci == null ? -1 : ci);
+  const porD = s.d && s.d[s.d.length - 1] >= 0.2, X = porD ? s.d : (s.mov || s.t).map(n => n / 60);
+  const P = TP.paineis(mod, s);
+  if (!P.length) { card.hidden = true; return; }
+  card.hidden = false; card.style.setProperty('--mod-c', cor);
+  const pos = card.querySelector('.t-pos');
+  const fmtX = porD ? (n) => (mod === 'Natação' ? Math.round(n * 1000) + ' m' : TP.dec(n, 2) + ' km') : (n) => TP.mmss(n * 60);
+  const W = el.clientWidth || 600, m = { t: 6, r: 12, b: 4, l: 46 }, H = window.matchMedia('(max-width:760px)').matches ? 84 : 104;
+  const xs = d3.scaleLinear(d3.extent(X), [m.l, W - m.r]);
+  const cursores = [];
+  P.forEach((p, k) => {
+    const ult = k === P.length - 1, h = H + (ult ? 22 : 0);
+    const box = TP.el('div', 't-painel'), cab = TP.el('div', 't-pcab');
+    const valor = TP.el('b', null, p.med != null ? p.fmt(p.med) : '—'), dica = TP.el('span', 'muted', 'média');
+    cab.append(TP.el('span', 'lbl', p.nome), TP.el('span', 't-pval'));
+    cab.lastChild.append(valor, dica);
+    const ext = d3.extent(p.y.filter(n => n != null));
+    if (ext[0] === ext[1]) { ext[0] -= 1; ext[1] += 1; }
+    const pad = (ext[1] - ext[0]) * 0.08;
+    const ys = d3.scaleLinear(p.inv ? [ext[1] + pad, ext[0] - pad] : [p.area ? ext[0] - pad * 2 : ext[0] - pad, ext[1] + pad], [H - m.b, m.t]);
+    const svg = d3.select(box).append('svg').attr('width', '100%').attr('viewBox', `0 0 ${W} ${h}`).attr('role', 'img')
+      .attr('aria-label', p.nome + ' ao longo do treino' + (p.med != null ? ', média ' + p.fmt(p.med) : ''));
+    svg.append('g').attr('transform', `translate(${m.l},0)`).call(d3.axisLeft(ys).ticks(3).tickFormat(p.tick).tickSize(-(W - m.l - m.r)))
+      .call(TP.axis).call(g => g.select('.domain').remove()).call(g => g.selectAll('line').attr('stroke-dasharray', '2 3'));
+    const def = (d, i) => p.y[i] != null && X[i] != null;
+    if (p.area) svg.append('path').datum(X).attr('fill', 'color-mix(in srgb, ' + cor + ' 22%, transparent)')
+      .attr('d', d3.area().defined(def).x(d => xs(d)).y0(H - m.b).y1((d, i) => ys(p.y[i])));
+    svg.append('path').datum(X).attr('fill', 'none').attr('stroke', cor).attr('stroke-width', 1.6).attr('stroke-linejoin', 'round')
+      .attr('d', d3.line().defined(def).x(d => xs(d)).y((d, i) => ys(p.y[i])));
+    if (p.med != null && !p.area) svg.append('line').attr('x1', m.l).attr('x2', W - m.r).attr('y1', ys(p.med)).attr('y2', ys(p.med))
+      .attr('stroke', 'var(--cds-chart-reference)').attr('stroke-dasharray', '4 3');
+    if (ult) svg.append('g').attr('transform', `translate(0,${H})`).call(d3.axisBottom(xs).ticks(Math.max(3, Math.floor(W / 110))).tickSize(4)
+      .tickFormat(porD ? (n) => (mod === 'Natação' ? Math.round(n * 1000) + ' m' : TP.dec(n, n % 1 ? 1 : 0) + ' km') : (n) => Math.round(n) + ' min')).call(TP.axis);
+    const lin = svg.append('line').attr('y1', m.t).attr('y2', H - m.b).attr('stroke', 'var(--color-fg)').attr('stroke-opacity', 0.45).style('display', 'none');
+    const pt = svg.append('circle').attr('r', 3.5).attr('fill', cor).attr('stroke', '#fff').attr('stroke-width', 1.5).style('display', 'none');
+    cursores.push({ p, ys, lin, pt, valor, dica });
+    el.appendChild(box).prepend(cab);
+  });
+  const bis = d3.bisector(d => d).center;
+  const mostra = (i) => {
+    const px = xs(X[i]);
+    cursores.forEach(c => {
+      const v = c.p.y[i];
+      c.lin.attr('x1', px).attr('x2', px).style('display', null);
+      if (v != null) { c.pt.attr('cx', px).attr('cy', c.ys(v)).style('display', null); c.valor.textContent = c.p.fmt(v); }
+      else { c.pt.style('display', 'none'); c.valor.textContent = '—'; }
+      c.dica.textContent = '';
+    });
+    const sec = s.mov ? s.mov[i] : s.t[i], hms = sec >= 3600 ? Math.floor(sec / 3600) + ':' + TP.mmss(sec % 3600).padStart(5, '0') : TP.mmss(sec);
+    pos.textContent = (porD ? fmtX(X[i]) + ' · ' : '') + hms;
+  };
+  const some = () => {
+    cursores.forEach(c => { c.lin.style('display', 'none'); c.pt.style('display', 'none'); c.valor.textContent = c.p.med != null ? c.p.fmt(c.p.med) : '—'; c.dica.textContent = 'média'; });
+    pos.textContent = '';
+  };
+  some();
+  el.onpointermove = (e) => {
+    const svg = e.target.closest && e.target.closest('svg'); if (!svg) return;
+    const r = svg.getBoundingClientRect(), vx = (e.clientX - r.left) * (W / r.width);
+    if (vx < m.l || vx > W - m.r) { some(); return; }
+    mostra(Math.max(0, Math.min(X.length - 1, bis(X, xs.invert(vx)))));
+  };
+  el.onpointerleave = some;
+});
+TP_CHARTS.push('treino-graf');
+
+// parciais: por km (corrida), a cada 5 km (bike) ou a cada 100 m (natação)
+dash.draw('treino-parc', (el) => {
+  const x = TP.treino(), card = el.closest('.c'), ps = TPT.det && TPT.det.parciais;
+  el.replaceChildren();
+  if (!x || !ps || ps.length < 2) { card.hidden = true; return; }
+  card.hidden = false;
+  const mod = x.a.modalidade, ci = TP.MODC[mod], cor = TP.col(ci == null ? -1 : ci);
+  card.style.setProperty('--mod-c', cor);
+  const vmax = d3.max(ps, p => p.v || 0), temFc = ps.some(p => p.fc), temSobe = ps.some(p => p.sobe);
+  const ritmo = (p) => !p.v ? '—' : mod === 'Corrida' ? TP.mmss(1000 / p.v) + ' /km' : mod === 'Natação' ? TP.mmss(100 / p.v) + ' /100 m' : TP.dec(p.v * 3.6, 1) + ' km/h';
+  let ac = 0;
+  const rot = (p) => { const a = ac; ac += p.m; return mod === 'Corrida' ? (p.m >= 950 ? String(Math.round(ac / 1000)) : TP.dec(p.m / 1000, 2)) : mod === 'Natação' ? Math.round(ac) + ' m' : TP.dec(a / 1000, 0) + '–' + TP.dec(ac / 1000, ac % 1000 ? 1 : 0) + ' km'; };
+  const t = TP.el('table', 't-parciais'), th = TP.el('thead'), tr = TP.el('tr');
+  [mod === 'Corrida' ? 'Km' : mod === 'Natação' ? 'Até' : 'Trecho', 'Tempo', mod === 'Bike' ? 'Velocidade' : 'Ritmo', '', temFc ? 'FC' : null, temSobe ? 'Subida' : null]
+    .forEach(h => { if (h != null) tr.appendChild(TP.el('th', null, h)); });
+  th.appendChild(tr); t.appendChild(th);
+  const tb = TP.el('tbody'), melhor = d3.max(ps.filter(p => p.m >= (mod === 'Natação' ? 90 : mod === 'Bike' ? 4500 : 950)), p => p.v);
+  ps.forEach(p => {
+    const r = TP.el('tr'); if (p.v && p.v === melhor) r.className = 'melhor';
+    const barra = TP.el('td', 'barra'), b = TP.el('i'); b.style.width = (p.v ? Math.max(6, 100 * p.v / vmax) : 0) + '%'; barra.appendChild(b);
+    r.append(TP.el('td', null, rot(p)), TP.el('td', null, TP.mmss(p.s)), TP.el('td', null, ritmo(p)), barra);
+    if (temFc) r.appendChild(TP.el('td', null, p.fc ? p.fc + ' bpm' : '—'));
+    if (temSobe) r.appendChild(TP.el('td', null, p.sobe != null ? p.sobe + ' m' : '—'));
+    tb.appendChild(r);
+  });
+  t.appendChild(tb); el.appendChild(t);
+});
 // link direto para um treino: ...#treino/2026-12-05%2005%3A24
 dash.carregado.then(() => {
   const h = location.hash.match(/^#treino\/(.+)$/);

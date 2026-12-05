@@ -369,3 +369,20 @@ span.dash-skeleton{display:inline-block;min-width:2.5em;min-height:1em;vertical-
 .tp .app-rodape .muted.ok{color:#2f5a3e;font-weight:600}
 .tp .app-rodape .btn{align-self:center}
 .tp .app-rodape .btn:disabled{opacity:.6;cursor:default}
+
+/* análise do treino: gráficos e parciais */
+.tp .t-graf-card[hidden],.tp .t-parc-card[hidden]{display:none}
+.tp .t-graf-card .head{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+.tp .t-pos{font-variant-numeric:tabular-nums;font-weight:600;color:var(--color-fg)}
+.tp .t-graf{display:flex;flex-direction:column;gap:10px;touch-action:pan-y;user-select:none}
+.tp .t-pcab{display:flex;justify-content:space-between;align-items:baseline;gap:8px;padding-left:46px}
+.tp .t-pval{display:flex;align-items:baseline;gap:6px}
+.tp .t-pval b{font-size:var(--cds-font-size-body);font-weight:600;font-variant-numeric:tabular-nums;color:var(--mod-c)}
+.tp .t-painel svg{display:block;overflow:visible}
+.tp .t-parciais th{cursor:default;position:static}
+.tp .t-parciais td.barra{width:40%;min-width:80px}
+.tp .t-parciais td.barra i{display:block;height:10px;border-radius:5px;background:color-mix(in srgb,var(--mod-c) 70%,transparent)}
+.tp .t-parciais tr.melhor td.barra i{background:var(--mod-c)}
+.tp .t-parciais tr.melhor td:first-child{font-weight:700}
+.tp .t-parciais tbody tr{cursor:default}
+@media (max-width:760px){.tp .t-pcab{padding-left:0}.tp .t-parciais td.barra{width:30%;min-width:50px}}

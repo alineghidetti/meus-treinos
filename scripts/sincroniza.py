@@ -22,12 +22,14 @@ import datetime as dt
 import json
 import os
 import sys
+import urllib.error
 import urllib.parse
 import urllib.request
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import recalcula as R  # noqa: E402
 import rotas  # noqa: E402
+import detalhes  # noqa: E402
 
 API = 'https://www.strava.com/api/v3'
 FC_MAX = 210          # FC máxima usada nas porcentagens da tabela de corridas
@@ -59,8 +61,18 @@ def token():
     return t['access_token']
 
 
+_TOKEN = None
+
+
+def _get(caminho, tk):
+    req = urllib.request.Request(f'{API}/{caminho}', headers={'Authorization': 'Bearer ' + tk})
+    with urllib.request.urlopen(req, timeout=30) as r:
+        return json.load(r)
+
+
 def busca_strava(desde):
-    tk = token()
+    global _TOKEN
+    tk = _TOKEN = _TOKEN or token()
     depois = int(dt.datetime.combine(desde, dt.time()).replace(tzinfo=dt.timezone.utc).timestamp()) - 86400
     todas, pagina = [], 1
     while True:
@@ -185,10 +197,14 @@ def sincroniza(atividades_strava):
     rotas_novas = 0
     fase_atual = tabelas['corridas'][-1]['fase'] if tabelas['corridas'] else ''
     novas = []
+    global PARES
+    PARES = []  # (atividade do Strava, id na tabela, modalidade) para buscar os detalhes
     for a in sorted(atividades_strava, key=lambda x: x['start_date_local']):
         linhas = converte(a, fase_atual)
         t0 = minuto(linhas['atividades']['id'])
         igual = next((e for e in existentes if abs((t0 - e).total_seconds()) <= 60), None)
+        PARES.append((a, existentes[igual] if igual is not None else linhas['atividades']['id'],
+                      linhas['atividades']['modalidade']))
         if igual is not None:
             # treino já registrado: só acrescenta o trajeto, se ainda não tiver
             if 'rotas' in linhas and igual not in com_rota:
@@ -238,6 +254,41 @@ def main():
         lista = busca_strava(desde)
         print(f'{len(lista)} atividade(s) no Strava desde {desde.isoformat()}.')
     sincroniza(lista)
+    if not args.arquivo:
+        busca_detalhes(PARES)
+
+
+PARES = []
+MAX_DETALHES = 40  # por execução, para não estourar o limite de chamadas do Strava
+
+
+def busca_detalhes(pares):
+    """Parciais e séries (FC, velocidade, altimetria, cadência) para a página de cada treino."""
+    tk = _TOKEN or token()
+    faltam = [p for p in pares if p[2] != 'Força' and not detalhes.existe(p[1])]
+    feitos = 0
+    for a, id_treino, modalidade in sorted(faltam, key=lambda p: p[1], reverse=True)[:MAX_DETALHES]:
+        try:
+            d = _get(f"activities/{a['id']}", tk)
+            q = urllib.parse.urlencode({'keys': 'time,distance,heartrate,velocity_smooth,altitude,cadence',
+                                        'key_by_type': 'true'})
+            st = _get(f"activities/{a['id']}/streams?{q}", tk)
+        except urllib.error.HTTPError as e:
+            print(f'::warning::Detalhe de {id_treino} não veio ({e.code}).')
+            if e.code == 429:
+                break
+            continue
+        resumo = {'moving_time': d.get('moving_time'), 'elapsed_time': d.get('elapsed_time'),
+                  'elevation_gain': d.get('total_elevation_gain'), 'calories': d.get('calories'),
+                  'relative_effort': d.get('suffer_score'), 'average_watts': d.get('average_watts'),
+                  'max_speed': d.get('max_speed')}
+        esporte = d.get('sport_type') or d.get('type') or ''
+        detalhes.salva(id_treino, detalhes.monta(modalidade, detalhes.de_api(st, esporte), resumo))
+        feitos += 1
+    if feitos:
+        print(f'{feitos} detalhe(s) de treino salvo(s).')
+    if len(faltam) > feitos:
+        print(f'Ainda faltam {len(faltam) - feitos} detalhe(s); vêm nas próximas sincronizações.')
 
 
 if __name__ == '__main__':

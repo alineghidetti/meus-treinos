@@ -49,7 +49,7 @@ jobs:
       - name: Salva no repositório
         if: steps.cfg.outputs.ok == 'true'
         run: |
-          if git diff --quiet -- dados; then
+          if [ -z "$(git status --porcelain -- dados)" ]; then
             echo "Sem mudanças."
             exit 0
           fi
