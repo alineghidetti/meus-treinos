@@ -66,12 +66,7 @@
         <div class="fatos"><div><b class="dash-skeleton" data-draw="mod-fato" data-f="forca_h">—</b><span class="muted">no total</span></div><div><b class="dash-skeleton" data-draw="mod-fato" data-f="forca_min">—</b><span class="muted">por sessão</span></div><div><b class="dash-skeleton" data-draw="mod-fato" data-f="forca_sem">—</b><span class="muted">sessões/semana</span></div></div>
       </div>
 
-    <div class="c s2 mapa-card">
-      <div class="head"><h2 id="h-mapa">Treinos na rua</h2><div class="mapa-nav"><button type="button" data-mapa="1" aria-label="Treino anterior na rua">‹</button><button type="button" data-mapa="-1" aria-label="Próximo treino na rua">›</button></div></div>
-      <button type="button" class="mapa-info" data-draw="mapa-info" data-source="rotas"></button>
-      <div class="mapa" data-draw="mapa" data-source="rotas" role="img" aria-label="Mapa do trajeto"></div>
-    </div>
-    <div class="c s2">
+    <div class="c s4">
       <div class="head"><h2 id="h-ultimos">Últimos treinos</h2><button class="link" data-goto="todos">Ver todos →</button></div>
       <div class="list ultimos" data-draw="ultimos" data-source="atividades"></div>
     </div>
@@ -213,6 +208,17 @@
     </ul></div>
   </section>
 
+  <section class="tab" id="treino" data-tab="treino" hidden aria-labelledby="t-titulo">
+    <div class="c s4 treino-top">
+      <button type="button" class="voltar" id="t-voltar">← Voltar</button>
+      <div class="t-cab" data-draw="treino-cab" data-source="atividades"></div>
+    </div>
+    <div class="c s4 t-stats" data-draw="treino-stats" data-source="atividades"></div>
+    <div class="c s4 t-mapa-card">
+      <div class="mapa t-mapa" data-draw="treino-mapa" data-source="rotas" role="img" aria-label="Mapa do trajeto"></div>
+      <div class="t-sem-mapa muted" hidden></div>
+    </div>
+  </section>
   <section class="tab" id="todos" data-tab="todos" hidden>
     <div class="c s2">
       <div class="head"><h2 id="h-volume">Treinos dia a dia · <span data-draw="mes-nome" data-source="dias"></span></h2><span class="badge"><span data-draw="mes-nome" data-f="periodo" data-source="dias"></span></span></div>

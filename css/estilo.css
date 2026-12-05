@@ -332,14 +332,34 @@ span.dash-skeleton{display:inline-block;min-width:2.5em;min-height:1em;vertical-
   .tp .mod .fatos b{font-size:13px}
 }
 
-/* mapa dos treinos na rua */
-.tp .mapa{height:290px;border-radius:14px;overflow:hidden;background:#ece6da;z-index:0}
-.tp .mapa-info{all:unset;cursor:pointer;display:flex;flex-direction:column;gap:2px;padding-left:10px;border-left:4px solid var(--mod-c,var(--sage))}
-.tp .mapa-info b{font-size:var(--cds-font-size-body);font-weight:600}
-.tp .mapa-info:hover b{text-decoration:underline}
-.tp .mapa-info:focus-visible{outline:2px solid var(--sage);outline-offset:3px}
-.tp .mapa-nav{display:flex;gap:6px}
-.tp .mapa-nav button{font:inherit;font-size:18px;line-height:1;width:32px;height:32px;border-radius:50%;border:1px solid #e3dccf;background:#fff;color:var(--ink);cursor:pointer}
-.tp .mapa-nav button:disabled{opacity:.35;cursor:default}
-.tp .mapa .leaflet-control-attribution{font-size:9px;background:rgba(255,255,255,.7)}
-@media (max-width:760px){.tp .mapa{height:230px}}
+.tp .list.ultimos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:32px}
+@media (max-width:760px){.tp .list.ultimos{grid-template-columns:minmax(0,1fr)}}
+
+/* página de um treino */
+.tp .treino-top{gap:12px}
+.tp .voltar{all:unset;cursor:pointer;font-size:var(--cds-font-size-caption);font-weight:600;color:var(--sage);align-self:flex-start}
+.tp .voltar:hover{text-decoration:underline}
+.tp .voltar:focus-visible{outline:2px solid var(--sage);outline-offset:3px}
+.tp .t-cab{display:flex;gap:14px;align-items:center}
+.tp .t-cab .dot{width:52px;height:52px;border-radius:16px;flex:none;display:grid;place-items:center;background:color-mix(in srgb,var(--mod-c) 16%,#fff);color:var(--mod-c)}
+.tp .t-cab .dot svg{width:26px;height:26px}
+.tp .t-cab > div{display:flex;flex-direction:column;gap:2px;min-width:0}
+.tp .t-cab h2{font-family:var(--font-anthropic-serif);font-size:calc(var(--cds-font-size-title) * 1.1);font-weight:600;line-height:1.15}
+.tp .t-grade{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:18px 24px}
+.tp .t-grade > div{display:flex;flex-direction:column;gap:2px;min-width:0}
+.tp .t-grade .t-big b{font-size:var(--cds-font-size-title);font-weight:600;font-variant-numeric:tabular-nums;letter-spacing:-.01em}
+.tp .t-grade .t-sm b{font-size:var(--cds-font-size-heading);font-weight:600;font-variant-numeric:tabular-nums}
+.tp .t-grade .t-big b{font-size:calc(var(--cds-font-size-title) * 1.15)}
+.tp .t-rodape{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding-top:12px;border-top:1px solid color-mix(in srgb,var(--color-fg) 8%,transparent)}
+.tp .t-stats{justify-content:space-between;gap:18px}
+.tp .t-mapa-card{padding:8px}
+.tp .t-mapa{height:440px;border-radius:16px;overflow:hidden;background:#ece6da;z-index:0}
+.tp .t-mapa .leaflet-control-attribution{font-size:9px;background:rgba(255,255,255,.7)}
+.tp table tbody tr.go{cursor:pointer}
+.tp table tbody tr.go:hover td{background:color-mix(in srgb,var(--sage) 8%,#fff)}
+@media (max-width:760px){
+  .tp #treino > .s2{grid-column:1 / -1}
+  .tp .t-mapa{height:280px}
+  .tp .t-grade{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 16px}
+}
+.tp .t-mapa-card[hidden]{display:none}
