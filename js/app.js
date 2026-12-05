@@ -327,12 +327,12 @@ TP.mesInfo = () => {
   const prev = mm === 1 ? (yy - 1) + '-12' : yy + '-' + String(mm - 1).padStart(2, '0');
   const sum = (m, k, ate) => rows.filter(r => r.data.slice(0, 7) === m && Number(r.data.slice(8, 10)) <= ate).reduce((a, r) => a + (Number(r[k]) || 0), 0);
   const tot = (m, ate) => ({ h: TP.MODS.reduce((a, [k]) => a + sum(m, k, ate), 0), n: sum(m, 'n', ate), km_nat: sum(m, 'km_nat', ate), km_bike: sum(m, 'km_bike', ate), km_run: sum(m, 'km_run', ate),
-    n_forca: sum(m, 'n_forca', ate), n_nat: sum(m, 'n_nat', ate), n_bike: sum(m, 'n_bike', ate), n_run: sum(m, 'n_run', ate), h_bike: sum(m, 'h_bike', ate), h_corrida: sum(m, 'h_corrida', ate),
+    n_forca: sum(m, 'n_forca', ate), n_nat: sum(m, 'n_nat', ate), n_bike: sum(m, 'n_bike', ate), n_run: sum(m, 'n_run', ate), h_bike: sum(m, 'h_bike', ate), h_corrida: sum(m, 'h_corrida', ate), h_natacao: sum(m, 'h_natacao', ate), h_forca: sum(m, 'h_forca', ate),
     dias: rows.filter(r => r.data.slice(0, 7) === m && Number(r.data.slice(8, 10)) <= ate).length });
   return { rows, meses, mes, prev, atual, fimDia, nome: TP.MESNOME[mm - 1], nomePrev: TP.MESNOME[(mm + 10) % 12], cur: tot(mes, 31), base: tot(prev, fimDia), diasMes: new Date(Date.UTC(yy, mm, 0)).getUTCDate() };
 };
 TP.MESK = { h: ['h', 1], n: ['', 0], km_nat: ['km', 1], km_bike: ['km', 0], km_run: ['km', 1], n_forca: ['', 0], n_nat: ['', 0], n_bike: ['', 0], n_run: ['', 0], h_bike: ['h', 1], h_corrida: ['h', 1], dias: ['', 0] };
-const redrawMes = () => ['mes-opts', 'mes-stat', 'mes-delta', 'mes-nome', 'mes-dias'].forEach(n => dash.draw(n));
+const redrawMes = () => ['mes-opts', 'mes-stat', 'mes-delta', 'mes-nome', 'mes-dias', 'mod-fato'].forEach(n => dash.draw(n));
 dash.draw('mes-opts', (sel) => { const m = TP.mesInfo(); if (!m) return;
   sel.replaceChildren(...m.meses.slice().reverse().map(k => { const o = document.createElement('option'); o.value = k; o.textContent = TP.MESNOME[Number(k.slice(5, 7)) - 1] + ' de ' + k.slice(0, 4); o.selected = k === m.mes; return o; })); });
 dash.draw('mes-nome', (el) => { const m = TP.mesInfo(); if (!m) return; el.textContent = el.dataset.f === 'prev' ? m.nomePrev : (el.dataset.f === 'periodo' ? (m.atual ? '1 a ' + m.fimDia + ' de ' + m.nome : m.nome + ' inteiro') : m.nome); });
@@ -471,3 +471,22 @@ dash.draw('ret-prog', (el) => {
   const r = d.data.find(x => x.chave === 'ret_pct');
   el.style.width = Math.max(0, Math.min(100, Number(r ? r.valor : 0))) + '%';
 });
+
+// ---- números de cada modalidade no mês escolhido (cards do Início)
+TP.FATOS = (m) => {
+  const c = m.cur, ev = (dash.data('evolucao').data || []).find(r => r.mes === m.mes) || {};
+  const h = (v) => TP.dec(Number(v.toFixed(1)), 1) + ' h', int = (v) => String(Math.round(v));
+  const semanas = Math.max(1, m.fimDia / 7);
+  return {
+    nat_n: int(c.n_nat), nat_h: h(c.h_natacao),
+    nat_ritmo: TP.e(ev.nat_ritmo_s) ? '—' : TP.mmss(ev.nat_ritmo_s) + '/100m',
+    run_n: int(c.n_run), run_h: h(c.h_corrida),
+    run_pace: c.km_run > 0.5 ? TP.pace(c.h_corrida * 60 / c.km_run) + '/km' : '—',
+    bike_n: int(c.n_bike), bike_km: TP.dec(Math.round(c.km_bike), null) + ' km',
+    bike_vel: !TP.e(ev.bike_vel) ? TP.dec(Number(ev.bike_vel), 1) + ' km/h' : (c.h_bike > 0 && c.km_bike > 0 ? TP.dec(Number((c.km_bike / c.h_bike).toFixed(1)), 1) + ' km/h' : '—'),
+    forca_h: h(c.h_forca), forca_min: c.n_forca ? int(c.h_forca * 60 / c.n_forca) + ' min' : '—',
+    forca_sem: TP.dec(Number((c.n_forca / semanas).toFixed(1)), 1)
+  };
+};
+dash.draw('mod-fato', (el) => { const m = TP.mesInfo(); if (!m) { el.textContent = '—'; return; }
+  el.classList.remove('dash-skeleton'); el.textContent = TP.FATOS(m)[el.dataset.f]; });

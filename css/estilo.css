@@ -322,3 +322,14 @@ span.dash-skeleton{display:inline-block;min-width:2.5em;min-height:1em;vertical-
 .tp .c.mod .dot{background:color-mix(in srgb,var(--mod-c) 16%,#fff)}
 .tp .c.mod .name{color:var(--ink)}
 .tp .mes-card .stat-ic,.tp .stat .ic{background:color-mix(in srgb,var(--sage) 12%,#fff)}
+
+/* números do mês nos cards das modalidades */
+.tp .mod .fatos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:auto;padding-top:10px;border-top:1px solid color-mix(in srgb,var(--mod-c) 22%,transparent)}
+.tp .mod .fatos > div{display:flex;flex-direction:column;gap:2px;min-width:0}
+.tp .mod .fatos b{font-size:var(--cds-font-size-body);font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
+.tp .mod .fatos .muted{font-size:11px;line-height:1.25}
+@media (max-width:760px){
+  .tp .mod .fatos{grid-template-columns:minmax(0,1fr);gap:4px}
+  .tp .mod .fatos > div{flex-direction:row-reverse;justify-content:space-between;align-items:baseline;gap:8px}
+  .tp .mod .fatos b{font-size:13px}
+}
