@@ -149,10 +149,6 @@ span.dash-skeleton{display:inline-block;min-width:2.5em;min-height:1em;vertical-
 .tp .side{background:#fffaf4}
 .tp .side button[aria-selected=true]{background:#dcebdf;color:#3f6a4e}
 .tp .pill{background:#fffaf4}
-.tp #inicio > .c.stat:nth-child(1){background:#fde8dc}
-.tp #inicio > .c.stat:nth-child(2){background:#e6e1f6}
-.tp #inicio > .c.stat:nth-child(3){background:#dcedf3}
-.tp #inicio > .c.stat:nth-child(1) .ic,.tp #inicio > .c.stat:nth-child(2) .ic,.tp #inicio > .c.stat:nth-child(3) .ic{background:rgba(255,255,255,.65)}
 .tp .c.hl{background:linear-gradient(135deg,#9cc3a6,#6f9a7c)}
 .tp .c.mod{background:color-mix(in srgb,var(--mod-c) 14%,#fffdf9);border-top:0}
 .tp .c.mod .facts{border-top-color:color-mix(in srgb,var(--mod-c) 25%,transparent)}
@@ -172,11 +168,8 @@ span.dash-skeleton{display:inline-block;min-width:2.5em;min-height:1em;vertical-
 .tp .shell{background:#f4eee3}
 .tp .side,.tp .pill,.tp .float > div{background:#fbf3ea}
 .tp .c{background:#fdf8f2}
-.tp #inicio > .c.stat:nth-child(1){background:#f8c9b0}
-.tp #inicio > .c.stat:nth-child(2){background:#cfc4ef}
-.tp #inicio > .c.stat:nth-child(3){background:#b9dcea}
-.tp .c.hl{background:linear-gradient(135deg,#86b593,#557f63)}
-.tp .c.mod{background:color-mix(in srgb,var(--mod-c) 32%,#fdf8f2)}
+.tp .c.hl{background:#3d7a60}
+.tp .c.mod{background:color-mix(in srgb,var(--mod-c) 9%,#fdf8f2)}
 .tp .c.center:has(.avatar){background:#f4c8d6}
 .tp .c.center:has(h3 + .muted + .btn){background:#fbe0a6}
 .tp .side button[aria-selected=true]{background:#bfdcc8;color:#2f5a3e}
@@ -191,7 +184,7 @@ span.dash-skeleton{display:inline-block;min-width:2.5em;min-height:1em;vertical-
 .tp .semana b{font-size:13px}
 .tp .semana .noite{color:#8a4f69;font-weight:600}
 .tp .treinos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:inherit;grid-column:1 / -1}
-.tp .treino{background:color-mix(in srgb,var(--tc) 16%,#fdf8f2);border-radius:var(--r);padding:16px 18px;display:flex;flex-direction:column;gap:8px;min-width:0}
+.tp .treino{background:color-mix(in srgb,var(--tc) 7%,#fdf8f2);border-radius:var(--r);padding:16px 18px;display:flex;flex-direction:column;gap:8px;min-width:0}
 .tp .treino .th{display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap}
 .tp .treino .th h3{font-size:var(--cds-font-size-heading);font-weight:600}
 .tp .treino .th .dia{font-size:11.5px;font-weight:700;color:#fff;background:var(--tc);border-radius:999px;padding:3px 10px}
@@ -324,3 +317,8 @@ span.dash-skeleton{display:inline-block;min-width:2.5em;min-height:1em;vertical-
   .tp #inicio .mod .chart{display:none}
   .tp #inicio .mod .val small{display:block;margin:2px 0 0}
 }
+
+/* paleta harmônica: cards em creme, cor só nos detalhes */
+.tp .c.mod .dot{background:color-mix(in srgb,var(--mod-c) 16%,#fff)}
+.tp .c.mod .name{color:var(--ink)}
+.tp .mes-card .stat-ic,.tp .stat .ic{background:color-mix(in srgb,var(--sage) 12%,#fff)}

@@ -1,6 +1,6 @@
 window.TP = {};
 TP.MODS = [['h_natacao','Natação',0],['h_bike','Bike',1],['h_corrida','Corrida',2],['h_forca','Musculação',3],['h_multi','Multiesporte',4],['h_outros','Outros',-1]];
-TP.PAL = ['#6fa8c4', '#e0a45e', '#7fb08e', '#d08aa3', '#a594d4', '#9fd0dc'];
+TP.PAL = ['#2f78a8', '#df9532', '#5fb38a', '#963c63', '#7a6ccc', '#a39e93'];
 TP.col = (i) => i < 0 ? 'var(--cds-chart-muted)' : TP.PAL[i];
 TP.MODC = { 'Natação': 0, 'Bike': 1, 'Corrida': 2, 'Força': 3, 'Multiesporte': 4 };
 TP.htot = (r) => TP.MODS.reduce((a, [k]) => a + (Number(r[k]) || 0), 0);
@@ -365,12 +365,12 @@ document.querySelectorAll('#f-mes').forEach(s => s.addEventListener('change', ()
 dash.draw('musc', (el) => {
   const rows = TP.ready(el, 'musculacao'); if (!rows) return;
   const DIA = { A: 'Segunda · noite', B: 'Terça · noite', C: 'Quinta · noite', D: 'Sexta · noite' };
-  const COR = { A: '#d08aa3', B: '#6fa8c4', C: '#a594d4', D: '#e0a45e' };
+  const COR = { A: '#963c63', B: '#2f78a8', C: '#7a6ccc', D: '#df9532' };
   const CHIP = { ok: null, atencao: ['warn', 'atenção'], ajustar: ['bad', 'ajustar'], sugerido: ['ok', 'sugestão'] };
   const frag = document.createDocumentFragment();
   [...new Set(rows.map(r => r.treino))].forEach(t => {
     const ex = rows.filter(r => r.treino === t).sort((a, b) => Number(a.ordem) - Number(b.ordem));
-    const card = TP.el('div', 'treino'); card.style.setProperty('--tc', COR[t] || '#7fb08e');
+    const card = TP.el('div', 'treino'); card.style.setProperty('--tc', COR[t] || '#5fb38a');
     const th = TP.el('div', 'th'); th.append(TP.el('h3', null, 'Treino ' + t + ' · ' + ex[0].nome_treino), TP.el('span', 'dia', DIA[t] || ''));
     const ol = TP.el('ol');
     ex.forEach(r => {

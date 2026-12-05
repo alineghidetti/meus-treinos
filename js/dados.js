@@ -15,7 +15,7 @@ window.dash = {
   },
   redrawAll() { Object.keys(this._fns).forEach(n => this.draw(n)); },
   setLink(id) { try { history.replaceState(null, '', '#' + id); } catch (e) {} },
-  colors: ['#6fa8c4', '#e0a45e', '#7fb08e', '#d08aa3', '#a594d4', '#9fd0dc']
+  colors: ['#2f78a8', '#df9532', '#5fb38a', '#963c63', '#7a6ccc', '#a39e93']
 };
 
 dash.carregado = Promise.all(dash.TABELAS.map(t =>
