@@ -23,104 +23,52 @@
   <main>
 
   <section class="tab" id="inicio" data-tab="inicio">
-    <div class="c stat"><div><span class="lbl">Horas em <span data-draw="mes-nome" data-source="dias"></span></span><div class="val"><span class="dash-skeleton" data-draw="mes-stat" data-k="h" data-source="dias">—</span><small>h</small></div><span class="chip ok" data-draw="mes-delta" data-k="h" data-source="dias"></span></div><div class="mini dash-skeleton" data-draw="mini-bars" data-source="semanas"></div></div>
-    <div class="c stat"><span class="ic"><svg class="i" aria-hidden="true"><use href="#i-clock"/></svg></span><div style="flex:1"><span class="lbl">Atividades em <span data-draw="mes-nome" data-source="dias"></span></span><div class="val"><span class="dash-skeleton" data-draw="mes-stat" data-k="n" data-source="dias">—</span><small>em <span data-draw="mes-stat" data-k="dias" data-source="dias"></span> dias</small></div><span class="chip ok" data-draw="mes-delta" data-k="n" data-source="dias"></span></div></div>
-    <div class="c stat"><span class="ic" data-c="0" style="color:var(--mod-c)"><svg class="i" aria-hidden="true"><use href="#i-swim"/></svg></span><div style="flex:1"><span class="lbl">Natação, ritmo atual</span><div class="val"><span class="dash-skeleton" data-draw="ind" data-source="indicadores" data-field="valor" data-where="chave=ritmo_pisc_atual">—</span><small>/100 m</small></div><span class="chip ok"><span data-draw="ind" data-source="indicadores" data-field="valor" data-where="chave=nat_delta">—</span> desde 2025</span></div></div>
-    <div class="c hl stat"><div><span class="lbl">Retorno da corrida</span><div class="val">Semana <span class="dash-skeleton" data-draw="ind" data-source="indicadores" data-field="valor" data-where="chave=ret_semana">—</span></div><span class="muted"><span data-draw="ind" data-source="indicadores" data-field="valor" data-where="chave=ret_corridas">—</span> corridas · <span data-draw="ind" data-source="indicadores" data-field="valor" data-where="chave=ret_min">—</span> min</span></div><div class="mini dash-skeleton" data-draw="mini-ret" data-source="retorno"></div></div>
-
-    <div class="c s2">
-      <div class="head"><h2 id="h-volume">Treinos dia a dia · <span data-draw="mes-nome" data-source="dias"></span></h2><span class="badge"><span data-draw="mes-nome" data-f="periodo" data-source="dias"></span></span></div>
-      <div class="float"><div><span class="lbl">Km nadados</span><b><span data-draw="mes-stat" data-k="km_nat" data-source="dias">—</span> km</b></div><div><span class="lbl">Km pedalados</span><b><span data-draw="mes-stat" data-k="km_bike" data-source="dias">—</span> km</b></div><div><span class="lbl">Km corridos</span><b><span data-draw="mes-stat" data-k="km_run" data-source="dias">—</span> km</b></div><div><span class="lbl">Musculação</span><b><span data-draw="mes-stat" data-k="n_forca" data-source="dias">—</span> sessões</b></div></div>
-      <div class="chart dash-skeleton" id="ch-mes-dias" data-draw="mes-dias" data-source="dias" style="min-height:220px"></div>
-      <div class="legend"><span><i class="sw" data-c="0"></i>Natação</span><span><i class="sw" data-c="1"></i>Bike</span><span><i class="sw" data-c="2"></i>Corrida</span><span><i class="sw" data-c="3"></i>Musculação</span><span><i class="sw" data-c="4"></i>Multiesporte</span><span><i class="sw" style="background:var(--cds-chart-muted)"></i>Outros</span></div>
+    <div class="c stat s2 go mes-card" data-goto="todos" role="link" tabindex="0" aria-label="Resumo do mês: ver todos os treinos">
+      <div class="pares">
+        <div><span class="lbl">Horas em <span data-draw="mes-nome" data-source="dias"></span></span><div class="val"><span class="dash-skeleton" data-draw="mes-stat" data-k="h" data-source="dias">—</span><small>h</small></div><span class="chip ok" data-draw="mes-delta" data-k="h" data-source="dias"></span></div>
+        <div><span class="lbl">Atividades</span><div class="val"><span class="dash-skeleton" data-draw="mes-stat" data-k="n" data-source="dias">—</span><small>em <span data-draw="mes-stat" data-k="dias" data-source="dias"></span> dias</small></div><span class="chip ok" data-draw="mes-delta" data-k="n" data-source="dias"></span></div>
+      </div>
+      <div class="mini dash-skeleton" data-draw="mini-bars" data-source="semanas"></div>
     </div>
-    <div class="c">
-      <h3 id="h-gauge">Protocolo do retorno</h3>
-      <span class="lbl">Minutos de corrida feitos até agora</span>
-      <div class="val"><span class="dash-skeleton" data-draw="ind" data-source="indicadores" data-field="valor" data-where="chave=ret_feito">—</span><small>de <span data-draw="ind" data-source="indicadores" data-field="valor" data-where="chave=ret_prev">—</span> min previstos</small></div>
-      <div class="gauge dash-skeleton" data-draw="gauge" data-source="indicadores"></div>
-      <span class="muted">Da semana 1 até a semana atual (vai até <span data-draw="ind" data-source="indicadores" data-field="valor" data-where="chave=ret_semana_fim">—</span>)</span>
-      <button class="btn" data-goto="retorno">Acompanhar o retorno</button>
-    </div>
-    <div class="c center">
-      <div class="avatar">A</div>
-      <h3>Aline</h3>
-      <span class="muted">Triatleta · voltando a correr</span>
-      <div class="trio"><div><span class="muted">Nado</span><b><span data-draw="ind" data-source="indicadores" data-field="valor" data-where="chave=km_natacao">—</span></b><span class="muted">km</span></div><div><span class="muted">Bike</span><b><span data-draw="ind" data-source="indicadores" data-field="valor" data-where="chave=km_bike">—</span></b><span class="muted">km</span></div><div><span class="muted">Corrida</span><b><span data-draw="ind" data-source="indicadores" data-field="valor" data-where="chave=km_corrida">—</span></b><span class="muted">km</span></div></div>
-      <span class="muted">desde out/2024</span>
+    <div class="c hl s2 go ret-card" data-goto="retorno" role="link" tabindex="0" aria-label="Retorno da corrida: ver detalhes">
+      <div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:6px">
+        <span class="lbl">Retorno da corrida</span>
+        <div class="val">Semana <span class="dash-skeleton" data-draw="ind" data-source="indicadores" data-field="valor" data-where="chave=ret_semana">—</span><small>· próxima corrida <span data-draw="ind" data-source="indicadores" data-field="valor" data-where="chave=ret_alvo_atual">—</span> min</small></div>
+        <div class="prog" aria-hidden="true"><i data-draw="ret-prog" data-source="indicadores"></i></div>
+        <span class="muted"><span data-draw="ind" data-source="indicadores" data-field="valor" data-where="chave=ret_feito">—</span> de <span data-draw="ind" data-source="indicadores" data-field="valor" data-where="chave=ret_prev">—</span> min previstos (<span data-draw="ind" data-source="indicadores" data-field="valor" data-where="chave=ret_pct">—</span>%)</span>
+      </div>
+      <span class="seta" aria-hidden="true">›</span>
     </div>
 
-    <div class="c mod" data-c="0" id="card-natacao">
-        <div class="head"><span class="name"><span class="dot"><svg class="i" aria-hidden="true"><use href="#i-swim"/></svg></span>Natação</span><span class="chip ok"><span data-draw="ind" data-source="indicadores" data-field="valor" data-where="chave=nat_delta">—</span></span></div>
+    <div class="c mod go" data-c="0" id="card-natacao" data-goto="natacao" role="link" tabindex="0" aria-label="Natação: ver detalhes">
+        <div class="head"><span class="name"><span class="dot"><svg class="i" aria-hidden="true"><use href="#i-swim"/></svg></span>Natação</span><span class="seta" aria-hidden="true">›</span></div>
         <div class="val"><span class="dash-skeleton" data-draw="mes-stat" data-k="km_nat" data-source="dias">—</span><small>km · <span data-draw="mes-stat" data-k="n_nat" data-source="dias"></span> treinos em <span data-draw="mes-nome" data-source="dias"></span></small></div>
         <span class="chip ok" data-draw="mes-delta" data-k="km_nat" data-source="dias" style="align-self:flex-start"></span>
         <div class="chart dash-skeleton" data-draw="evo" data-col="nat_ritmo_s" data-kind="line" data-fmt="mmss" data-c="0" data-h="130" data-last="6" data-invert="1" data-source="evolucao" style="min-height:130px"></div>
-        <div class="facts"><div><b><span data-draw="ind" data-source="indicadores" data-field="valor" data-where="chave=nat_30d">—</span></b><span class="muted">sessões em 30 dias</span></div><div><b><span data-draw="ind" data-source="indicadores" data-field="valor" data-where="chave=km_natacao">—</span> km</b><span class="muted">no total</span></div></div>
-        <button class="link" data-goto="natacao">Ver detalhes →</button>
       </div>
-    <div class="c mod" data-c="2" id="card-corrida">
-        <div class="head"><span class="name"><span class="dot"><svg class="i" aria-hidden="true"><use href="#i-run"/></svg></span>Corrida</span><span class="chip warn">FC <span data-draw="ind" data-source="indicadores" data-field="valor" data-where="chave=ret_fc">—</span></span></div>
+    <div class="c mod go" data-c="2" id="card-corrida" data-goto="corrida" role="link" tabindex="0" aria-label="Corrida: ver detalhes">
+        <div class="head"><span class="name"><span class="dot"><svg class="i" aria-hidden="true"><use href="#i-run"/></svg></span>Corrida</span><span class="seta" aria-hidden="true">›</span></div>
         <div class="val"><span class="dash-skeleton" data-draw="mes-stat" data-k="km_run" data-source="dias">—</span><small>km · <span data-draw="mes-stat" data-k="n_run" data-source="dias"></span> corridas em <span data-draw="mes-nome" data-source="dias"></span></small></div>
         <span class="chip ok" data-draw="mes-delta" data-k="km_run" data-source="dias" style="align-self:flex-start"></span>
         <div class="chart dash-skeleton" data-draw="evo" data-col="run_pace" data-kind="line" data-fmt="pace" data-c="2" data-h="130" data-last="6" data-invert="1" data-band="1" data-source="evolucao" style="min-height:130px"></div>
-        <div class="facts"><div><b><span data-draw="ind" data-source="indicadores" data-field="valor" data-where="chave=km_corrida">—</span> km</b><span class="muted">no total</span></div><div><b><span data-draw="ind" data-source="indicadores" data-field="valor" data-where="chave=pace_10k">—</span>/km</b><span class="muted">melhor 10 km</span></div></div>
-        <button class="link" data-goto="corrida">Ver detalhes →</button>
       </div>
-    <div class="c mod" data-c="1" id="card-bike">
-        <div class="head"><span class="name"><span class="dot"><svg class="i" aria-hidden="true"><use href="#i-bike"/></svg></span>Bike</span><span class="chip warn">FC <span data-draw="ind" data-source="indicadores" data-field="valor" data-where="chave=fc_bike_treino">—</span></span></div>
+    <div class="c mod go" data-c="1" id="card-bike" data-goto="bike" role="link" tabindex="0" aria-label="Bike: ver detalhes">
+        <div class="head"><span class="name"><span class="dot"><svg class="i" aria-hidden="true"><use href="#i-bike"/></svg></span>Bike</span><span class="seta" aria-hidden="true">›</span></div>
         <div class="val"><span class="dash-skeleton" data-draw="mes-stat" data-k="h_bike" data-source="dias">—</span><small>h · <span data-draw="mes-stat" data-k="n_bike" data-source="dias"></span> pedais em <span data-draw="mes-nome" data-source="dias"></span></small></div>
         <span class="chip ok" data-draw="mes-delta" data-k="h_bike" data-source="dias" style="align-self:flex-start"></span>
         <div class="chart dash-skeleton" data-draw="evo" data-col="bike_h" data-kind="bar" data-fmt="h" data-c="1" data-h="130" data-last="6" data-source="evolucao" style="min-height:130px"></div>
-        <div class="facts"><div><b><span data-draw="ind" data-source="indicadores" data-field="valor" data-where="chave=km_bike">—</span> km</b><span class="muted">no total</span></div><div><b><span data-draw="ind" data-source="indicadores" data-field="valor" data-where="chave=n_bike">—</span></b><span class="muted">pedais</span></div></div>
-        <button class="link" data-goto="bike">Ver detalhes →</button>
       </div>
-    <div class="c mod" data-c="3" id="card-forca">
-        <div class="head"><span class="name"><span class="dot"><svg class="i" aria-hidden="true"><use href="#i-gym"/></svg></span>Musculação</span><span class="chip ok"><span data-draw="ind" data-source="indicadores" data-field="valor" data-where="chave=pct_sem_forca2">—</span>% semanas 2+</span></div>
+    <div class="c mod go" data-c="3" id="card-forca" data-goto="forca" role="link" tabindex="0" aria-label="Musculação: ver detalhes">
+        <div class="head"><span class="name"><span class="dot"><svg class="i" aria-hidden="true"><use href="#i-gym"/></svg></span>Musculação</span><span class="seta" aria-hidden="true">›</span></div>
         <div class="val"><span class="dash-skeleton" data-draw="mes-stat" data-k="n_forca" data-source="dias">—</span><small>sessões em <span data-draw="mes-nome" data-source="dias"></span></small></div>
         <span class="chip ok" data-draw="mes-delta" data-k="n_forca" data-source="dias" style="align-self:flex-start"></span>
         <div class="chart dash-skeleton" data-draw="evo" data-col="forca_sessoes" data-kind="bar" data-fmt="int" data-c="3" data-h="130" data-last="6" data-source="evolucao" style="min-height:130px"></div>
-        <div class="facts"><div><b><span data-draw="ind" data-source="indicadores" data-field="valor" data-where="chave=n_forca">—</span></b><span class="muted">sessões no total</span></div><div><b><span data-draw="ind" data-source="indicadores" data-field="valor" data-where="chave=forca_sem">—</span></b><span class="muted">por semana</span></div></div>
-        <button class="link" data-goto="forca">Ver detalhes →</button>
       </div>
 
-    <div class="c s2">
+    <div class="c s4">
       <div class="head"><h2 id="h-ultimos">Últimos treinos</h2><button class="link" data-goto="todos">Ver todos →</button></div>
-      <div class="list" data-draw="ultimos" data-source="atividades"></div>
+      <div class="list ultimos" data-draw="ultimos" data-source="atividades"></div>
     </div>
-    <div class="c center">
-      <span class="ic" style="width:64px;height:64px;border-radius:50%;background:var(--soft);color:var(--sage);display:grid;place-items:center"><svg class="i" aria-hidden="true" style="width:30px;height:30px"><use href="#i-pulse"/></svg></span>
-      <h3>Semáforo de dor</h3>
-      <span class="muted">Antes de cada corrida, aperte o ponto da tíbia e suba uns degraus. Até 2/10 segue; 3–4 repete a semana; 5+ para.</span>
-      <button class="btn" data-goto="retorno" style="align-self:center">Ver checklist</button>
-    </div>
-    <div class="c hl">
-      <span class="lbl">Próxima corrida</span>
-      <div class="val"><span data-draw="ind" data-source="indicadores" data-field="valor" data-where="chave=ret_alvo_atual">—</span> min</div>
-      <ul class="recs" style="color:#fff">
-        <li>Antes da musculação, nunca logo depois</li>
-        <li>Acima de 7:00/km, FC abaixo de 168</li>
-        <li>Só se o tornozelo estiver sem pressão</li>
-      </ul>
-    </div>
-
-    <div class="c s2">
-      <div class="head"><h2 id="h-tri">Divisão do tempo por trimestre</h2></div>
-      <span class="muted">Para triathlon, a musculação costuma ficar em 15–25% do tempo; no seu caso passou de 50% na maioria dos trimestres.</span>
-      <div class="chart dash-skeleton" id="ch-tri" data-draw="tri" data-source="trimestres_mod" style="min-height:320px"></div>
-      <div class="legend"><span><i class="sw" data-c="0"></i>Natação</span><span><i class="sw" data-c="1"></i>Bike</span><span><i class="sw" data-c="2"></i>Corrida</span><span><i class="sw" data-c="3"></i>Musculação</span><span><i class="sw" data-c="4"></i>Multiesporte</span><span><i class="sw" style="background:var(--cds-chart-muted)"></i>Outros</span></div>
-    </div>
-    <div class="c"><h3>Pontos fortes</h3><ul class="recs">
-      <li><b>Natação:</b> ritmo 13% mais rápido e swolf de 47 para 38.</li>
-      <li><b>Musculação constante</b> na grande maioria das semanas.</li>
-      <li><b>Experiência em mar aberto</b> e em provas multiesporte.</li>
-      <li><b>No retorno:</b> você respeitou o ritmo e parou quando a perna deu sinal.</li>
-    </ul></div>
-    <div class="c"><h3>O que ajustar</h3><ul class="recs">
-      <li><b>Correr antes da musculação</b>, nunca logo depois.</li>
-      <li><b>Treinos leves de verdade:</b> corrida abaixo de 168 bpm, bike abaixo de ~150.</li>
-      <li><b>Bike com planilha</b>, como no bloco do Zwift de out–nov/2025.</li>
-      <li>2–3 natações e 1–2 bikes por semana durante o retorno.</li>
-    </ul></div>
   </section>
 
   <section class="tab" id="retorno" data-tab="retorno" hidden>
@@ -260,6 +208,32 @@
   </section>
 
   <section class="tab" id="todos" data-tab="todos" hidden>
+    <div class="c s2">
+      <div class="head"><h2 id="h-volume">Treinos dia a dia · <span data-draw="mes-nome" data-source="dias"></span></h2><span class="badge"><span data-draw="mes-nome" data-f="periodo" data-source="dias"></span></span></div>
+      <div class="float"><div><span class="lbl">Km nadados</span><b><span data-draw="mes-stat" data-k="km_nat" data-source="dias">—</span> km</b></div><div><span class="lbl">Km pedalados</span><b><span data-draw="mes-stat" data-k="km_bike" data-source="dias">—</span> km</b></div><div><span class="lbl">Km corridos</span><b><span data-draw="mes-stat" data-k="km_run" data-source="dias">—</span> km</b></div><div><span class="lbl">Musculação</span><b><span data-draw="mes-stat" data-k="n_forca" data-source="dias">—</span> sessões</b></div></div>
+      <div class="chart dash-skeleton" id="ch-mes-dias" data-draw="mes-dias" data-source="dias" style="min-height:220px"></div>
+      <div class="legend"><span><i class="sw" data-c="0"></i>Natação</span><span><i class="sw" data-c="1"></i>Bike</span><span><i class="sw" data-c="2"></i>Corrida</span><span><i class="sw" data-c="3"></i>Musculação</span><span><i class="sw" data-c="4"></i>Multiesporte</span><span><i class="sw" style="background:var(--cds-chart-muted)"></i>Outros</span></div>
+    </div>
+
+    <div class="c s2">
+      <div class="head"><h2 id="h-tri">Divisão do tempo por trimestre</h2></div>
+      <span class="muted">Para triathlon, a musculação costuma ficar em 15–25% do tempo; no seu caso passou de 50% na maioria dos trimestres.</span>
+      <div class="chart dash-skeleton" id="ch-tri" data-draw="tri" data-source="trimestres_mod" style="min-height:320px"></div>
+      <div class="legend"><span><i class="sw" data-c="0"></i>Natação</span><span><i class="sw" data-c="1"></i>Bike</span><span><i class="sw" data-c="2"></i>Corrida</span><span><i class="sw" data-c="3"></i>Musculação</span><span><i class="sw" data-c="4"></i>Multiesporte</span><span><i class="sw" style="background:var(--cds-chart-muted)"></i>Outros</span></div>
+    </div>
+
+    <div class="c s2"><h3>Pontos fortes</h3><ul class="recs">
+      <li><b>Natação:</b> ritmo 13% mais rápido e swolf de 47 para 38.</li>
+      <li><b>Musculação constante</b> na grande maioria das semanas.</li>
+      <li><b>Experiência em mar aberto</b> e em provas multiesporte.</li>
+      <li><b>No retorno:</b> você respeitou o ritmo e parou quando a perna deu sinal.</li>
+    </ul></div>
+    <div class="c s2"><h3>O que ajustar</h3><ul class="recs">
+      <li><b>Correr antes da musculação</b>, nunca logo depois.</li>
+      <li><b>Treinos leves de verdade:</b> corrida abaixo de 168 bpm, bike abaixo de ~150.</li>
+      <li><b>Bike com planilha</b>, como no bloco do Zwift de out–nov/2025.</li>
+      <li>2–3 natações e 1–2 bikes por semana durante o retorno.</li>
+    </ul></div>
     <div class="c s4">
       <div class="head"><div><h2 id="h-todos">Todos os treinos</h2><span class="muted">Cada atividade desde out/2024 · clique no cabeçalho para ordenar.</span></div><span class="chip ok" data-draw="n-all"></span></div>
       <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center">

@@ -440,8 +440,34 @@ dash.draw('ultimos', (el) => {
     bar.style.background = TP.col(c == null ? -1 : c);
     const dt = String(r.data).slice(0, 10), dist = TP.e(r.distancia) ? '' : ' · ' + r.distancia;
     mid.append(TP.el('b', null, r.titulo), TP.el('span', 'muted', TP.DIA[new Date(dt + 'T12:00:00Z').getUTCDay()] + ', ' + dt.slice(8, 10) + '/' + dt.slice(5, 7) + ' · ' + (r.modalidade === 'Força' ? 'Musculação' : r.modalidade) + dist));
-    row.append(bar, mid, TP.el('span', 'chip ok', TP.n(r.min) + ' min')); frag.appendChild(row);
+    row.append(bar, mid, TP.el('span', 'chip ok', TP.n(r.min) + ' min'));
+    // cada treino abre a aba da modalidade (ou a lista completa, filtrada pela data)
+    const aba = TP.ABA_MOD[r.modalidade];
+    row.classList.add('go'); row.tabIndex = 0; row.setAttribute('role', 'link');
+    row.setAttribute('aria-label', r.titulo + ': ver detalhes');
+    row.addEventListener('click', () => TP.abre(aba || 'todos', aba ? null : dt));
+    row.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); row.click(); } });
+    frag.appendChild(row);
   });
   el.replaceChildren(frag);
 });
 
+
+// ---- navegação: cards clicáveis do Início
+TP.ABA_MOD = { 'Natação': 'natacao', 'Bike': 'bike', 'Corrida': 'corrida', 'Força': 'forca' };
+TP.abre = (aba, busca) => {
+  if (busca != null) { const q = document.getElementById('q-all'); if (q) { q.value = busca; q.dispatchEvent(new Event('input')); } }
+  showTab(aba); dash.setLink(aba);
+  document.querySelector('.tp .top').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  setTimeout(redrawCharts, 0);
+};
+document.querySelectorAll('.tp [role="link"][data-goto]').forEach(el => el.addEventListener('keydown', (e) => {
+  if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); el.click(); }
+}));
+// links dentro de um card clicável não disparam o card também
+document.querySelectorAll('.tp .go [data-goto]').forEach(b => b.addEventListener('click', (e) => e.stopPropagation()));
+dash.draw('ret-prog', (el) => {
+  const d = dash.data('indicadores'); if (d.status !== 'ok') return;
+  const r = d.data.find(x => x.chave === 'ret_pct');
+  el.style.width = Math.max(0, Math.min(100, Number(r ? r.valor : 0))) + '%';
+});
