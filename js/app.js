@@ -615,3 +615,26 @@ dash.carregado.then(() => {
   const h = location.hash.match(/^#treino\/(.+)$/);
   if (h) TP.abreTreino(decodeURIComponent(h[1]));
 });
+
+// ---- botão "Atualizar app": baixa de novo os arquivos sem cache e recarrega a página
+document.getElementById('btn-atualizar').addEventListener('click', async (e) => {
+  const btn = e.currentTarget, st = document.getElementById('app-status');
+  btn.disabled = true; st.textContent = 'Atualizando…';
+  const arquivos = ['index.html', 'css/estilo.css', 'js/dados.js', 'js/app.js', ...dash.TABELAS.map(t => 'dados/' + t + '.csv')];
+  try {
+    await Promise.all(arquivos.map(f => fetch(f, { cache: 'reload' })));
+    if (window.caches) { const ks = await caches.keys(); await Promise.all(ks.map(k => caches.delete(k))); }
+    if (navigator.serviceWorker) { const rs = await navigator.serviceWorker.getRegistrations(); await Promise.all(rs.map(r => r.unregister())); }
+  } catch (err) { console.error('Falha ao atualizar', err); }
+  try { sessionStorage.setItem('tp-atualizado', new Date().toISOString()); } catch (err) {}
+  const u = new URL(location.href); u.searchParams.set('v', Date.now()); u.hash = '';
+  location.replace(u.toString());
+});
+(() => {
+  let t = null; try { t = sessionStorage.getItem('tp-atualizado'); sessionStorage.removeItem('tp-atualizado'); } catch (e) {}
+  if (!t) return;
+  const st = document.getElementById('app-status'), d = new Date(t);
+  st.textContent = '✓ App atualizado às ' + String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0') + '.';
+  st.classList.add('ok');
+  try { const u = new URL(location.href); u.searchParams.delete('v'); history.replaceState(null, '', u.toString()); } catch (e) {}
+})();
