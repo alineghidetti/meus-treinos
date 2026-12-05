@@ -306,8 +306,6 @@ span.dash-skeleton{display:inline-block;min-width:2.5em;min-height:1em;vertical-
 .tp .mes-card .mini{width:140px}
 .tp .prog{height:8px;border-radius:999px;background:rgba(255,255,255,.28);overflow:hidden;max-width:420px}
 .tp .prog i{display:block;height:100%;width:0;border-radius:inherit;background:#fff;transition:width .4s ease}
-.tp .list.ultimos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:32px}
-.tp .list.ultimos .row:nth-last-child(2):nth-child(odd){border-bottom:0}
 .tp .row.go{border-radius:10px}
 .tp .row.go:hover{background:color-mix(in srgb,var(--color-fg) 4%,transparent)}
 @media (max-width:760px){.tp .list.ultimos{grid-template-columns:minmax(0,1fr)}.tp .list.ultimos .row:nth-last-child(2):nth-child(odd){border-bottom:1px solid color-mix(in srgb,var(--color-fg) 7%,transparent)}.tp .mes-card .mini{display:none}}
@@ -333,3 +331,15 @@ span.dash-skeleton{display:inline-block;min-width:2.5em;min-height:1em;vertical-
   .tp .mod .fatos > div{flex-direction:row-reverse;justify-content:space-between;align-items:baseline;gap:8px}
   .tp .mod .fatos b{font-size:13px}
 }
+
+/* mapa dos treinos na rua */
+.tp .mapa{height:290px;border-radius:14px;overflow:hidden;background:#ece6da;z-index:0}
+.tp .mapa-info{all:unset;cursor:pointer;display:flex;flex-direction:column;gap:2px;padding-left:10px;border-left:4px solid var(--mod-c,var(--sage))}
+.tp .mapa-info b{font-size:var(--cds-font-size-body);font-weight:600}
+.tp .mapa-info:hover b{text-decoration:underline}
+.tp .mapa-info:focus-visible{outline:2px solid var(--sage);outline-offset:3px}
+.tp .mapa-nav{display:flex;gap:6px}
+.tp .mapa-nav button{font:inherit;font-size:18px;line-height:1;width:32px;height:32px;border-radius:50%;border:1px solid #e3dccf;background:#fff;color:var(--ink);cursor:pointer}
+.tp .mapa-nav button:disabled{opacity:.35;cursor:default}
+.tp .mapa .leaflet-control-attribution{font-size:9px;background:rgba(255,255,255,.7)}
+@media (max-width:760px){.tp .mapa{height:230px}}

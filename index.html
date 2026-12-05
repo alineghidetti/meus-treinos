@@ -7,6 +7,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
 <link rel="stylesheet" href="css/estilo.css">
 </head>
 <body>
@@ -65,7 +66,12 @@
         <div class="fatos"><div><b class="dash-skeleton" data-draw="mod-fato" data-f="forca_h">—</b><span class="muted">no total</span></div><div><b class="dash-skeleton" data-draw="mod-fato" data-f="forca_min">—</b><span class="muted">por sessão</span></div><div><b class="dash-skeleton" data-draw="mod-fato" data-f="forca_sem">—</b><span class="muted">sessões/semana</span></div></div>
       </div>
 
-    <div class="c s4">
+    <div class="c s2 mapa-card">
+      <div class="head"><h2 id="h-mapa">Treinos na rua</h2><div class="mapa-nav"><button type="button" data-mapa="1" aria-label="Treino anterior na rua">‹</button><button type="button" data-mapa="-1" aria-label="Próximo treino na rua">›</button></div></div>
+      <button type="button" class="mapa-info" data-draw="mapa-info" data-source="rotas"></button>
+      <div class="mapa" data-draw="mapa" data-source="rotas" role="img" aria-label="Mapa do trajeto"></div>
+    </div>
+    <div class="c s2">
       <div class="head"><h2 id="h-ultimos">Últimos treinos</h2><button class="link" data-goto="todos">Ver todos →</button></div>
       <div class="list ultimos" data-draw="ultimos" data-source="atividades"></div>
     </div>
@@ -252,6 +258,7 @@
 </div>
 </div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.9.0/d3.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
 <script src="js/dados.js"></script>
 <script src="js/app.js"></script>
 </body>

@@ -2,7 +2,7 @@
 // Os gráficos de js/app.js se registram com dash.draw(nome, fn) e são desenhados de novo depois do carregamento.
 window.dash = {
   TABELAS: ['semanas', 'meses', 'dias', 'trimestres_mod', 'evolucao', 'indicadores', 'atividades',
-    'corridas', 'natacao', 'bike', 'musculacao', 'retorno', 'retorno_semanas', 'retorno_plano'],
+    'corridas', 'natacao', 'bike', 'musculacao', 'retorno', 'retorno_semanas', 'retorno_plano', 'rotas'],
   _d: {}, _fns: {}, _status: 'loading',
   data(id) {
     if (this._d[id]) return { status: 'ok', data: this._d[id] };

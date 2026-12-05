@@ -13,6 +13,7 @@ O que faz:
   1. pede ao Strava as atividades desde alguns dias antes do último treino registrado;
   2. ignora as que já estão em dados/atividades.csv (mesmo início, com 1 minuto de tolerância);
   3. acrescenta as novas em atividades.csv e, conforme o esporte, em corridas.csv, natacao.csv e bike.csv;
+     o trajeto dos treinos ao ar livre vai para rotas.csv (sem o começo e o fim, veja scripts/rotas.py);
   4. recalcula os resumos (scripts/recalcula.py) a partir do período da atividade nova mais antiga.
 Tabelas preenchidas à mão (musculação, retorno da corrida) não são alteradas.
 """
@@ -26,6 +27,7 @@ import urllib.request
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import recalcula as R  # noqa: E402
+import rotas  # noqa: E402
 
 API = 'https://www.strava.com/api/v3'
 FC_MAX = 210          # FC máxima usada nas porcentagens da tabela de corridas
@@ -162,6 +164,11 @@ def converte(a, fase_atual):
         linha.update(modalidade='Outros', tipo=OUTROS.get(esporte, esporte))
 
     out['atividades'] = linha
+    poly = (a.get('map') or {}).get('summary_polyline') or a.get('reduced_polyline') or ''
+    if poly and not indoor:
+        rota = rotas.para_salvar(poly, linha['modalidade'])
+        if rota:
+            out['rotas'] = {'id': ini, 'polyline': rota}
     return out
 
 
@@ -172,19 +179,32 @@ def minuto(i):
 
 
 def sincroniza(atividades_strava):
-    tabelas = {t: R.ler(t) for t in ('atividades', 'corridas', 'natacao', 'bike')}
-    existentes = {minuto(a['id']) for a in tabelas['atividades']}
+    tabelas = {t: R.ler(t) for t in ('atividades', 'corridas', 'natacao', 'bike', 'rotas')}
+    existentes = {minuto(a['id']): a['id'] for a in tabelas['atividades']}
+    com_rota = {minuto(r['id']) for r in tabelas['rotas']}
+    rotas_novas = 0
     fase_atual = tabelas['corridas'][-1]['fase'] if tabelas['corridas'] else ''
     novas = []
     for a in sorted(atividades_strava, key=lambda x: x['start_date_local']):
         linhas = converte(a, fase_atual)
         t0 = minuto(linhas['atividades']['id'])
-        if any(abs((t0 - e).total_seconds()) <= 60 for e in existentes):
+        igual = next((e for e in existentes if abs((t0 - e).total_seconds()) <= 60), None)
+        if igual is not None:
+            # treino já registrado: só acrescenta o trajeto, se ainda não tiver
+            if 'rotas' in linhas and igual not in com_rota:
+                tabelas['rotas'].append({'id': existentes[igual], 'polyline': linhas['rotas']['polyline']})
+                com_rota.add(igual); rotas_novas += 1
             continue
-        existentes.add(t0)
+        existentes[t0] = linhas['atividades']['id']
+        if 'rotas' in linhas:
+            com_rota.add(t0); rotas_novas += 1
         novas.append(linhas)
         for t, l in linhas.items():
             tabelas[t].append(l)
+    if rotas_novas:
+        tabelas['rotas'].sort(key=lambda l: l['id'], reverse=True)
+        R.escrever('rotas', ['id', 'polyline'], tabelas['rotas'])
+        print(f'{rotas_novas} trajeto(s) salvo(s).')
     if not novas:
         print('Nenhum treino novo.')
         return []
@@ -193,7 +213,8 @@ def sincroniza(atividades_strava):
     for t in ('corridas', 'natacao', 'bike'):
         tabelas[t].sort(key=lambda l: (l['data'], l['id']))
     for t, linhas in tabelas.items():
-        R.escrever(t, R.colunas(t), linhas)
+        if t != 'rotas':
+            R.escrever(t, R.colunas(t), linhas)
     desde = min(n['atividades']['data'] for n in novas)
     R.recalcula(desde=desde)
     for n in novas:
@@ -206,13 +227,14 @@ def sincroniza(atividades_strava):
 def main():
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     p.add_argument('--arquivo', help='JSON com uma lista de atividades no formato da API do Strava')
+    p.add_argument('--desde', help='busca desde esta data (AAAA-MM-DD), por exemplo para preencher trajetos antigos')
     args = p.parse_args()
     if args.arquivo:
         with open(args.arquivo, encoding='utf-8') as f:
             lista = json.load(f)
     else:
         ultimo = max(a['data'] for a in R.ler('atividades'))
-        desde = dt.date.fromisoformat(ultimo) - dt.timedelta(days=DIAS_ANTES)
+        desde = dt.date.fromisoformat(args.desde) if args.desde else dt.date.fromisoformat(ultimo) - dt.timedelta(days=DIAS_ANTES)
         lista = busca_strava(desde)
         print(f'{len(lista)} atividade(s) no Strava desde {desde.isoformat()}.')
     sincroniza(lista)

@@ -35,6 +35,11 @@ o GitHub busca os treinos novos no Strava e atualiza a pasta `dados/` sozinho.
 - Continuam à mão: `musculacao.csv` (cargas), as tabelas `retorno*.csv` (protocolo do retorno da corrida)
   e os textos e indicadores de referência (pace dos 10 km, ritmos de referência etc.).
 - O histórico não muda: só os períodos com treino novo são recalculados.
+- **Mapas:** o trajeto dos treinos ao ar livre vai para `dados/rotas.csv` e aparece no card "Treinos na rua".
+  Como o site é público, os primeiros e os últimos 400 m de cada pedalada e corrida são cortados
+  (para não mostrar de onde você sai). Natação no mar não é cortada.
+  Para preencher os mapas dos treinos antigos: **Actions → Sincroniza treinos do Strava → Run workflow**
+  e coloque `2024-10-01` no campo "Buscar desde".
 - Do Strava não vêm algumas métricas do Garmin (swolf, Training Effect, tempo de contato com o solo).
   Nas linhas novas esses campos ficam vazios.
 

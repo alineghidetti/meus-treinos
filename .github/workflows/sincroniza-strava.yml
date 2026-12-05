@@ -6,6 +6,11 @@ on:
     - cron: '43 15 * * *'
     - cron: '17 2 * * *'
   workflow_dispatch: # botão "Run workflow" na aba Actions
+    inputs:
+      desde:
+        description: 'Buscar desde (AAAA-MM-DD). Vazio = só os treinos novos. Ex.: 2024-10-01 preenche os mapas antigos.'
+        required: false
+        default: ''
 
 permissions:
   contents: write
@@ -38,7 +43,8 @@ jobs:
           STRAVA_CLIENT_ID: ${{ secrets.STRAVA_CLIENT_ID }}
           STRAVA_CLIENT_SECRET: ${{ secrets.STRAVA_CLIENT_SECRET }}
           STRAVA_REFRESH_TOKEN: ${{ secrets.STRAVA_REFRESH_TOKEN }}
-        run: python3 scripts/sincroniza.py
+          DESDE: ${{ github.event.inputs.desde }}
+        run: python3 scripts/sincroniza.py ${DESDE:+--desde "$DESDE"}
 
       - name: Salva no repositório
         if: steps.cfg.outputs.ok == 'true'

@@ -490,3 +490,63 @@ TP.FATOS = (m) => {
 };
 dash.draw('mod-fato', (el) => { const m = TP.mesInfo(); if (!m) { el.textContent = '—'; return; }
   el.classList.remove('dash-skeleton'); el.textContent = TP.FATOS(m)[el.dataset.f]; });
+
+// ---- mapa dos treinos na rua (dados/rotas.csv: trajeto sem o começo e o fim)
+TP.decodifica = (str) => {
+  const pts = []; let i = 0, lat = 0, lng = 0;
+  while (i < str.length) {
+    for (const eixo of [0, 1]) {
+      let res = 0, shift = 0, b;
+      do { b = str.charCodeAt(i++) - 63; res |= (b & 0x1f) << shift; shift += 5; } while (b >= 0x20);
+      const d = (res & 1) ? ~(res >> 1) : (res >> 1);
+      if (eixo === 0) lat += d; else lng += d;
+    }
+    pts.push([lat / 1e5, lng / 1e5]);
+  }
+  return pts;
+};
+window.TPMAPA = { i: 0 };
+TP.rotas = () => {
+  const r = dash.data('rotas'), a = dash.data('atividades');
+  if (r.status !== 'ok' || a.status !== 'ok') return [];
+  const porId = new Map(a.data.map(x => [x.id, x]));
+  return r.data.filter(x => x.polyline && porId.has(x.id)).map(x => ({ ...porId.get(x.id), polyline: x.polyline }))
+    .sort((p, q) => String(q.id).localeCompare(String(p.id)));
+};
+TP.rotaAtual = () => { const l = TP.rotas(); if (!l.length) return null; TPMAPA.i = Math.max(0, Math.min(TPMAPA.i, l.length - 1)); return { lista: l, r: l[TPMAPA.i] }; };
+dash.draw('mapa-info', (el) => {
+  const x = TP.rotaAtual(); const nav = el.closest('.c').querySelectorAll('[data-mapa]');
+  if (!x) { el.textContent = 'Nenhum trajeto registrado ainda.'; nav.forEach(b => b.disabled = true); return; }
+  const { r, lista } = x, dt = r.data, c = TP.MODC[r.modalidade];
+  el.replaceChildren(TP.el('b', null, r.titulo),
+    TP.el('span', 'muted', TP.DIA[new Date(dt + 'T12:00:00Z').getUTCDay()] + ', ' + dt.slice(8, 10) + '/' + dt.slice(5, 7) + (r.distancia ? ' · ' + r.distancia : '') + ' · ' + r.modalidade));
+  el.style.setProperty('--mod-c', TP.col(c == null ? -1 : c));
+  el.onclick = () => TP.abre(TP.ABA_MOD[r.modalidade] || 'todos', TP.ABA_MOD[r.modalidade] ? null : dt);
+  nav[0].disabled = TPMAPA.i >= lista.length - 1; nav[1].disabled = TPMAPA.i <= 0;
+});
+dash.draw('mapa', (el) => {
+  const x = TP.rotaAtual();
+  if (!window.L) { el.textContent = 'Não consegui carregar o mapa.'; return; }
+  if (!el._mapa) {
+    el._mapa = L.map(el, { zoomControl: true, scrollWheelZoom: false, attributionControl: true });
+    L.tileLayer('https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png', {
+      maxZoom: 19, subdomains: 'abcd',
+      attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> &copy; <a href="https://carto.com/attributions">CARTO</a>'
+    }).addTo(el._mapa);
+  }
+  const m = el._mapa; m.invalidateSize();
+  if (el._linha) { el._linha.remove(); el._linha = null; }
+  if (!x) { m.setView([-20.3, -40.3], 11); return; }
+  const c = TP.MODC[x.r.modalidade], cor = TP.col(c == null ? -1 : c), pts = TP.decodifica(x.r.polyline);
+  el._linha = L.featureGroup([
+    L.polyline(pts, { color: '#fff', weight: 7, opacity: 0.9 }),
+    L.polyline(pts, { color: cor, weight: 4, opacity: 1 }),
+    L.circleMarker(pts[0], { radius: 5, color: '#fff', weight: 2, fillColor: cor, fillOpacity: 1 }),
+    L.circleMarker(pts[pts.length - 1], { radius: 5, color: cor, weight: 2, fillColor: '#fff', fillOpacity: 1 })
+  ]).addTo(m);
+  m.fitBounds(el._linha.getBounds(), { padding: [18, 18] });
+});
+TP_CHARTS.push('mapa');
+document.querySelectorAll('.tp [data-mapa]').forEach(b => b.addEventListener('click', () => {
+  TPMAPA.i += Number(b.dataset.mapa); dash.draw('mapa-info'); dash.draw('mapa');
+}));
