@@ -386,3 +386,4 @@ span.dash-skeleton{display:inline-block;min-width:2.5em;min-height:1em;vertical-
 .tp .t-parciais tr.melhor td:first-child{font-weight:700}
 .tp .t-parciais tbody tr{cursor:default}
 @media (max-width:760px){.tp .t-pcab{padding-left:0}.tp .t-parciais td.barra{width:30%;min-width:50px}}
+.tp .t-mapa .leaflet-tile-pane{filter:saturate(.45) brightness(1.04)}
