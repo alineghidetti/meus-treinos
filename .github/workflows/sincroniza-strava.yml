@@ -24,7 +24,16 @@ jobs:
         with:
           python-version: '3.12'
 
+      - name: Confere se o Strava está configurado
+        id: cfg
+        env:
+          TEM: ${{ secrets.STRAVA_REFRESH_TOKEN != '' }}
+        run: |
+          echo "ok=$TEM" >> "$GITHUB_OUTPUT"
+          if [ "$TEM" != "true" ]; then echo "::notice::Segredos do Strava ainda não configurados (veja o README). Nada a fazer."; fi
+
       - name: Busca treinos novos
+        if: steps.cfg.outputs.ok == 'true'
         env:
           STRAVA_CLIENT_ID: ${{ secrets.STRAVA_CLIENT_ID }}
           STRAVA_CLIENT_SECRET: ${{ secrets.STRAVA_CLIENT_SECRET }}
@@ -32,6 +41,7 @@ jobs:
         run: python3 scripts/sincroniza.py
 
       - name: Salva no repositório
+        if: steps.cfg.outputs.ok == 'true'
         run: |
           if git diff --quiet -- dados; then
             echo "Sem mudanças."
