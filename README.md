@@ -11,7 +11,6 @@ js/dados.js         carrega as tabelas da pasta dados/
 js/app.js           gráficos e tabelas (D3)
 js/compartilhar.js  imagens para compartilhar o treino (stickers)
 js/navegacao.js     barra inferior e deslize entre abas no celular
-js/claude.js        chat com o Claude (a chave da API fica só no aparelho, nunca no repositório)
 manifest.webmanifest, icones/   instalar como app (Adicionar à Tela de Início)
 dados/*.csv         os dados, uma tabela por arquivo
 dados/treinos/      detalhe de cada treino (parciais e séries para os gráficos)
