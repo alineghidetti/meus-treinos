@@ -244,16 +244,29 @@ dash.draw('tb-retsem', (tb) => { const rows = TP.tbody('retorno_semanas', tb); i
 const timeAxis = (svg, x, H, m, W) => svg.append('g').attr('transform', `translate(0,${H - m.b})`).call(d3.axisBottom(x).ticks(Math.max(3, Math.floor(W / 90))).tickFormat(TP.utcMes).tickSize(0).tickPadding(8)).call(TP.axis);
 dash.draw('ritmo', (el) => {
   const rows = TP.ready(el, 'natacao'); if (!rows) return;
-  const R = rows.filter(r => !TP.e(r.ritmo_s)).map(r => ({ ...r, dt: new Date(r.data + 'T12:00:00Z'), p: Number(r.ritmo_s) }));
-  const { W, H, svg } = TP.svg(el, 300, 'Ritmo por 100 m de cada sessão de natação'), m = { t: 12, r: 12, b: 26, l: 44 };
-  const x = d3.scaleUtc(d3.extent(R, r => r.dt), [m.l, W - m.r]).nice();
-  const y = d3.scaleLinear([d3.max(R, r => r.p) + 5, d3.min(R, r => r.p) - 5], [H - m.b, m.t]);
+  // ritmo mediano da piscina em cada mês (o mar varia demais com ondas e navegação)
+  const pisc = rows.filter(r => r.local === 'Piscina' && !TP.e(r.ritmo_s));
+  const M = d3.rollups(pisc, v => ({ p: d3.median(v, r => Number(r.ritmo_s)), n: v.length, m: d3.sum(v, r => Number(r.metros) || 0) }), r => r.data.slice(0, 7))
+    .map(([mes, o]) => ({ mes, dt: new Date(mes + '-15T12:00:00Z'), ...o })).sort((a, b) => a.dt - b.dt);
+  if (!M.length) { el.textContent = '—'; return; }
+  const { W, H, svg } = TP.svg(el, 280, 'Ritmo mediano na piscina por mês'), m = { t: 22, r: 16, b: 26, l: 44 };
+  const x = d3.scaleUtc([d3.utcMonth.offset(M[0].dt, -1), d3.utcMonth.offset(M[M.length - 1].dt, 1)], [m.l, W - m.r]);
+  const ext = d3.extent(M, r => r.p), y = d3.scaleLinear([ext[1] + 6, ext[0] - 6], [H - m.b, m.t]);
   TP.yGrid(svg, y, m, W, TP.mmss); timeAxis(svg, x, H, m, W);
+  // linha quebra quando passa mais de um mês sem nadar na piscina
+  const seg = []; M.forEach((r, i) => { if (!i || d3.utcMonth.count(M[i - 1].dt, r.dt) > 1) seg.push([]); seg[seg.length - 1].push(r); });
+  const cor = TP.col(0);
+  seg.forEach(g => svg.append('path').datum(g).attr('fill', 'none').attr('stroke', cor).attr('stroke-width', 2).attr('stroke-linejoin', 'round').attr('d', d3.line().x(r => x(r.dt)).y(r => y(r.p))));
   const tip = TP.tip(el);
-  svg.append('g').selectAll('circle').data(R).join('circle').attr('cx', r => x(r.dt)).attr('cy', r => y(r.p)).attr('r', 5)
-    .style('fill', r => r.local === 'Piscina' ? TP.col(0) : TP.col(5)).style('fill-opacity', 0.85).style('stroke', 'var(--color-panel)').attr('stroke-width', 1.5)
-    .on('mousemove', (e, r) => { const [px, py] = d3.pointer(e, el); tip.show([TP.fmtDia(r.data) + ' · ' + r.local, r.ritmo_100m + ' /100 m · ' + r.metros + ' m', 'Swolf ' + TP.n(r.swolf) + ' · FC ' + TP.n(r.fc_media)], px, py); })
+  svg.append('g').selectAll('circle').data(M).join('circle').attr('cx', r => x(r.dt)).attr('cy', r => y(r.p)).attr('r', 4.5)
+    .style('fill', cor).style('stroke', 'var(--color-panel)').attr('stroke-width', 1.5)
+    .on('mousemove', (e, r) => { const [px, py] = d3.pointer(e, el); tip.show([TP.fmtMes(r.mes + '-01'), TP.mmss(r.p) + ' /100 m', r.n + (r.n > 1 ? ' sessões' : ' sessão') + ' · ' + TP.dec(r.m / 1000, 1) + ' km'], px, py); })
     .on('mouseleave', () => tip.hide());
+  // destaca o último mês e o melhor
+  const ult = M[M.length - 1], melhor = M.reduce((a, b) => (b.p < a.p ? b : a));
+  [[ult, 'agora ' + TP.mmss(ult.p)], ...(melhor !== ult ? [[melhor, 'melhor ' + TP.mmss(melhor.p)]] : [])].forEach(([r, t]) =>
+    svg.append('text').attr('x', x(r.dt)).attr('y', y(r.p) - 10).attr('text-anchor', x(r.dt) > W - 60 ? 'end' : 'middle')
+      .style('font-size', 'var(--cds-font-size-caption)').style('font-weight', 600).style('fill', 'var(--color-fg)').text(t));
 });
 dash.draw('tb-nat', (tb) => { const rows = TP.tbody('natacao', tb); if (!rows) return;
   TP.rowsTo(tb, rows.slice().reverse(), r => [[r.id], [r.local], [r.metros], [r.ritmo_100m], [TP.n(r.swolf)], [TP.n(r.fc_media), 'hide-narrow'], [TP.dec(r.min_nadando), 'hide-narrow']]); });

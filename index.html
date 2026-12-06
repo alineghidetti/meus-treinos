@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
-<link rel="stylesheet" href="css/estilo.css?v=20261205b">
+<link rel="stylesheet" href="css/estilo.css?v=20261206a">
 </head>
 <body>
 <div id="dash-root">
@@ -131,8 +131,8 @@
     <div class="c "><span class="lbl">Swolf mediano desde 20/09/26</span><div class="val"><span class="dash-skeleton" data-draw="ind" data-source="indicadores" data-field="valor" data-where="chave=swolf_atual">—</span></div><span class="muted">mai–jul/25: <span data-draw="ind" data-source="indicadores" data-field="valor" data-where="chave=swolf_ini">—</span></span></div>
     <div class="c "><span class="lbl">Ritmo mediano no mar</span><div class="val"><span class="dash-skeleton" data-draw="ind" data-source="indicadores" data-field="valor" data-where="chave=ritmo_mar">—</span><small>/100 m</small></div><span class="muted">com ondas e navegação</span></div>
     <div class="c s4" data-c="0">
-      <div class="head"><h2 id="h-ritmo">Ritmo por 100 m, sessão a sessão</h2><div class="legend"><span><i class="sw" data-c="0"></i>Piscina</span><span><i class="sw" data-c="5"></i>Mar</span></div></div>
-      <span class="muted">Tempo nadando, sem as pausas · para cima = mais rápido.</span>
+      <div class="head"><h2 id="h-ritmo">Ritmo na piscina, mês a mês</h2></div>
+      <span class="muted">Ritmo típico (mediana) por 100 m em cada mês · quanto mais alto, mais rápido.</span>
       <div class="chart dash-skeleton" id="ch-ritmo" data-draw="ritmo" data-source="natacao" style="min-height:300px"></div>
     </div>
     <div class="c s2"><h3 id="h-swolf">Swolf na piscina</h3><span class="muted">Tempo + braçadas por piscina; quanto menor, mais eficiente.</span><div class="chart dash-skeleton" data-draw="evo" data-col="nat_swolf" data-kind="line" data-fmt="int" data-c="0" data-h="220" data-invert="1" data-source="evolucao" style="min-height:220px"></div></div>
@@ -277,7 +277,7 @@
 </div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.9.0/d3.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
-<script src="js/dados.js?v=20261205b"></script>
-<script src="js/app.js?v=20261205b"></script>
+<script src="js/dados.js?v=20261206a"></script>
+<script src="js/app.js?v=20261206a"></script>
 </body>
 </html>
