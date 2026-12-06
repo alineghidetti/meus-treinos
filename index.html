@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
-<link rel="stylesheet" href="css/estilo.css?v=20261206e">
+<link rel="stylesheet" href="css/estilo.css?v=20261206f">
 </head>
 <body>
 <div id="dash-root">
@@ -204,7 +204,8 @@
 
   <section class="tab" id="treino" data-tab="treino" hidden aria-labelledby="t-titulo">
     <div class="c s4 treino-top">
-      <button type="button" class="voltar" id="t-voltar">← Voltar</button>
+      <div class="t-acoes"><button type="button" class="voltar" id="t-voltar">← Voltar</button>
+        <button type="button" class="btn" id="t-compartilhar">Compartilhar</button></div>
       <div class="t-cab" data-draw="treino-cab" data-source="atividades"></div>
     </div>
     <div class="c s4 t-stats" data-draw="treino-stats" data-source="atividades"></div>
@@ -265,7 +266,19 @@
 </div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.9.0/d3.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
-<script src="js/dados.js?v=20261206e"></script>
-<script src="js/app.js?v=20261206e"></script>
+<dialog id="dlg-share" class="share-dlg" aria-labelledby="share-tit">
+  <div class="share-top"><h2 id="share-tit">Compartilhar treino</h2><button type="button" class="share-x" id="share-fechar" aria-label="Fechar">×</button></div>
+  <div class="share-estilos" role="radiogroup" aria-label="Estilo da imagem"></div>
+  <div class="share-prev"><img id="share-img" alt="Prévia da imagem do treino"></div>
+  <p class="share-dica" id="share-dica"></p>
+  <div class="share-btns">
+    <button type="button" class="btn" id="share-enviar">Compartilhar</button>
+    <button type="button" class="btn ghost" id="share-copiar">Copiar sticker</button>
+    <button type="button" class="btn ghost" id="share-salvar">Salvar imagem</button>
+  </div>
+  <p class="share-status muted" id="share-status" aria-live="polite"></p>
+</dialog>
+<script src="js/dados.js?v=20261206f"></script>
+<script src="js/app.js?v=20261206f"></script>
 </body>
 </html>
