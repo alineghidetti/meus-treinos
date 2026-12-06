@@ -369,7 +369,7 @@ TP.mesInfo = () => {
   return { rows, meses, mes, prev, atual, fimDia, nome: TP.MESNOME[mm - 1], nomePrev: TP.MESNOME[(mm + 10) % 12], cur: tot(mes, 31), base: tot(prev, fimDia), diasMes: new Date(Date.UTC(yy, mm, 0)).getUTCDate() };
 };
 TP.MESK = { h: ['h', 1], n: ['', 0], km_nat: ['km', 1], km_bike: ['km', 0], km_run: ['km', 1], n_forca: ['', 0], n_nat: ['', 0], n_bike: ['', 0], n_run: ['', 0], h_bike: ['h', 1], h_corrida: ['h', 1], dias: ['', 0] };
-const redrawMes = () => ['mes-opts', 'mes-stat', 'mes-delta', 'mes-nome', 'mes-dias', 'mod-fato'].forEach(n => dash.draw(n));
+const redrawMes = () => ['mes-opts', 'mes-stat', 'mes-delta', 'mes-nome', 'mes-dias', 'mod-fato', 'kpi', 'kpi-cmp'].forEach(n => dash.draw(n));
 dash.draw('mes-opts', (sel) => { const m = TP.mesInfo(); if (!m) return;
   sel.replaceChildren(...m.meses.slice().reverse().map(k => { const o = document.createElement('option'); o.value = k; o.textContent = TP.MESNOME[Number(k.slice(5, 7)) - 1] + ' de ' + k.slice(0, 4); o.selected = k === m.mes; return o; })); });
 dash.draw('mes-nome', (el) => { const m = TP.mesInfo(); if (!m) return; el.textContent = el.dataset.f === 'prev' ? m.nomePrev : (el.dataset.f === 'periodo' ? (m.atual ? '1 a ' + m.fimDia + ' de ' + m.nome : m.nome + ' inteiro') : m.nome); });
@@ -396,6 +396,44 @@ dash.draw('mes-dias', (el) => {
     .on('mousemove', (e, s) => { const [px, py] = d3.pointer(e, el); const l = TP.MODS.filter(([k]) => s.data[k] > 0).map(([k, n]) => n + ': ' + Math.round(s.data[k] * 60) + ' min'); tip.show([TP.DIA[new Date(Date.UTC(yy, mm - 1, s.data.dia)).getUTCDay()] + ', ' + s.data.dia + '/' + String(mm).padStart(2, '0')].concat(l.length ? l : ['descanso']), px, py); })
     .on('mouseleave', () => tip.hide());
 });
+
+// ---- números do topo das abas: seguem o mês escolhido, comparados com o mês anterior (mesmo período)
+TP.medDe = (rs, k, f) => { const v = rs.filter(r => !TP.e(r[k]) && (!f || f(r))).map(r => Number(r[k])); return v.length ? d3.median(v) : null; };
+TP.KPI = {
+  nat_n:     { t: 'natacao', v: rs => rs.length, dp: 0 },
+  nat_km:    { t: 'natacao', v: rs => d3.sum(rs, r => Number(r.metros) || 0) / 1000, dp: 1, u: 'km' },
+  nat_ritmo: { t: 'natacao', v: rs => TP.medDe(rs, 'ritmo_s', r => r.local === 'Piscina'), fmt: TP.mmss, menor: true, u: '/100 m' },
+  nat_swolf: { t: 'natacao', v: rs => TP.medDe(rs, 'swolf', r => Number(r.swolf) > 0), dp: 0, menor: true },
+  bike_n:    { t: 'bike', f: r => r.categoria === 'Treino', v: rs => rs.length, dp: 0 },
+  bike_km:   { t: 'bike', f: r => r.categoria === 'Treino', v: rs => d3.sum(rs, r => Number(r.km) || 0), dp: 0, u: 'km' },
+  bike_h:    { t: 'bike', f: r => r.categoria === 'Treino', v: rs => d3.sum(rs, r => Number(r.min) || 0) / 60, dp: 1, u: 'h' },
+  bike_fc:   { t: 'bike', f: r => r.categoria === 'Treino', v: rs => TP.medDe(rs, 'fc_media'), dp: 0, u: 'bpm', neutro: true },
+  run_n:     { t: 'corridas', v: rs => rs.length, dp: 0 },
+  run_km:    { t: 'corridas', v: rs => d3.sum(rs, r => Number(r.km) || 0), dp: 1, u: 'km' },
+  run_pace:  { t: 'corridas', v: rs => TP.medDe(rs, 'pace_min_km', r => r.dado_valido !== 'não'), fmt: (v) => TP.mmss(v * 60), dif: (d) => TP.mmss(d * 60), menor: true, u: '/km' },
+  run_fc:    { t: 'corridas', v: rs => TP.medDe(rs, 'fc_media'), dp: 0, u: 'bpm', neutro: true },
+  forca_n:   { t: 'atividades', f: r => r.modalidade === 'Força', v: rs => rs.length, dp: 0 },
+  forca_h:   { t: 'atividades', f: r => r.modalidade === 'Força', v: rs => d3.sum(rs, r => Number(r.min) || 0) / 60, dp: 1, u: 'h' },
+  forca_sem: { t: 'atividades', f: r => r.modalidade === 'Força', v: (rs, dias) => rs.length / (dias / 7), dp: 1 },
+  forca_min: { t: 'atividades', f: r => r.modalidade === 'Força', v: rs => rs.length ? d3.mean(rs, r => Number(r.min) || 0) : null, dp: 0, u: 'min' }
+};
+TP.kpi = (k) => {
+  const K = TP.KPI[k], m = TP.mesInfo(), d = dash.data(K.t); if (!m || d.status !== 'ok') return null;
+  const de = (mes, ate) => d.data.filter(r => String(r.data).slice(0, 7) === mes && Number(String(r.data).slice(8, 10)) <= ate && (!K.f || K.f(r)));
+  const dias = m.atual ? m.fimDia : m.diasMes, [py, pm] = m.prev.split('-').map(Number), diasPrev = m.atual ? m.fimDia : new Date(Date.UTC(py, pm, 0)).getUTCDate();
+  return { m, K, cur: K.v(de(m.mes, 31), dias), base: K.v(de(m.prev, m.atual ? m.fimDia : 31), diasPrev) };
+};
+TP.kpiFmt = (K, v) => v == null ? '—' : K.fmt ? K.fmt(v) : TP.dec(Number(v.toFixed(K.dp)), K.dp ? K.dp : null);
+dash.draw('kpi', (el) => { const x = TP.kpi(el.dataset.k); if (!x) return; el.classList.remove('dash-skeleton'); el.textContent = TP.kpiFmt(x.K, x.cur); });
+dash.draw('kpi-cmp', (el) => { const x = TP.kpi(el.dataset.k); if (!x) { el.textContent = ''; return; }
+  const { K, m, cur, base } = x, ref = ' vs ' + m.nomePrev.slice(0, 3) + (m.atual ? ' (1–' + m.fimDia + ')' : '');
+  if (cur == null && base == null) { el.className = 'chip'; el.textContent = 'sem treinos'; return; }
+  if (cur == null || base == null) { el.className = 'chip'; el.textContent = (base == null ? 'sem dado' : TP.kpiFmt(K, base)) + ' em ' + m.nomePrev.slice(0, 3); return; }
+  const d = cur - base, zero = Math.abs(d) < (K.fmt ? 0.5 / (K.dif ? 60 : 1) : (K.dp ? 0.05 : 0.5));
+  const melhor = K.menor ? d < 0 : d > 0;
+  el.className = 'chip ' + (zero || K.neutro ? 'ok' : melhor ? 'ok' : 'warn');
+  const abs = Math.abs(d), txt = K.dif ? K.dif(abs) : K.fmt ? K.fmt(abs) : TP.dec(Number(abs.toFixed(K.dp)), K.dp ? K.dp : null);
+  el.textContent = (zero ? '±' : d > 0 ? '+' : '−') + (zero ? '0' : txt) + (K.u && !zero ? ' ' + K.u : '') + ref; });
 document.querySelectorAll('#f-mes').forEach(s => s.addEventListener('change', () => { TPM.mes = s.value; redrawMes(); }));
 
 // ---- divisão de musculação (A, B, C, D)

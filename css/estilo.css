@@ -391,3 +391,4 @@ span.dash-skeleton{display:inline-block;min-width:2.5em;min-height:1em;vertical-
 .tp .lista-box{overflow:auto;-webkit-overflow-scrolling:touch;padding-right:4px}
 .tp .s2 .list.ultimos{grid-template-columns:minmax(0,1fr)}
 .tp .list.ultimos .row .muted{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block}
+.tp .chip:not(.ok):not(.warn):not(.bad){background:color-mix(in srgb,var(--color-fg) 7%,transparent);color:var(--color-fg-muted)}
