@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
-<link rel="stylesheet" href="css/estilo.css?v=20261206a">
+<link rel="stylesheet" href="css/estilo.css?v=20261206b">
 </head>
 <body>
 <div id="dash-root">
@@ -143,9 +143,7 @@
       <li>Para crescer, uma sessão semanal de 2–2,5 km e uma de tiros (ex.: 10×100 m).</li>
       <li>No mar, o ritmo é ~40 s/100 m mais lento. Um treino no mar a cada 2–3 semanas ajuda.</li>
     </ul></div>
-    <div class="c s2"><h3 id="h-nat-todas">Todas as sessões</h3><div class="tbox" style="max-height:320px">
-      <table id="tb-nat" data-source="natacao" data-row-key="id"><thead><tr><th data-field="id">Data</th><th data-field="local">Local</th><th data-field="metros">Metros</th><th data-field="ritmo_100m">Ritmo</th><th data-field="swolf">Swolf</th><th data-field="fc_media" class="hide-narrow">FC</th><th data-field="min_nadando" class="hide-narrow">Min</th></tr></thead>
-      <tbody data-draw="tb-nat"></tbody></table></div></div>
+    <div class="c s2"><h3 id="h-nat-todas">Todas as sessões</h3><div class="tbox lista-box" style="max-height:420px"><div class="list ultimos" id="tb-nat" data-draw="tb-nat" data-source="natacao"></div></div></div>
   </section>
 
   <section class="tab" id="bike" data-tab="bike" hidden>
@@ -164,9 +162,7 @@
       <li>Sem potência na rua, use a FC: longos abaixo de ~150 bpm e uma sessão semanal de intervalos.</li>
       <li>Selim ajustado, como o ortopedista pediu, e marchas leves com cadência alta poupam o joelho.</li>
     </ul></div>
-    <div class="c s4"><h3 id="h-bike-todos">Treinos de bike</h3><div class="tbox" style="max-height:340px">
-      <table id="tb-bike" data-source="bike" data-row-key="id"><thead><tr><th data-field="id">Data</th><th data-field="ambiente">Onde</th><th data-field="titulo" class="hide-narrow">Título</th><th data-field="km">Km</th><th data-field="min">Min</th><th data-field="vel_kmh" class="hide-narrow">km/h</th><th data-field="fc_media">FC</th></tr></thead>
-      <tbody data-draw="tb-bike"></tbody></table></div></div>
+    <div class="c s4"><h3 id="h-bike-todos">Treinos de bike</h3><div class="tbox lista-box" style="max-height:420px"><div class="list ultimos" id="tb-bike" data-draw="tb-bike" data-source="bike"></div></div></div>
   </section>
 
   <section class="tab" id="corrida" data-tab="corrida" hidden>
@@ -179,9 +175,8 @@
     <div class="c s2"><h3 id="h-carga">Saltos de carga semanal</h3><span class="muted">Vermelho = semana acima de 1,5× a média das 4 anteriores · linha = essa média.</span><div class="chart dash-skeleton" id="ch-carga" data-draw="carga" data-source="semanas" style="min-height:260px"></div></div>
     <div class="c s2"><h3 id="h-scatter">Pace × FC: os leves não estavam leves</h3><span class="muted">Corridas de rua de 3,5 km ou mais · vermelho = treino chamado de leve · linha = 168 bpm.</span><div class="chart dash-skeleton" id="ch-scatter" data-draw="scatter" data-source="corridas" style="min-height:260px"></div></div>
     <div class="c s4"><div class="head"><h3 id="h-runs">Todas as corridas</h3><input class="search" id="q" type="search" placeholder="Buscar por título, data ou fase…" aria-label="Buscar corridas"></div>
-      <div class="tbox"><table id="tb-runs" data-source="corridas" data-row-key="id"><thead><tr><th data-field="id">Data</th><th data-field="titulo">Título</th><th data-field="km">Km</th><th data-field="pace_min_km">Pace</th><th data-field="fc_media">FC</th><th data-field="pct_fcmax" class="hide-narrow">% FCmáx</th><th data-field="fase" class="hide-narrow">Fase</th></tr></thead>
-      <tbody data-draw="tb-runs"></tbody></table></div>
-      <span class="muted">Pace pelo tempo em movimento. Em vermelho, registro de esteira inválido.</span></div>
+      <div class="tbox lista-box" style="max-height:520px"><div class="list ultimos" id="tb-runs" data-draw="tb-runs" data-source="corridas"></div></div>
+      <span class="muted">Pace pelo tempo em movimento.</span></div>
   </section>
 
   <section class="tab" id="forca" data-tab="forca" hidden>
@@ -259,14 +254,12 @@
       <li>2–3 natações e 1–2 bikes por semana durante o retorno.</li>
     </ul></div>
     <div class="c s4">
-      <div class="head"><div><h2 id="h-todos">Todos os treinos</h2><span class="muted">Cada atividade desde out/2024 · clique no cabeçalho para ordenar.</span></div><span class="chip ok" data-draw="n-all"></span></div>
+      <div class="head"><div><h2 id="h-todos">Todos os treinos</h2><span class="muted">Cada atividade desde out/2024.</span></div><span class="chip ok" data-draw="n-all"></span></div>
       <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center">
         <select id="f-mod" class="dash-select" aria-label="Modalidade"><option value="">Todas as modalidades</option><option>Natação</option><option>Bike</option><option>Corrida</option><option>Força</option><option>Multiesporte</option><option>Outros</option></select>
         <input class="search" id="q-all" type="search" placeholder="Buscar por título ou data (ex.: 2026-11)…" aria-label="Buscar treinos">
       </div>
-      <div class="tbox" style="max-height:620px"><table id="tb-all" data-source="atividades" data-row-key="id">
-        <thead><tr><th data-field="id">Data</th><th data-field="modalidade">Modalidade</th><th data-field="titulo">Título</th><th data-field="distancia">Distância</th><th data-field="min">Min</th><th data-field="ritmo">Ritmo</th><th data-field="fc_media">FC méd.</th><th data-field="fc_max" class="hide-narrow">FC máx.</th><th data-field="te" class="hide-narrow">TE</th></tr></thead>
-        <tbody data-draw="tb-all"></tbody></table></div>
+      <div class="tbox lista-box" style="max-height:640px"><div class="list ultimos" id="tb-all" data-draw="tb-all" data-source="atividades"></div></div>
       <span class="muted">Ritmo: corrida em min/km (tempo em movimento), natação em min/100 m, bike em km/h. "Força" é a musculação.</span>
     </div>
   </section>
@@ -277,7 +270,7 @@
 </div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.9.0/d3.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
-<script src="js/dados.js?v=20261206a"></script>
-<script src="js/app.js?v=20261206a"></script>
+<script src="js/dados.js?v=20261206b"></script>
+<script src="js/app.js?v=20261206b"></script>
 </body>
 </html>

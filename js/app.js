@@ -240,6 +240,26 @@ dash.draw('tb-retsem', (tb) => { const rows = TP.tbody('retorno_semanas', tb); i
       .forEach(([v, c]) => { const td = document.createElement('td'); td.textContent = v; if (c) td.className = c; tr.appendChild(td); }); frag.appendChild(tr); });
   tb.replaceChildren(frag); });
 
+// lista de treinos no mesmo formato dos "Últimos treinos" do Início; cada linha abre a página do treino
+TP.dataCurta = (dt, ano) => TP.DIA[new Date(dt + 'T12:00:00Z').getUTCDay()] + ', ' + dt.slice(8, 10) + '/' + dt.slice(5, 7) + (ano ? '/' + dt.slice(2, 4) : '');
+TP.titulos = () => { const d = dash.data('atividades'), m = new Map(); if (d.status === 'ok') d.data.forEach(r => m.set(String(r.id).slice(0, 16), r)); return m; };
+TP.listaTreinos = (el, itens, vazio) => {
+  const frag = document.createDocumentFragment();
+  itens.forEach(it => {
+    const row = TP.el('div', 'row go'), bar = TP.el('span', 'bar'), mid = TP.el('div'), c = TP.MODC[it.mod];
+    bar.style.background = TP.col(c == null ? -1 : c);
+    mid.append(TP.el('b', null, it.titulo || it.mod), TP.el('span', 'muted', it.sub.filter(Boolean).join(' · ')));
+    row.append(bar, mid, TP.el('span', 'chip ok', it.chip || '—'));
+    row.tabIndex = 0; row.setAttribute('role', 'link'); row.setAttribute('aria-label', (it.titulo || it.mod) + ': abrir o treino');
+    row.addEventListener('click', () => TP.abreTreino(it.id));
+    row.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); row.click(); } });
+    frag.appendChild(row);
+  });
+  if (!itens.length) frag.appendChild(TP.el('p', 'muted', vazio || 'Nenhum treino encontrado.'));
+  el.replaceChildren(frag);
+};
+TP.fc = (v) => TP.e(v) ? null : 'FC ' + Math.round(v);
+TP.dur = (v) => { if (TP.e(v)) return '—'; const m = Math.round(Number(v)); return m >= 60 ? Math.floor(m / 60) + 'h' + String(m % 60).padStart(2, '0') : m + ' min'; };
 // ---- natação
 const timeAxis = (svg, x, H, m, W) => svg.append('g').attr('transform', `translate(0,${H - m.b})`).call(d3.axisBottom(x).ticks(Math.max(3, Math.floor(W / 90))).tickFormat(TP.utcMes).tickSize(0).tickPadding(8)).call(TP.axis);
 dash.draw('ritmo', (el) => {
@@ -268,8 +288,10 @@ dash.draw('ritmo', (el) => {
     svg.append('text').attr('x', x(r.dt)).attr('y', y(r.p) - 10).attr('text-anchor', x(r.dt) > W - 60 ? 'end' : 'middle')
       .style('font-size', 'var(--cds-font-size-caption)').style('font-weight', 600).style('fill', 'var(--color-fg)').text(t));
 });
-dash.draw('tb-nat', (tb) => { const rows = TP.tbody('natacao', tb); if (!rows) return;
-  TP.rowsTo(tb, rows.slice().reverse(), r => [[r.id], [r.local], [r.metros], [r.ritmo_100m], [TP.n(r.swolf)], [TP.n(r.fc_media), 'hide-narrow'], [TP.dec(r.min_nadando), 'hide-narrow']]); });
+dash.draw('tb-nat', (el) => { const rows = TP.tbody('natacao', el); if (!rows) return; const T = TP.titulos();
+  TP.listaTreinos(el, rows.slice().sort((a, b) => String(b.id).localeCompare(String(a.id))).map(r => { const t = T.get(String(r.id).slice(0, 16));
+    return { id: r.id, mod: 'Natação', titulo: t ? t.titulo : 'Natação', chip: r.metros + ' m',
+      sub: [TP.dataCurta(r.data, true), r.local, r.ritmo_100m ? r.ritmo_100m + ' /100 m' : null, TP.e(r.swolf) ? null : 'swolf ' + Math.round(r.swolf), TP.fc(r.fc_media)] }; })); });
 
 // ---- bike
 dash.draw('bike-fc', (el) => {
@@ -285,8 +307,10 @@ dash.draw('bike-fc', (el) => {
     .on('mousemove', (e, r) => { const [px, py] = d3.pointer(e, el); tip.show([TP.fmtDia(r.data) + ' · ' + r.ambiente, r.titulo, Math.round(r.fc) + ' bpm · ' + Math.round(r.min) + ' min' + (Number(r.km) ? ' · ' + TP.dec(r.km) + ' km' : '')], px, py); })
     .on('mouseleave', () => tip.hide());
 });
-dash.draw('tb-bike', (tb) => { const rows = TP.tbody('bike', tb); if (!rows) return;
-  TP.rowsTo(tb, rows.filter(r => r.categoria === 'Treino').reverse(), r => [[r.id], [r.ambiente], [r.titulo, 'hide-narrow'], [Number(r.km) ? TP.dec(r.km) : '—'], [Math.round(r.min)], [TP.e(r.vel_kmh) ? '—' : TP.dec(r.vel_kmh), 'hide-narrow'], [TP.n(r.fc_media)]]); });
+dash.draw('tb-bike', (el) => { const rows = TP.tbody('bike', el); if (!rows) return;
+  TP.listaTreinos(el, rows.filter(r => r.categoria === 'Treino').sort((a, b) => String(b.id).localeCompare(String(a.id))).map(r => ({ id: r.id, mod: 'Bike', titulo: r.titulo,
+    chip: Number(r.km) ? TP.dec(r.km, 1) + ' km' : TP.dur(r.min),
+    sub: [TP.dataCurta(r.data, true), r.ambiente, Number(r.km) ? TP.dur(r.min) : null, TP.e(r.vel_kmh) ? null : TP.dec(r.vel_kmh, 1) + ' km/h', TP.fc(r.fc_media)] }))); });
 
 // ---- corrida
 dash.draw('run-mes', (el) => { const rows = TP.ready(el, 'meses'); if (!rows) return;
@@ -316,13 +340,13 @@ dash.draw('scatter', (el) => {
 });
 window.TPS = { runKey: 'id', runDir: -1, allKey: 'id', allDir: -1 };
 const sorter = (key, dir, numeric) => (a, b) => { const va = numeric.includes(key) ? (TP.e(a[key]) ? -1 : Number(a[key])) : a[key], vb = numeric.includes(key) ? (TP.e(b[key]) ? -1 : Number(b[key])) : b[key]; return (va > vb ? 1 : va < vb ? -1 : 0) * dir; };
-dash.draw('tb-runs', (tb) => { const rows = TP.tbody('corridas', tb); if (!rows) return;
+dash.draw('tb-runs', (el) => { const rows = TP.tbody('corridas', el); if (!rows) return;
   const inp = document.getElementById('q'), q = ((inp && inp.value) || '').toLowerCase();
-  TP.rowsTo(tb, rows.filter(r => !q || (r.id + ' ' + r.titulo + ' ' + r.fase).toLowerCase().includes(q)).sort(sorter(TPS.runKey, TPS.runDir, ['km', 'pace_min_km', 'fc_media', 'pct_fcmax'])),
-    r => [[r.id], [r.titulo], [TP.dec(r.km)], [TP.pace(r.pace_min_km), r.dado_valido === 'não' ? 'bad' : ''], [TP.n(r.fc_media)], [TP.e(r.pct_fcmax) ? '—' : Math.round(r.pct_fcmax) + '%', 'hide-narrow'], [r.fase, 'hide-narrow']]); });
+  TP.listaTreinos(el, rows.filter(r => !q || (r.id + ' ' + r.titulo + ' ' + r.fase).toLowerCase().includes(q)).sort((a, b) => String(b.id).localeCompare(String(a.id))).map(r => ({ id: r.id, mod: 'Corrida', titulo: r.titulo,
+    chip: TP.dec(r.km, 2) + ' km',
+    sub: [TP.dataCurta(r.data, true), r.tipo, r.dado_valido === 'não' ? 'pace inválido' : TP.pace(r.pace_min_km) + ' /km', TP.fc(r.fc_media)] }))); });
 document.querySelectorAll('#q').forEach(i => i.addEventListener('input', () => dash.draw('tb-runs')));
-document.querySelectorAll('#tb-runs th').forEach(th => th.addEventListener('click', () => { const f = th.dataset.field; if (TPS.runKey === f) TPS.runDir = -TPS.runDir; else { TPS.runKey = f; TPS.runDir = 1; }
-  document.querySelectorAll('#tb-runs th').forEach(h => h.setAttribute('aria-sort', h.dataset.field === TPS.runKey ? (TPS.runDir > 0 ? 'ascending' : 'descending') : 'none')); dash.draw('tb-runs'); }));
+
 
 // ---- musculação
 dash.draw('forca', (el) => { const rows = TP.ready(el, 'semanas'); if (!rows) return;
@@ -406,14 +430,14 @@ const allRows = () => { const d = dash.data('atividades'); if (d.status !== 'ok'
   const sel = document.getElementById('f-mod'), inp = document.getElementById('q-all');
   const mod = sel ? sel.value : '', q = ((inp && inp.value) || '').toLowerCase();
   return { total: d.data.length, rows: d.data.filter(r => (!mod || r.modalidade === mod) && (!q || (r.id + ' ' + r.titulo + ' ' + r.tipo).toLowerCase().includes(q))).sort(sorter(TPS.allKey, TPS.allDir, ['min', 'fc_media', 'fc_max', 'te'])) }; };
-dash.draw('tb-all', (tb) => { const a = allRows(); if (!a) { tb.replaceChildren(); return; }
-  TP.rowsTo(tb, a.rows, r => [[r.id], [r.modalidade], [r.titulo], [r.distancia || '—'], [TP.n(r.min)], [r.ritmo || '—'], [TP.n(r.fc_media)], [TP.n(r.fc_max), 'hide-narrow'], [TP.e(r.te) ? '—' : TP.dec(r.te), 'hide-narrow']]); });
+dash.draw('tb-all', (el) => { const a = allRows(); if (!a) { el.replaceChildren(); return; }
+  TP.listaTreinos(el, a.rows.map(r => ({ id: r.id, mod: r.modalidade, titulo: r.titulo, chip: TP.dur(r.min),
+    sub: [TP.dataCurta(String(r.data).slice(0, 10), true), r.modalidade === 'Força' ? 'Musculação' : r.modalidade, TP.e(r.distancia) ? null : r.distancia, TP.e(r.ritmo) ? null : r.ritmo] }))); });
 dash.draw('n-all', (el) => { const a = allRows(); el.textContent = a ? a.rows.length + ' de ' + a.total + ' atividades' : ''; });
 const redrawAll = () => { dash.draw('tb-all'); dash.draw('n-all'); };
 document.querySelectorAll('#f-mod').forEach(s => s.addEventListener('change', redrawAll));
 document.querySelectorAll('#q-all').forEach(i => i.addEventListener('input', redrawAll));
-document.querySelectorAll('#tb-all th').forEach(th => th.addEventListener('click', () => { const f = th.dataset.field; if (TPS.allKey === f) TPS.allDir = -TPS.allDir; else { TPS.allKey = f; TPS.allDir = f === 'id' ? -1 : 1; }
-  document.querySelectorAll('#tb-all th').forEach(h => h.setAttribute('aria-sort', h.dataset.field === TPS.allKey ? (TPS.allDir > 0 ? 'ascending' : 'descending') : 'none')); redrawAll(); }));
+
 
 // ---- início: minigráficos, medidor e últimos treinos
 dash.draw('mini-bars', (el) => {

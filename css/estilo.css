@@ -387,3 +387,7 @@ span.dash-skeleton{display:inline-block;min-width:2.5em;min-height:1em;vertical-
 .tp .t-parciais tbody tr{cursor:default}
 @media (max-width:760px){.tp .t-pcab{padding-left:0}.tp .t-parciais td.barra{width:30%;min-width:50px}}
 .tp .t-mapa .leaflet-tile-pane{filter:saturate(.45) brightness(1.04)}
+/* listas de treinos nas abas (mesmo formato do Início) */
+.tp .lista-box{overflow:auto;-webkit-overflow-scrolling:touch;padding-right:4px}
+.tp .s2 .list.ultimos{grid-template-columns:minmax(0,1fr)}
+.tp .list.ultimos .row .muted{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block}
