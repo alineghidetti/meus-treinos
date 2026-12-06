@@ -35,6 +35,59 @@
   window.addEventListener('resize', () => coloca(Math.max(0, ordem.indexOf(abaAtual())), false));
   if (document.fonts) document.fonts.ready.then(() => coloca(Math.max(0, ordem.indexOf(abaAtual())), false));
 
+  // ---------- lente de vidro: ao tocar a barra, uma bolha de vidro aparece sob o dedo, acompanha o
+  // arrasto pelos itens e, ao soltar, encolhe até a cápsula do item escolhido (como a barra do iOS)
+  const lente = document.createElement('span'); lente.className = 'nav-lente'; lente.setAttribute('aria-hidden', 'true'); nav.appendChild(lente);
+  const MOLA = 'cubic-bezier(.34,1.45,.64,1)';
+  let p = null, clicouAgora = 0;
+  const geo = () => { const r = nav.getBoundingClientRect(); return { r, bs: botoes.map(b => b.getBoundingClientRect()) }; };
+  const maisPerto = (x, bs) => { let m = 0, d = 1e9; bs.forEach((b, i) => { const c = Math.abs(b.left + b.width / 2 - x); if (c < d) { d = c; m = i; } }); return m; };
+  const poeLente = (cx, w, h, r, trans, opac) => { // cx relativo à barra
+    lente.style.transition = trans;
+    lente.style.width = w + 'px'; lente.style.height = h + 'px';
+    lente.style.transform = `translate(${cx - w / 2}px, ${(r.height - h) / 2}px)`;
+    lente.style.opacity = opac;
+  };
+  const capsula = (i, G) => { const b = G.bs[i]; return { cx: b.left - G.r.left + b.width / 2, w: b.width, h: b.height }; };
+  const grande = (G) => ({ w: G.bs[0].width + 16, h: G.r.height + 18 });
+  nav.addEventListener('pointerdown', (e) => {
+    if (!movel() || (e.pointerType === 'mouse' && e.button !== 0) || !e.target.closest('button[data-tab]')) return;
+    const G = geo(), i = maisPerto(e.clientX, G.bs), c = capsula(i, G), L = grande(G);
+    p = { id: e.pointerId, G, i, x0: e.clientX, moveu: false };
+    try { nav.setPointerCapture(e.pointerId); } catch (_) {}
+    nav.classList.add('lente-on');
+    botoes.forEach((x, k) => x.classList.toggle('perto', k === i));
+    if (reduzido()) { poeLente(c.cx, L.w, L.h, G.r, 'none', 1); return; }
+    poeLente(c.cx, c.w, c.h, G.r, 'none', 0); lente.getBoundingClientRect(); // parte da cápsula…
+    poeLente(c.cx, L.w, L.h, G.r, `transform .38s ${MOLA}, width .38s ${MOLA}, height .38s ${MOLA}, opacity .15s`, 1); // …e cresce
+  });
+  nav.addEventListener('pointermove', (e) => {
+    if (!p || e.pointerId !== p.id) return;
+    if (Math.abs(e.clientX - p.x0) > 6) p.moveu = true;
+    if (!p.moveu) return;
+    const G = p.G, L = grande(G), meia = L.w / 2;
+    const cx = Math.max(meia - 8, Math.min(G.r.width - meia + 8, e.clientX - G.r.left)); // segue o dedo, sem sair muito da barra
+    poeLente(cx, L.w, L.h, G.r, reduzido() ? 'none' : `width .3s ${MOLA}, height .3s ${MOLA}, opacity .15s`, 1);
+    const i = maisPerto(e.clientX, G.bs);
+    if (i !== p.i) { p.i = i; botoes.forEach((x, k) => x.classList.toggle('perto', k === i)); }
+  });
+  const solta = (e, cancelou) => {
+    if (!p || e.pointerId !== p.id) return;
+    const x = p; p = null;
+    try { nav.releasePointerCapture(e.pointerId); } catch (_) {}
+    const c = capsula(x.i, x.G);
+    poeLente(c.cx, c.w, c.h, x.G.r, reduzido() ? 'none' : `transform .42s ${MOLA}, width .42s ${MOLA}, height .42s ${MOLA}, opacity .3s ease .12s`, 0);
+    nav.classList.remove('lente-on');
+    if (cancelou) { coloca(Math.max(0, ordem.indexOf(abaAtual())), true); return; }
+    const t = ordem[x.i]; clicouAgora = performance.now();
+    if (t !== abaAtual()) { showTab(t); dash.setLink(t); setTimeout(() => typeof redrawCharts === 'function' && redrawCharts(), 0); }
+    else coloca(x.i, true);
+  };
+  nav.addEventListener('pointerup', (e) => solta(e, false));
+  nav.addEventListener('pointercancel', (e) => solta(e, true));
+  // o toque já foi tratado no pointerup: evita que o clique repita a troca de aba
+  nav.addEventListener('click', (e) => { if (performance.now() - clicouAgora < 600 && e.detail) { e.stopPropagation(); e.preventDefault(); } }, true);
+
   // ---------- arrastar para os lados
   const IGNORA = '.leaflet-container, .t-graf, input, select, textarea, dialog, [data-sem-deslize]';
   let g = null; // gesto em andamento
