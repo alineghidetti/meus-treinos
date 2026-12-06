@@ -56,7 +56,6 @@
     p = { id: e.pointerId, G, i, x0: e.clientX, moveu: false };
     try { nav.setPointerCapture(e.pointerId); } catch (_) {}
     nav.classList.add('lente-on');
-    botoes.forEach((x, k) => x.classList.toggle('perto', k === i));
     if (reduzido()) { poeLente(c.cx, L.w, L.h, G.r, 'none', 1); return; }
     poeLente(c.cx, c.w, c.h, G.r, 'none', 0); lente.getBoundingClientRect(); // parte da cápsula…
     poeLente(c.cx, L.w, L.h, G.r, `transform .38s ${MOLA}, width .38s ${MOLA}, height .38s ${MOLA}, opacity .15s`, 1); // …e cresce
@@ -69,7 +68,7 @@
     const cx = Math.max(meia - 8, Math.min(G.r.width - meia + 8, e.clientX - G.r.left)); // segue o dedo, sem sair muito da barra
     poeLente(cx, L.w, L.h, G.r, reduzido() ? 'none' : `width .3s ${MOLA}, height .3s ${MOLA}, opacity .15s`, 1);
     const i = maisPerto(e.clientX, G.bs);
-    if (i !== p.i) { p.i = i; botoes.forEach((x, k) => x.classList.toggle('perto', k === i)); }
+    p.i = i;
   });
   const solta = (e, cancelou) => {
     if (!p || e.pointerId !== p.id) return;

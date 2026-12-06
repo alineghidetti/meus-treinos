@@ -432,8 +432,6 @@ span.dash-skeleton{display:inline-block;min-width:2.5em;min-height:1em;vertical-
     background:radial-gradient(120% 90% at 50% 0%,rgba(255,255,255,.55),rgba(255,255,255,.12) 55%,rgba(255,255,255,.22));
     -webkit-backdrop-filter:saturate(170%) brightness(1.06);backdrop-filter:saturate(170%) brightness(1.06);
     box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.95),inset 0 2px 5px rgba(255,255,255,.9),inset 0 -3px 8px rgba(47,90,62,.10),0 8px 22px rgba(40,34,28,.20),0 0 0 .5px rgba(60,50,40,.12)}
-  .tp .side.lente-on button.perto svg{transform:scale(1.14)}
-  .tp .side.lente-on button.perto{color:#2f5a3e}
   .tp .side button svg{transition:transform .25s cubic-bezier(.34,1.45,.64,1)}
   .tp .side button,.tp .side button[aria-selected=true],.tp .side button:hover{position:relative;z-index:1;flex:1 1 0;min-width:0;width:auto;height:54px;padding:6px 0 4px;margin:0;border-radius:26px;
     background:transparent;color:#7d867f;font-size:10px;font-weight:500;letter-spacing:-.01em;gap:3px;justify-content:center;transition:color .2s}
@@ -463,4 +461,4 @@ span.dash-skeleton{display:inline-block;min-width:2.5em;min-height:1em;vertical-
   .share-dlg .share-barra{padding-bottom:calc(14px + env(safe-area-inset-bottom))}
 }
 @keyframes sobe{from{transform:translateY(100%)}to{transform:none}}
-@media (prefers-reduced-motion:reduce){.share-dlg[open]{animation:none}.tp .side button svg{transition:none}.tp .side.lente-on button.perto svg{transform:none}}
+@media (prefers-reduced-motion:reduce){.share-dlg[open]{animation:none}.tp .side button svg{transition:none}}
