@@ -503,7 +503,7 @@ dash.draw('ultimos', (el) => {
     bar.style.background = TP.col(c == null ? -1 : c);
     const dt = String(r.data).slice(0, 10), dist = TP.e(r.distancia) ? '' : ' · ' + r.distancia;
     mid.append(TP.el('b', null, r.titulo), TP.el('span', 'muted', TP.DIA[new Date(dt + 'T12:00:00Z').getUTCDay()] + ', ' + dt.slice(8, 10) + '/' + dt.slice(5, 7) + ' · ' + (r.modalidade === 'Força' ? 'Musculação' : r.modalidade) + dist));
-    row.append(bar, mid, TP.el('span', 'chip ok', TP.n(r.min) + ' min'));
+    row.append(bar, mid, TP.el('span', 'chip ok', TP.dur(r.min)));
     // cada treino abre a aba da modalidade (ou a lista completa, filtrada pela data)
     row.classList.add('go'); row.tabIndex = 0; row.setAttribute('role', 'link');
     row.setAttribute('aria-label', r.titulo + ': abrir o treino');

@@ -9,6 +9,9 @@ index.html          estrutura da página
 css/estilo.css      visual (cores, cartões, layout)
 js/dados.js         carrega as tabelas da pasta dados/
 js/app.js           gráficos e tabelas (D3)
+js/compartilhar.js  imagens para compartilhar o treino (stickers)
+js/navegacao.js     barra inferior e deslize entre abas no celular
+manifest.webmanifest, icones/   instalar como app (Adicionar à Tela de Início)
 dados/*.csv         os dados, uma tabela por arquivo
 dados/treinos/      detalhe de cada treino (parciais e séries para os gráficos)
 scripts/            sincronização com o Strava e recálculo dos resumos
