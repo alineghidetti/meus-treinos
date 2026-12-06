@@ -64,7 +64,7 @@ function showTab(t) {
 document.querySelectorAll('.tp .side button').forEach(b => b.addEventListener('click', () => { showTab(b.dataset.tab); dash.setLink(b.dataset.tab); }));
 document.querySelectorAll('.tp [data-goto]').forEach(b => b.addEventListener('click', () => { showTab(b.dataset.goto); dash.setLink(b.dataset.goto); document.querySelector('.tp .top').scrollIntoView({ behavior: 'smooth', block: 'start' }); }));
 // redesenha os gráficos quando a largura muda (girar o celular, redimensionar a janela, trocar de aba)
-const TP_CHARTS = ['evo', 'semanas-mod', 'mes-dias', 'tri', 'ret-plano', 'ret-fc', 'ritmo', 'run-mes', 'carga', 'forca', 'gauge'];
+const TP_CHARTS = ['scatter', 'evo', 'semanas-mod', 'mes-dias', 'tri', 'ret-plano', 'ret-fc', 'ritmo', 'run-mes', 'carga', 'forca', 'gauge'];
 const redrawCharts = () => TP_CHARTS.forEach(n => dash.draw(n));
 document.querySelectorAll('.tp .side button, .tp [data-goto]').forEach(b => b.addEventListener('click', () => setTimeout(redrawCharts, 0)));
 (() => { const m = document.querySelector('.tp main'); if (!m || !window.ResizeObserver) return; let w = m.clientWidth, t;
@@ -312,7 +312,21 @@ dash.draw('carga', (el) => {
   c.svg.append('path').datum(R).attr('d', d3.line().defined(r => !TP.e(r.media_4sem)).x(r => c.x(r.semana) + c.x.bandwidth() / 2).y(r => c.y(Number(r.media_4sem)))).attr('fill', 'none').attr('stroke', 'var(--cds-chart-reference)').attr('stroke-width', 2).attr('stroke-linejoin', 'round').attr('stroke-linecap', 'round');
 });
 
-window.TPS = { runKey: 'id', runDir: -1, allKey: 'id', allDir: -1 };
+dash.draw('scatter', (el) => {
+  const rows = TP.ready(el, 'corridas'); if (!rows) return;
+  const R = rows.filter(r => r.tipo === 'Rua' && r.dado_valido === 'sim' && Number(r.km) >= 3.5 && !TP.e(r.fc_media)).map(r => ({ id: r.id, t: r.titulo, p: Number(r.pace_min_km), fc: Number(r.fc_media), leve: r.leve === 'sim', km: Number(r.km) })).sort((a, b) => a.leve - b.leve);
+  const { W, H, svg } = TP.svg(el, 300, 'Pace e FC média das corridas de rua'), m = { t: 10, r: 12, b: 40, l: 48 };
+  const x = d3.scaleLinear([d3.max(R, r => r.p) + 0.1, d3.min(R, r => r.p) - 0.1], [m.l, W - m.r]), y = d3.scaleLinear([150, 200], [H - m.b, m.t]);
+  TP.yGrid(svg, y, m, W, v => v + ' bpm');
+  svg.append('g').attr('transform', `translate(0,${H - m.b})`).call(d3.axisBottom(x).ticks(Math.max(3, Math.floor(W / 90))).tickFormat(TP.pace).tickSize(0).tickPadding(8)).call(TP.axis);
+  svg.append('text').attr('x', W - m.r).attr('y', H - 4).attr('text-anchor', 'end').style('fill', 'var(--cds-text-secondary)').style('font-size', 'var(--cds-font-size-caption)').text('pace (min/km) → mais rápido');
+  svg.append('line').attr('x1', m.l).attr('x2', W - m.r).attr('y1', y(LEVE)).attr('y2', y(LEVE)).attr('stroke', 'var(--cds-chart-reference)').attr('stroke-dasharray', '5 4');
+  const tip = TP.tip(el);
+  svg.append('g').selectAll('circle').data(R).join('circle').attr('cx', r => x(r.p)).attr('cy', r => y(Math.max(150, Math.min(200, r.fc)))).attr('r', 4.5)
+    .style('fill', r => r.leve ? 'var(--cds-chart-status-critical)' : 'var(--cds-chart-muted)').style('fill-opacity', 0.8)
+    .on('mousemove', (e, r) => { const [px, py] = d3.pointer(e, el); tip.show([TP.fmtDia(r.id.slice(0, 10)), r.t, TP.pace(r.p) + ' /km · ' + r.fc + ' bpm · ' + TP.dec(r.km) + ' km'], px, py); })
+    .on('mouseleave', () => tip.hide());
+});window.TPS = { runKey: 'id', runDir: -1, allKey: 'id', allDir: -1 };
 const sorter = (key, dir, numeric) => (a, b) => { const va = numeric.includes(key) ? (TP.e(a[key]) ? -1 : Number(a[key])) : a[key], vb = numeric.includes(key) ? (TP.e(b[key]) ? -1 : Number(b[key])) : b[key]; return (va > vb ? 1 : va < vb ? -1 : 0) * dir; };
 dash.draw('tb-runs', (el) => { const rows = TP.tbody('corridas', el); if (!rows) return;
   const inp = document.getElementById('q'), q = ((inp && inp.value) || '').toLowerCase();
