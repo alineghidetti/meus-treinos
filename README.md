@@ -15,7 +15,7 @@ manifest.webmanifest, icones/   instalar como app (Adicionar à Tela de Início)
 dados/*.csv         os dados, uma tabela por arquivo
 dados/treinos/      detalhe de cada treino (parciais e séries para os gráficos)
 scripts/            sincronização com o Strava e recálculo dos resumos
-.github/workflows/  atualização automática (2x por dia)
+.github/workflows/  atualização automática (a cada 15 min, das 5h às 23h)
 ```
 
 ## Ver no computador
@@ -31,7 +31,7 @@ No GitHub Pages funciona sem nada disso.
 
 ## Atualização automática pelo Strava
 
-O Garmin manda os treinos para o Strava, e duas vezes por dia (12:43 e 23:17, horário de Brasília)
+O Garmin manda os treinos para o Strava, e a cada 15 minutos (das 5h às 23h, horário de Brasília)
 o GitHub busca os treinos novos no Strava e atualiza a pasta `dados/` sozinho.
 
 - Entram automaticamente: a lista de treinos, as tabelas de corrida, natação e bike e todos os

@@ -2,9 +2,11 @@ name: Sincroniza treinos do Strava
 
 on:
   schedule:
-    # 12:43 e 23:17 no horário de Brasília (UTC-3)
-    - cron: '43 15 * * *'
-    - cron: '17 2 * * *'
+    # a cada 15 minutos, das 5h às 23h no horário de Brasília (UTC-3)
+    - cron: '7-59/15 8-23 * * *'
+    - cron: '7-59/15 0-1 * * *'
+  repository_dispatch: # aviso imediato do Strava (webhook), se configurado
+    types: [strava]
   workflow_dispatch: # botão "Run workflow" na aba Actions
     inputs:
       desde:
