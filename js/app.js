@@ -754,7 +754,7 @@ dash.draw('treino-graf', (el) => {
     if (ult) svg.append('g').attr('transform', `translate(0,${H})`).call(d3.axisBottom(xs).ticks(Math.max(3, Math.floor(W / 110))).tickSize(4)
       .tickFormat(porD ? (n) => (mod === 'Natação' ? Math.round(n * 1000) + ' m' : TP.dec(n, n % 1 ? 1 : 0) + ' km') : (n) => Math.round(n) + ' min')).call(TP.axis);
     const lin = svg.append('line').attr('y1', m.t).attr('y2', H - m.b).attr('stroke', 'var(--color-fg)').attr('stroke-opacity', 0.45).style('display', 'none');
-    const pt = svg.append('circle').attr('r', 3.5).attr('fill', cor).attr('stroke', '#fff').attr('stroke-width', 1.5).style('display', 'none');
+    const pt = svg.append('circle').attr('r', 3.5).attr('fill', cor).style('stroke', 'var(--card)').attr('stroke-width', 1.5).style('display', 'none');
     cursores.push({ p, ys, lin, pt, valor, dica });
     el.appendChild(box).prepend(cab);
   });

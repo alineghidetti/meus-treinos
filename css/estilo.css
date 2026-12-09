@@ -456,3 +456,68 @@ span.dash-skeleton{display:inline-block;min-width:2.5em;min-height:1em;vertical-
 @keyframes sobe{from{transform:translateY(100%)}to{transform:none}}
 @media (prefers-reduced-motion:reduce){.share-dlg[open]{animation:none}.tp .side button svg{transition:none}}
 
+
+/* ===== botão do modo noturno ===== */
+.tp .tema-btn{flex:none;width:40px;height:40px;border-radius:50%;border:1px solid #e3dccf;background:#fbf3ea;color:#3f6a4e;display:grid;place-items:center;cursor:pointer;padding:0;margin-left:auto;touch-action:manipulation}
+.tp .tema-btn svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.tp .tema-btn .lua{fill:currentColor;stroke:none}
+.tp .tema-btn .sol,[data-tema=escuro] .tp .tema-btn .lua{display:none}
+[data-tema=escuro] .tp .tema-btn .sol{display:block}
+.tp .tema-btn:focus-visible{outline:2px solid var(--sage);outline-offset:2px}
+.tema-troca,.tema-troca *{transition:background-color .3s ease,color .3s ease,border-color .3s ease!important}
+@media (prefers-reduced-motion:reduce){.tema-troca,.tema-troca *{transition:none!important}}
+
+/* ===== modo noturno ===== */
+html[data-tema=escuro]{color-scheme:dark;background:#121513}
+html[data-tema=escuro] body{background:#121513;color:#e4e9e5}
+html[data-tema=escuro] .tp{color-scheme:dark;--sage:#7fb394;--sage-2:#5f8f72;
+  --color-fg:#e4e9e5;--color-fg-muted:#a4afa8;--color-bg:#1d221e;--color-panel:#1d221e;--color-bad:#ef8f7b;--color-warn:#e8b768;--color-ok:#7fb394;
+  --cds-text-secondary:#a4afa8;--cds-chart-grid:#2b322d;--cds-chart-axis:#3c453f;--cds-chart-reference:#75837a;--cds-chart-muted:#414a44;--cds-chart-status-critical:#ef8f7b;
+  --cds-surface-popover:#262d28;--cds-border:#38413b;--cds-shadow-popover:0 8px 24px rgba(0,0,0,.45);
+  --ink:#e4e9e5;--card:#1d221e;--canvas:#171b18;--soft:#253129}
+html[data-tema=escuro] .dash-skeleton:empty,html[data-tema=escuro] span.dash-skeleton{background:linear-gradient(90deg,#222823 0%,#2c332e 50%,#222823 100%);background-size:200% 100%}
+html[data-tema=escuro] .tp .shell{background:#121513}
+html[data-tema=escuro] .tp .side,html[data-tema=escuro] .tp .pill,html[data-tema=escuro] .tp .float > div{background:#1a1f1b}
+html[data-tema=escuro] .tp .c{background:#1d221e}
+html[data-tema=escuro] .tp .c.hl{background:#2c6550}
+html[data-tema=escuro] .tp .c.mod{background:color-mix(in srgb,var(--mod-c) 11%,#1d221e)}
+html[data-tema=escuro] .tp .c.mod .dot,html[data-tema=escuro] .tp .t-cab .dot{background:color-mix(in srgb,var(--mod-c) 24%,#1d221e)}
+html[data-tema=escuro] .tp .mes-card .stat-ic,html[data-tema=escuro] .tp .stat .ic{background:color-mix(in srgb,var(--sage) 18%,#1d221e)}
+html[data-tema=escuro] .tp .c.center:has(.avatar){background:#3a2530}
+html[data-tema=escuro] .tp .c.center:has(h3 + .muted + .btn){background:#3a311b}
+html[data-tema=escuro] .tp .muted,html[data-tema=escuro] .tp .lbl{color:#a4afa8}
+html[data-tema=escuro] .tp .c.hl .muted,html[data-tema=escuro] .tp .c.hl .lbl{color:rgba(255,255,255,.82)}
+html[data-tema=escuro] .tp .side button{color:#a4afa8}
+html[data-tema=escuro] .tp .side button:hover{background:#253129;color:#cfe6d6}
+html[data-tema=escuro] .tp .side button[aria-selected=true]{background:#2d4a39;color:#cfe6d6}
+html[data-tema=escuro] .tp .pill .ico{background:#2d4a39;color:#cfe6d6}
+html[data-tema=escuro] .tp .chip.ok{background:#24402f;color:#a8dbb9}
+html[data-tema=escuro] .tp .chip.warn{background:#3e3118;color:#f0c57f}
+html[data-tema=escuro] .tp .chip.bad{background:#45251e;color:#f3a897}
+html[data-tema=escuro] .tp .c.hl .chip{background:rgba(255,255,255,.16);color:#fff}
+html[data-tema=escuro] .tp .btn{color:#10231a}
+html[data-tema=escuro] .tp .btn.ghost{background:#253129;color:#a8dbb9}
+html[data-tema=escuro] .tp .c.hl .btn{background:#e4efe7;color:#2c6550}
+html[data-tema=escuro] .tp .dash-select,html[data-tema=escuro] .tp select{background-color:#1d221e;color:#e4e9e5;border-color:#38413b;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%23e4e9e5' stroke-width='2.5' stroke-linecap='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 12px center}
+html[data-tema=escuro] .tp input.search{background:#1d221e;color:#e4e9e5}
+html[data-tema=escuro] .tp th{background:#1d221e}
+html[data-tema=escuro] .tp tbody tr:hover td,html[data-tema=escuro] .tp table tbody tr.go:hover td{background:#253129}
+html[data-tema=escuro] .tp .run{background:#1a1f1b;border-color:#2c342e}
+html[data-tema=escuro] .tp .semana > div{background:#232923}
+html[data-tema=escuro] .tp .semana .noite{color:#e3a3c0}
+html[data-tema=escuro] .tp .treino{background:color-mix(in srgb,var(--tc) 10%,#1d221e)}
+html[data-tema=escuro] .tp .app-rodape .muted.ok{color:#a8dbb9}
+html[data-tema=escuro] .tp .t-mapa{background:#232923}
+html[data-tema=escuro] .tp .t-mapa .leaflet-tile-pane{filter:invert(1) hue-rotate(180deg) saturate(.35) brightness(.85) contrast(.9)}
+html[data-tema=escuro] .tp .t-mapa .leaflet-control-attribution{background:rgba(29,34,30,.8);color:#a4afa8}
+html[data-tema=escuro] .tp .t-mapa .leaflet-control-attribution a{color:#a8dbb9}
+html[data-tema=escuro] .tp .c.go:hover{box-shadow:0 10px 24px rgba(0,0,0,.35)}
+html[data-tema=escuro] .tp .tema-btn{background:#1a1f1b;border-color:#2f3731;color:#f0d68a}
+@media (max-width:780px){
+  html[data-tema=escuro] .tp .side,html[data-tema=escuro] .tp[data-aba=treino] .t-acoes{background:rgba(29,34,30,.74);border-color:rgba(255,255,255,.08);box-shadow:0 10px 34px rgba(0,0,0,.5),0 1px 0 rgba(255,255,255,.05) inset}
+  html[data-tema=escuro] .tp .side .nav-ind{background:rgba(127,179,148,.20)}
+  html[data-tema=escuro] .tp .side button,html[data-tema=escuro] .tp .side button:hover{background:transparent;color:#9aa59e}
+  html[data-tema=escuro] .tp .side button[aria-selected=true],html[data-tema=escuro] .tp .side button.perto{color:#a8dbb9}
+  html[data-tema=escuro] .tp .top .pill{background:none}
+}
