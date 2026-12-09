@@ -596,7 +596,7 @@ TP.abreTreino = (id) => {
   TPT.id = id; showTab('treino');
   try { history.replaceState(null, '', '#treino/' + encodeURIComponent(id)); } catch (e) {}
   TPT.det = null;
-  ['treino-cab', 'treino-stats', 'treino-mapa', 'treino-graf', 'treino-parc'].forEach(n => dash.draw(n));
+  ['treino-cab', 'treino-stats', 'treino-ia', 'treino-mapa', 'treino-graf', 'treino-parc'].forEach(n => dash.draw(n));
   document.querySelector('.tp .top').scrollIntoView({ block: 'start' });
   const x = TP.treino();
   if (x) TP.carregaDet(x.a.id).then(d => {

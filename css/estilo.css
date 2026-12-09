@@ -521,3 +521,13 @@ html[data-tema=escuro] .tp .tema-btn{background:#1a1f1b;border-color:#2f3731;col
   html[data-tema=escuro] .tp .side button[aria-selected=true],html[data-tema=escuro] .tp .side button.perto{color:#a8dbb9}
   html[data-tema=escuro] .tp .top .pill{background:none}
 }
+
+/* ===== análise da IA na página do treino ===== */
+.tp .t-ia .head{display:flex;align-items:baseline;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.tp .t-ia .ia-texto{line-height:1.55;max-width:78ch}
+.tp .t-ia .ia-texto p{margin:.2em 0 .7em}
+.tp .t-ia .ia-texto ul{margin:.2em 0 .8em;padding-left:1.2em}
+.tp .t-ia .ia-texto li{margin:.25em 0}
+.tp .t-ia .ia-texto h3{font-size:15px;margin:.9em 0 .3em}
+.tp .t-ia .ia-acoes{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
+.tp .t-ia .ia-aviso{margin:8px 0 0;font-size:13px}
