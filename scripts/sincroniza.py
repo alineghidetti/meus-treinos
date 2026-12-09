@@ -11,7 +11,8 @@ Uso:
 
 O que faz:
   1. pede ao Strava as atividades desde alguns dias antes do último treino registrado;
-  2. ignora as que já estão em dados/atividades.csv (mesmo início, com 1 minuto de tolerância);
+  2. ignora as que já estão em dados/atividades.csv (mesmo início, com 1 minuto de tolerância)
+     e as listadas em dados/ignorar.txt (treinos gravados em dobro);
   3. acrescenta as novas em atividades.csv e, conforme o esporte, em corridas.csv, natacao.csv e bike.csv;
      o trajeto dos treinos ao ar livre vai para rotas.csv (sem o começo e o fim, veja scripts/rotas.py);
   4. recalcula os resumos (scripts/recalcula.py) a partir do período da atividade nova mais antiga.
@@ -26,6 +27,7 @@ import sys
 import urllib.error
 import urllib.parse
 import urllib.request
+from pathlib import Path
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import recalcula as R  # noqa: E402
@@ -192,7 +194,19 @@ def minuto(i):
     return dt.datetime.strptime(i[:16], '%Y-%m-%d %H:%M')
 
 
+IGNORAR = Path(__file__).resolve().parent.parent / 'dados' / 'ignorar.txt'
+
+
+def ignorados():
+    """IDs do Strava que não devem entrar no app (ex.: treino gravado em dobro). Um por linha; # comenta."""
+    if not IGNORAR.exists():
+        return set()
+    return {l.split('#')[0].strip() for l in IGNORAR.read_text(encoding='utf-8').splitlines()} - {''}
+
+
 def sincroniza(atividades_strava):
+    fora = ignorados()
+    atividades_strava = [a for a in atividades_strava if str(a.get('id')) not in fora]
     tabelas = {t: R.ler(t) for t in ('atividades', 'corridas', 'natacao', 'bike', 'rotas')}
     existentes = {minuto(a['id']): a['id'] for a in tabelas['atividades']}
     com_rota = {minuto(r['id']) for r in tabelas['rotas']}

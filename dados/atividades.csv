@@ -1,7 +1,6 @@
 id,data,modalidade,tipo,titulo,distancia,min,ritmo,fc_media,fc_max,te
 2026-12-09 07:43,2026-12-09,Corrida,Corrida em esteira,Corrida matinal,"2,83 km",20.0,7:04 /km,160.0,180.0,
 2026-12-08 18:03,2026-12-08,Força,Treino de força,Musculação ao entardecer,,56.0,,94.0,137.0,
-2026-12-08 05:50,2026-12-08,Bike,Ciclismo,Pedalada matinal,"22,09 km",56.0,"25,8 km/h",164.0,181.0,
 2026-12-08 05:29,2026-12-08,Bike,Ciclismo,Pedalada matinal,"26,48 km",77.0,"25,3 km/h",160.0,181.0,
 2026-12-05 05:24,2026-12-05,Bike,Ciclismo,Pedalada matinal,"40,47 km",156.0,"20,6 km/h",149.0,180.0,
 2026-12-04 19:02,2026-12-04,Corrida,Corrida em esteira,Corrida ao entardecer,"2,14 km",15.0,7:01 /km,172.0,183.0,

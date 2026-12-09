@@ -1,0 +1,2 @@
+# IDs de atividades do Strava que não entram no app (um por linha).
+21289002703  # pedalada de 08/12/2026 05:50, gravada em dobro (fica a de 05:29)
