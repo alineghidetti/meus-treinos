@@ -1,7 +1,7 @@
 semana_n,inicio,periodo,plano,min_prev,sessoes_prev,sessoes_feitas,min_feitos,fc_media,fonte,status
 1,2026-11-23,23/11–29/11,10 · 10 · 10,30,3,2,20,166,Ortopedista,feita
-2,2026-11-30,30/11–06/12,15 · 15 · 15,45,3,2,30,172,Ortopedista,atual
-3,2026-12-07,07/12–13/12,20 · 20 · 20,60,3,0,0,,Ortopedista,futura
+2,2026-11-30,30/11–06/12,15 · 15 · 15,45,3,2,30,172,Ortopedista,feita
+3,2026-12-07,07/12–13/12,20 · 20 · 20,60,3,1,20,160,Ortopedista,atual
 4,2026-12-14,14/12–20/12,20 · 25 · 25,70,3,0,0,,Progressão +10%,futura
 5,2026-12-21,21/12–27/12,25 · 25 · 30,80,3,0,0,,Progressão +10%,futura
 6,2026-12-28,28/12–03/01,25 · 30 · 30,85,3,0,0,,Progressão +10%,futura

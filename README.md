@@ -14,7 +14,7 @@ js/navegacao.js     barra inferior e deslize entre abas no celular
 manifest.webmanifest, icones/   instalar como app (Adicionar à Tela de Início)
 dados/*.csv         os dados, uma tabela por arquivo
 dados/treinos/      detalhe de cada treino (parciais e séries para os gráficos)
-scripts/            sincronização com o Strava e recálculo dos resumos
+scripts/            sincronização com o Strava, recálculo dos resumos e do retorno à corrida
 .github/workflows/  atualização automática (a cada 15 min, das 5h às 23h)
 ```
 

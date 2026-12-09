@@ -15,7 +15,8 @@ O que faz:
   3. acrescenta as novas em atividades.csv e, conforme o esporte, em corridas.csv, natacao.csv e bike.csv;
      o trajeto dos treinos ao ar livre vai para rotas.csv (sem o começo e o fim, veja scripts/rotas.py);
   4. recalcula os resumos (scripts/recalcula.py) a partir do período da atividade nova mais antiga.
-Tabelas preenchidas à mão (musculação, retorno da corrida) não são alteradas.
+  5. atualiza o retorno à corrida (scripts/retorno.py): corridas, progresso do plano e semanas.
+A ficha de musculação e o plano do retorno (semanas e minutos previstos) são escritos à mão.
 """
 import argparse
 import datetime as dt
@@ -30,6 +31,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import recalcula as R  # noqa: E402
 import rotas  # noqa: E402
 import detalhes  # noqa: E402
+import retorno  # noqa: E402
 
 API = 'https://www.strava.com/api/v3'
 FC_MAX = 210          # FC máxima usada nas porcentagens da tabela de corridas
@@ -223,6 +225,7 @@ def sincroniza(atividades_strava):
         print(f'{rotas_novas} trajeto(s) salvo(s).')
     if not novas:
         print('Nenhum treino novo.')
+        retorno.atualiza()  # a semana atual do plano muda mesmo sem treino novo
         return []
     # atividades: mais recentes primeiro; as outras em ordem cronológica (como já estavam)
     tabelas['atividades'].sort(key=lambda l: l['id'], reverse=True)
@@ -233,6 +236,7 @@ def sincroniza(atividades_strava):
             R.escrever(t, R.colunas(t), linhas)
     desde = min(n['atividades']['data'] for n in novas)
     R.recalcula(desde=desde)
+    retorno.atualiza()
     for n in novas:
         a = n['atividades']
         print(f"+ {a['id']}  {a['modalidade']:<12} {a['titulo']}  {a['distancia']}")

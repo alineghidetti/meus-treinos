@@ -26,10 +26,10 @@ fc_bike_treino,154,FC mediana nos treinos de bike desde 20/09
 n_multi,11,Sessões multiesporte
 pace_10k,5:39,Pace 10 km São Paulo set/25
 fcmax_obs,215,FC máxima registrada
-ret_corridas,4,Corridas no retorno
-ret_min,50,Minutos corridos no retorno
-ret_fc,169,FC média nas corridas do retorno
-ret_km,6.9,Km no retorno
+ret_corridas,5,Corridas no retorno
+ret_min,70,Minutos corridos no retorno
+ret_fc,167,FC média nas corridas do retorno
+ret_km,9.8,Km no retorno
 ultima_data,08/12/2026,Último treino nos dados
 pct_leve_acima_85,59,"% dos treinos ""leves"" acima de 85% FCmáx"
 fc_leve_med,180,FC mediana nos treinos leves
@@ -39,16 +39,16 @@ bike_n_30d,5,Pedais nos últimos 30 dias
 forca_30d,16,Sessões de força nos últimos 30 dias
 nat_30d,7,Natações nos últimos 30 dias
 nat_km_30d,5.7,Km nadados nos últimos 30 dias
-ret_semana,2,Semana atual do retorno
-ret_semana_feitas,2,Corridas feitas na semana atual
+ret_semana,3,Semana atual do retorno
+ret_semana_feitas,1,Corridas feitas na semana atual
 ret_semana_prev,3,Corridas previstas na semana atual
-ret_alvo_atual,15,Minutos por corrida na semana atual
+ret_alvo_atual,20,Minutos por corrida na semana atual
 ret_forca_antes,4,Corridas do retorno feitas logo depois da força
 ret_fc_acima,3,Corridas do retorno com FC média acima de 168
 h_30d,21.9,Horas de treino nos últimos 30 dias
 n_30d,32,Atividades nos últimos 30 dias
 h_sem_media,4.6,"Horas por semana, média desde out/2024"
-ret_pct,67,% dos minutos previstos até agora que foram feitos
-ret_feito,50,Minutos feitos até agora no retorno
-ret_prev,75,Minutos previstos até o fim desta semana
-ret_semana_fim,06/12,Último dia da semana atual do retorno
+ret_pct,52,% dos minutos previstos até agora que foram feitos
+ret_feito,70,Minutos feitos até agora no retorno
+ret_prev,135,Minutos previstos até o fim desta semana
+ret_semana_fim,13/12,Último dia da semana atual do retorno

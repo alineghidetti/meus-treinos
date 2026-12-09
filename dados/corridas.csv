@@ -184,3 +184,4 @@ data,id,tipo,titulo,km,min,pace_min_km,fc_media,fc_max,pct_fcmax,te_aerobico,cad
 2026-11-25,2026-11-25 18:10,Esteira,Corrida em esteira,1.42,9.7,6.84,162.0,178.0,77.0,2.4,163.0,0.88,280.0,0.902,não,sim,4. Retorno (nov/26–)
 2026-11-30,2026-11-30 17:36,Esteira,Corrida em esteira,1.95,14.0,7.16,172.0,187.0,82.0,3.0,152.0,0.87,284.0,0.812,não,sim,4. Retorno (nov/26–)
 2026-12-04,2026-12-04 19:02,Esteira,Corrida ao entardecer,2.14,15.0,7.02,172.0,183.0,82.0,,,,,0.829,não,sim,4. Retorno (nov/26–)
+2026-12-09,2026-12-09 07:43,Esteira,Corrida matinal,2.83,20.0,7.07,160.0,180.0,76.0,,161.0,0.88,,0.885,não,sim,4. Retorno (nov/26–)
