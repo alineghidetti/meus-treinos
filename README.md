@@ -53,6 +53,12 @@ o GitHub busca os treinos novos no Strava e atualiza a pasta `dados/` sozinho.
 
 ### Configurar (uma vez só)
 
+**Pelo celular (mais fácil):** abra https://alineghidetti.github.io/meus-treinos/strava.html e siga os 4 passos.
+A página conversa direto com o Strava e mostra os 3 valores para colar no GitHub.
+
+**Pelo computador:**
+
+
 1. Crie um app no Strava em https://www.strava.com/settings/api.
    Em "Authorization Callback Domain" coloque `localhost`. Anote o **Client ID** e o **Client Secret**.
 2. No seu computador, dentro da pasta do projeto, rode o script abaixo e siga as instruções.
