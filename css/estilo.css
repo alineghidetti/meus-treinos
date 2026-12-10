@@ -107,7 +107,7 @@ span.dash-skeleton{display:inline-block;min-width:2.5em;min-height:1em;vertical-
 .tp .sw{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:-1px}
 
 /* retorno */
-.tp .track{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:6px;align-items:end}
+.tp .track{display:grid;grid-template-columns:repeat(var(--n,8),minmax(0,1fr));gap:6px;align-items:end}
 .tp .wk{display:flex;flex-direction:column;align-items:center;gap:4px;min-width:0}
 .tp .wk .b{width:100%;height:58px;border-radius:10px;background:rgba(255,255,255,.18);position:relative;overflow:hidden}
 .tp .wk .f{position:absolute;inset:auto 0 0 0;background:#fff}
@@ -392,6 +392,7 @@ span.dash-skeleton{display:inline-block;min-width:2.5em;min-height:1em;vertical-
 .tp .s2 .list.ultimos{grid-template-columns:minmax(0,1fr)}
 .tp .list.ultimos .row .muted{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block}
 .tp .chip:not(.ok):not(.warn):not(.bad){background:color-mix(in srgb,var(--color-fg) 7%,transparent);color:var(--color-fg-muted)}
+.tp .c.hl .chip:not(.ok):not(.warn):not(.bad){background:rgba(255,255,255,.18);color:#fff}
 
 /* compartilhar treino */
 .tp .t-acoes{display:flex;justify-content:space-between;align-items:center;gap:12px}
@@ -531,3 +532,4 @@ html[data-tema=escuro] .tp .tema-btn{background:#1a1f1b;border-color:#2f3731;col
 .tp .t-ia .ia-texto h3{font-size:15px;margin:.9em 0 .3em}
 .tp .t-ia .ia-acoes{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
 .tp .t-ia .ia-aviso{margin:8px 0 0;font-size:13px}
+@media (max-width:780px){.tp .track{grid-template-columns:repeat(var(--n-cel,var(--n,8)),minmax(0,1fr));row-gap:12px}}

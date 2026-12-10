@@ -176,13 +176,14 @@ dash.draw('ret-track', (el) => {
   const d = dash.data('retorno_plano'); if (d.status !== 'ok') { el.replaceChildren(); return; }
   const frag = document.createDocumentFragment();
   d.data.forEach(r => {
-    const w = TP.el('div', 'wk ' + r.status), bar = TP.el('div', 'b'), fill = TP.el('div', 'f');
-    fill.style.height = Math.min(100, (Number(r.min_feitos) / Number(r.min_prev)) * 100) + '%';
-    bar.title = 'Semana ' + r.semana_n + ': ' + r.min_feitos + ' de ' + r.min_prev + ' min';
+    const pausa = !Number(r.min_prev), w = TP.el('div', 'wk ' + r.status + (pausa ? ' pausa' : '')), bar = TP.el('div', 'b'), fill = TP.el('div', 'f');
+    fill.style.height = pausa ? '0%' : Math.min(100, (Number(r.min_feitos) / Number(r.min_prev)) * 100) + '%';
+    bar.title = 'Semana ' + r.semana_n + ': ' + (pausa ? r.fonte : r.min_feitos + ' de ' + r.min_prev + ' min');
     bar.appendChild(fill);
-    w.append(bar, TP.el('span', null, 'S' + r.semana_n), TP.el('span', null, r.min_feitos + '/' + r.min_prev));
+    w.append(bar, TP.el('span', null, 'S' + r.semana_n), TP.el('span', null, pausa ? '✈︎' : r.min_feitos + '/' + r.min_prev));
     frag.appendChild(w);
   });
+  el.style.setProperty('--n', d.data.length); el.style.setProperty('--n-cel', d.data.length > 8 ? Math.ceil(d.data.length / 2) : d.data.length);
   el.replaceChildren(frag);
 });
 dash.draw('ret-plano', (el) => {
@@ -193,12 +194,13 @@ dash.draw('ret-plano', (el) => {
   TP.yGrid(svg, y, m, W, v => v + ' min');
   svg.append('g').attr('transform', `translate(0,${H - m.b})`).call(d3.axisBottom(x).tickFormat(n => 'S' + n).tickSize(0).tickPadding(8)).call(TP.axis);
   svg.append('g').selectAll('text').data(rows).join('text').attr('x', r => x(r.semana_n) + x.bandwidth() / 2).attr('y', H - 8).attr('text-anchor', 'middle').style('fill', 'var(--cds-text-secondary)').style('font-size', '10px').text(r => r.periodo.slice(0, 5));
-  const tip = TP.tip(el), show = (e, r) => { const [px, py] = d3.pointer(e, el); tip.show(['Semana ' + r.semana_n + ' · ' + r.periodo, 'Plano: ' + r.plano + ' (' + r.min_prev + ' min)', 'Feito: ' + r.sessoes_feitas + ' corridas, ' + r.min_feitos + ' min', r.fonte], px, py); };
+  const tip = TP.tip(el), show = (e, r) => { const [px, py] = d3.pointer(e, el); tip.show(['Semana ' + r.semana_n + ' · ' + r.periodo, (Number(r.min_prev) ? 'Plano: ' + r.plano + ' (' + r.min_prev + ' min)' : 'Sem corrida'), 'Feito: ' + r.sessoes_feitas + ' corridas, ' + r.min_feitos + ' min', r.fonte], px, py); };
   svg.append('g').selectAll('rect').data(rows).join('rect').attr('x', r => x(r.semana_n)).attr('width', x.bandwidth()).attr('y', r => y(r.min_prev)).attr('height', r => y(0) - y(r.min_prev)).attr('rx', 5)
     .attr('fill', 'none').attr('stroke', 'var(--cds-chart-axis)').attr('stroke-width', 1.5).attr('stroke-dasharray', r => r.status === 'futura' ? '4 3' : null).on('mousemove', show).on('mouseleave', () => tip.hide());
   svg.append('g').selectAll('rect').data(rows.filter(r => Number(r.min_feitos) > 0)).join('rect').attr('x', r => x(r.semana_n) + 3).attr('width', x.bandwidth() - 6).attr('y', r => y(r.min_feitos)).attr('height', r => y(0) - y(r.min_feitos)).attr('rx', 4).style('fill', RUN_C())
     .on('mousemove', show).on('mouseleave', () => tip.hide());
   svg.append('g').selectAll('text.v').data(rows.filter(r => r.status !== 'futura')).join('text').attr('x', r => x(r.semana_n) + x.bandwidth() / 2).attr('y', r => y(r.min_prev) - 6).attr('text-anchor', 'middle').style('fill', 'var(--color-fg)').style('font-size', 'var(--cds-font-size-caption)').style('font-weight', 600).text(r => r.min_feitos + '/' + r.min_prev);
+  svg.append('g').selectAll('text.p').data(rows.filter(r => !Number(r.min_prev))).join('text').attr('x', r => x(r.semana_n) + x.bandwidth() / 2).attr('y', H - m.b - 8).attr('text-anchor', 'middle').style('fill', 'var(--cds-text-secondary)').style('font-size', '15px').text('✈︎').append('title').text('Viagem: sem corrida');
 });
 dash.draw('ret-fc', (el) => {
   const rows = TP.ready(el, 'retorno'); if (!rows) return;

@@ -31,6 +31,16 @@ def _num(x, casas=1):
     return '' if x is None else R.r(x, casas)
 
 
+def alvos_de(p):
+    return [int(x) for x in p['plano'].replace('·', ' ').split() if x.isdigit()]
+
+
+def proximo_alvo(plano, n):
+    """Semana sem corrida (ex.: viagem): o alvo é a 1ª corrida da próxima semana com plano."""
+    p = next((p for p in plano if int(p['semana_n']) > n and alvos_de(p)), None)
+    return alvos_de(p)[0] if p else ''
+
+
 def atualiza(hoje=None):
     hoje = hoje or hoje_br()
     plano = R.ler('retorno_plano')
@@ -127,7 +137,7 @@ def atualiza(hoje=None):
         prev = sum(int(p['min_prev']) for p in plano if int(p['semana_n']) <= n)
         novos.update({
             'ret_semana': n, 'ret_semana_feitas': feitas, 'ret_semana_prev': pa['sessoes_prev'],
-            'ret_alvo_atual': alvos[min(feitas, len(alvos) - 1)] if alvos else '',
+            'ret_alvo_atual': alvos[min(feitas, len(alvos) - 1)] if alvos else proximo_alvo(plano, n),
             'ret_feito': novos['ret_min'], 'ret_prev': prev,
             'ret_pct': round(100 * novos['ret_min'] / prev) if prev else '',
             'ret_semana_fim': (dt.date.fromisoformat(pa['inicio']) + dt.timedelta(days=6)).strftime('%d/%m')})

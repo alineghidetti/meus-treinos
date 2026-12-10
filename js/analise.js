@@ -25,7 +25,7 @@
     const c = ['Atleta amadora de triathlon (natação, bike, corrida) que também faz musculação; dados do Garmin e do Strava.',
       'Treino leve: corrida abaixo de ' + FC_LEVE + ' bpm, bike abaixo de ~150 bpm.'];
     if (a.modalidade === 'Corrida' && ind.ret_semana) c.push('Está voltando a correr depois de uma lesão na tíbia, num plano de retorno do ortopedista: semana ' + ind.ret_semana +
-      ' de 8, corridas de ' + (ind.ret_alvo_atual || '?') + ' min, ritmo acima de 7:00/km, FC abaixo de ' + FC_LEVE +
+      ' de ' + tab('retorno_plano').length + ' (semanas 6 e 7 são de viagem, sem corrida), corridas de ' + (ind.ret_alvo_atual || '?') + ' min, ritmo acima de 7:00/km, FC abaixo de ' + FC_LEVE +
       ', correr antes da musculação (não logo depois) e dor até 2/10. Não sugira aumentar volume além do plano.');
     return c.join('\n');
   };

@@ -150,7 +150,7 @@ def contexto(id_):
     c = ['Atleta amadora de triathlon (natação, bike, corrida) que também faz musculação; dados do Garmin e do Strava.',
          f'Treino leve: corrida abaixo de {FC_LEVE} bpm, bike abaixo de ~150 bpm.']
     if a['modalidade'] == 'Corrida' and ind.get('ret_semana'):
-        c.append(f"Está voltando a correr depois de uma lesão na tíbia, num plano de retorno do ortopedista: semana {ind['ret_semana']} de 8, "
+        c.append(f"Está voltando a correr depois de uma lesão na tíbia, num plano de retorno do ortopedista: semana {ind['ret_semana']} de {len(R.ler('retorno_plano'))} (semanas 6 e 7 são de viagem, sem corrida), "
                  f"corridas de {ind.get('ret_alvo_atual', '?')} min, ritmo acima de 7:00/km, FC abaixo de {FC_LEVE}, correr antes da musculação (não logo depois) "
                  'e dor até 2/10. Não sugira aumentar volume além do plano.')
     return '\n'.join(c)
