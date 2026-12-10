@@ -2,6 +2,13 @@
 
 Esta tarefa escreve a análise de cada treino novo. A análise aparece no cartão "Análise da IA" da página do treino.
 
+0. Primeiro, peça ao GitHub para buscar os treinos novos no Strava (o agendamento do próprio GitHub atrasa horas):
+   ```
+   gh api -X POST repos/alineghidetti/meus-treinos/actions/workflows/sincroniza-strava.yml/dispatches -f ref=main
+   ```
+   Espere essa execução terminar (até ~5 min), consultando
+   `gh api "repos/alineghidetti/meus-treinos/actions/runs?per_page=1&event=workflow_dispatch" --jq '.workflow_runs[0].status'`
+   a cada 20 s até dar `completed`.
 1. `git pull origin main`. O robô do Strava pode ter trazido treinos novos.
 2. `python3 scripts/analise.py pendentes --dias 3` imprime a ficha (contexto + dados) de cada treino recente que ainda não tem análise.
    - Se não houver nenhum, pare aqui sem commit.
