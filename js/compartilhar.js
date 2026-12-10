@@ -19,7 +19,7 @@
     const x = TP.treino(); if (!x) return null;
     const a = x.a, mod = a.modalidade, ci = TP.MODC[mod], cor = TP.col(ci == null ? -1 : ci);
     const det = TPT.det || {}, r = det.resumo || {}, n = TP.num;
-    const seg = r.tot_s || (n(a.min) ? n(a.min) * 60 : null);
+    const seg = (mod !== 'Força' && r.mov_s) || r.tot_s || (n(a.min) ? n(a.min) * 60 : null); // tempo em movimento, como no Strava
     const relogio = seg == null ? '' : (seg >= 3600 ? Math.floor(seg / 3600) + ':' + String(Math.floor(seg % 3600 / 60)).padStart(2, '0') : Math.floor(seg / 60)) + ':' + String(Math.round(seg % 60)).padStart(2, '0');
     const curto = seg == null ? '' : seg >= 3600 ? Math.floor(seg / 3600) + 'h' + String(Math.round(seg % 3600 / 60)).padStart(2, '0') : Math.round(seg / 60) + ' min';
     let dist = null; // [número, unidade, valor numérico na unidade]
@@ -38,10 +38,21 @@
     if (r.elev_m) stats.push(['Elevação', String(r.elev_m), 'm']);
     if (!TP.e(a.fc_media)) stats.push(['FC média', String(Math.round(a.fc_media)), 'bpm']);
     if (r.cal) stats.push(['Calorias', String(r.cal), 'kcal']);
+    const todas = (window.dash && dash.data('atividades').data) || [];
+    const umAno = (Number(a.data.slice(0, 4)) - 1) + a.data.slice(4);
+    const fcs = todas.filter(z => z.data <= a.data && z.data >= umAno).map(z => n(z.fc_max)).filter(v => v > 120);
+    const segunda = (s) => { const q = new Date(s + 'T12:00:00Z'); q.setUTCDate(q.getUTCDate() - (q.getUTCDay() + 6) % 7); return q.toISOString().slice(0, 10); };
+    const daSemana = todas.filter(z => z.modalidade === mod && z.data && segunda(z.data) === segunda(a.data) && String(z.id) <= String(a.id));
+    const kmDe = (z) => /km/.test(String(z.distancia)) ? parseFloat(String(z.distancia).replace(',', '.')) || 0 : 0;
     return {
       a, mod, cor, dist, ritmo, relogio, curto, stats, r,
       nomeMod: mod === 'Força' ? 'Musculação' : mod,
       verbo: { Corrida: 'Corrida', Bike: 'Pedal', Natação: 'Natação', Força: 'Treino' }[mod] || 'Treino',
+      ritmoTxt: ritmo ? ritmo[0] + (ritmo[1].startsWith('/') ? '' : ' ') + ritmo[1] : null,
+      elev: r.elev_m ? r.elev_m + ' m' : null, bpm: TP.e(a.fc_media) ? null : Math.round(a.fc_media), cal: r.cal || null, seg,
+      ano: a.data.slice(0, 4), dataNum: a.data.slice(8, 10) + '.' + a.data.slice(5, 7) + '.' + a.data.slice(0, 4),
+      serieBruta: det.series || null, fcmax: fcs.length ? Math.max(...fcs) : 190,
+      semanaN: daSemana.length, semanaKm: daSemana.reduce((t, z) => t + kmDe(z), 0), semanaMin: daSemana.reduce((t, z) => t + (n(z.min) || 0), 0),
       pts: x.rota ? TP.decodifica(x.rota) : null, serie: det.series || null, parciais: det.parciais || null,
       hora: String(a.id).slice(11, 16), semana: TP.DIALONGO[d.getUTCDay()].replace('-feira', ''), semanaLonga: TP.DIALONGO[d.getUTCDay()],
       dia: Number(a.data.slice(8, 10)), mes: TP.MES[d.getUTCMonth()],
@@ -264,17 +275,465 @@
     return recorta(c);
   });
 
+  // ---------- mais modelos
+  const CONDENSADA = 'Anton, Impact, "Arial Narrow", sans-serif', FINA = 'Inter, system-ui, sans-serif', FRAUNCES = 'Fraunces, Georgia, serif';
+  const AZUL = '#1f8bff', VERMELHO = '#ff1f3d';
+  const ZCOR = ['#8a8a8a', '#4a9cf0', '#43c486', '#f5a524', '#ef4444'];
+  const quebra = (ctx, t, o, max) => { const L = []; let l = ''; String(t).split(' ').forEach(p => { const s = l ? l + ' ' + p : p; if (l && larg(ctx, s, o) > max) { L.push(l); l = p; } else l = s; }); if (l) L.push(l); return L; };
+  const brilho = (ctx, b) => { ctx.shadowColor = 'rgba(255,255,255,.9)'; ctx.shadowBlur = b; };
+  const apaga = (ctx) => { ctx.shadowBlur = 0; ctx.shadowColor = 'transparent'; };
+  const caixa = (ctx, x, y, w, h, r, cor) => { ctx.fillStyle = cor; ctx.beginPath(); ctx.roundRect(x, y, w, h, r); ctx.fill(); };
+  const curvaY = (ctx, X, Y, d, y, base, fill) => { // linha (e área, se base) de uma série
+    ctx.beginPath(); let ab = false, x0 = null, x1 = null;
+    y.forEach((v, i) => { if (v == null) return; const px = X(d[i]), py = Y(v); if (x0 == null) x0 = px; x1 = px; ab ? ctx.lineTo(px, py) : ctx.moveTo(px, py); ab = true; });
+    if (base != null && x0 != null) { ctx.save(); ctx.lineTo(x1, base); ctx.lineTo(x0, base); ctx.closePath(); ctx.fillStyle = fill; ctx.fill(); ctx.restore();
+      ctx.beginPath(); ab = false; y.forEach((v, i) => { if (v == null) return; ab ? ctx.lineTo(X(d[i]), Y(v)) : ctx.moveTo(X(d[i]), Y(v)); ab = true; }); }
+    ctx.strokeStyle = BRANCO; ctx.lineWidth = 3; ctx.lineJoin = 'round'; ctx.stroke();
+  };
+  const grafico = (ctx, D, chave, x, y, w, h, area) => { // desenha uma série (fc, alt ou velocidade) num retângulo
+    const s = D.serieBruta; if (!s || !s.d || !s[chave]) return false;
+    const suave = (arr) => arr.map((_, i) => { const j = arr.slice(Math.max(0, i - 2), i + 3).filter(v => v != null); return j.length ? j.reduce((a, b) => a + b, 0) / j.length : null; });
+    let ys = s[chave].map(v => (v == null ? null : Number(v)));
+    if (chave === 'v') ys = suave(ys.map(v => (v > 0.5 ? (D.mod === 'Bike' ? v * 3.6 : v) : null)));
+    else if (chave === 'fc') ys = suave(ys.map(v => (v > 40 ? v : null)));
+    const vs = ys.filter(v => v != null); if (vs.length < 5) return false;
+    const mn = Math.min(...vs), mx = Math.max(...vs), dm = s.d[s.d.length - 1] || 1;
+    const lo = area ? mn - (mx - mn) * 0.15 : mn;
+    curvaY(ctx, (d) => x + d / dm * w, (v) => y + h - (v - lo) / ((mx - lo) || 1) * h, s.d, ys, area ? y + h : null, area ? (() => { const g = ctx.createLinearGradient(0, y, 0, y + h); g.addColorStop(0, 'rgba(255,255,255,.55)'); g.addColorStop(1, 'rgba(255,255,255,0)'); return g; })() : null);
+    return true;
+  };
+  const zonas = (D) => {
+    const s = D.serieBruta; if (!s || !s.fc || !(s.mov || s.t)) return null;
+    const T = s.mov || s.t, lim = [0.6, 0.7, 0.8, 0.9].map(p => p * D.fcmax), z = [0, 0, 0, 0, 0];
+    for (let i = 1; i < s.fc.length; i++) { const dt = T[i] - T[i - 1], f = s.fc[i]; if (!(dt > 0) || !(f > 40)) continue; z[lim.filter(l => f >= l).length] += dt; }
+    return z.reduce((a, b) => a + b, 0) > 300 ? z : null;
+  };
+  const minTxt = (s) => { const m = Math.round(s / 60); return m >= 60 ? Math.floor(m / 60) + 'h' + String(m % 60).padStart(2, '0') : m + ' min'; };
+  const kmNoTrajeto = (D, q) => { // distância acumulada (proporcional) de cada ponto desenhado
+    const R = 6371, rad = Math.PI / 180, ac = [0];
+    for (let i = 1; i < D.pts.length; i++) { const [a1, o1] = D.pts[i - 1], [a2, o2] = D.pts[i];
+      const h = Math.sin((a2 - a1) * rad / 2) ** 2 + Math.cos(a1 * rad) * Math.cos(a2 * rad) * Math.sin((o2 - o1) * rad / 2) ** 2;
+      ac.push(ac[i - 1] + 2 * R * Math.asin(Math.sqrt(h))); }
+    const tot = ac[ac.length - 1] || 1, k = D.dist && D.dist[1] === 'km' ? D.dist[2] / tot : 1;
+    return ac.map(v => v * k);
+  };
+  const velEm = (D, km) => { const s = D.serieBruta; if (!s || !s.d || !s.v) return null; let i = s.d.findIndex(d => d >= km); if (i < 0) i = s.d.length - 1;
+    const j = s.v.slice(Math.max(0, i - 3), i + 4).filter(v => v > 0.5); if (!j.length) return null; const v = j.reduce((a, b) => a + b, 0) / j.length;
+    return D.mod === 'Corrida' ? TP.mmss(1000 / v) : D.mod === 'Natação' ? TP.mmss(100 / v) : TP.dec(v * 3.6, 1); };
+  const statsCurtos = (D) => [D.prinCurto, D.elev, D.dist ? D.curto : null, D.ritmoTxt].filter(Boolean);
+  const icone = (ctx, D, x, y, tam) => { // ícone de linha da modalidade (centro x,y)
+    ctx.save(); ctx.strokeStyle = BRANCO; ctx.lineWidth = tam * 0.08; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+    if (D.mod === 'Bike') {
+      const r = tam * 0.24; ctx.beginPath(); ctx.arc(x - tam * 0.3, y + tam * 0.15, r, 0, 7); ctx.stroke(); ctx.beginPath(); ctx.arc(x + tam * 0.3, y + tam * 0.15, r, 0, 7); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(x - tam * 0.3, y + tam * 0.15); ctx.lineTo(x - tam * 0.08, y - tam * 0.2); ctx.lineTo(x + tam * 0.2, y - tam * 0.2); ctx.lineTo(x + tam * 0.3, y + tam * 0.15);
+      ctx.moveTo(x - tam * 0.08, y - tam * 0.2); ctx.lineTo(x + 0, y + tam * 0.15); ctx.lineTo(x + tam * 0.2, y - tam * 0.2);
+      ctx.moveTo(x - tam * 0.14, y - tam * 0.3); ctx.lineTo(x + 0, y - tam * 0.3); ctx.moveTo(x + tam * 0.2, y - tam * 0.2); ctx.lineTo(x + tam * 0.16, y - tam * 0.34); ctx.lineTo(x + tam * 0.28, y - tam * 0.34); ctx.stroke();
+    } else { escreve(ctx, { Corrida: '🏃‍♀️', Natação: '🏊‍♀️', Força: '🏋️‍♀️' }[D.mod] || '⏱️', x, y + tam * 0.3, { px: tam * 0.8, al: 'center' }); }
+    ctx.restore();
+  };
+  const pino = (ctx, x, y, s, cor) => { ctx.save(); ctx.strokeStyle = cor; ctx.lineWidth = s * 0.12; ctx.beginPath(); ctx.moveTo(x, y + s * 0.5);
+    ctx.bezierCurveTo(x - s * 0.55, y - s * 0.05, x - s * 0.4, y - s * 0.55, x, y - s * 0.55); ctx.bezierCurveTo(x + s * 0.4, y - s * 0.55, x + s * 0.55, y - s * 0.05, x, y + s * 0.5); ctx.stroke();
+    ctx.beginPath(); ctx.arc(x, y - s * 0.15, s * 0.14, 0, 7); ctx.stroke(); ctx.restore(); };
+
+  // números em serifa (Distância / Elevação / Tempo …)
+  const linhaSerifa = (D, n) => {
+    const st = D.stats.slice(0, n), [c, ctx] = novo(1400, 340), cw = 1300 / st.length;
+    st.forEach(([l, v, u], i) => { const cx = 50 + cw * i + cw / 2, t = v + (u ? ' ' + u : '');
+      escreve(ctx, l, cx, 130, { px: 44, fam: SERIF, al: 'center' });
+      escreve(ctx, t, cx, 230, { px: cabe(ctx, t, { px: 86, fam: SERIF, it: true }, cw - 30), fam: SERIF, it: true, al: 'center' }); });
+    return recorta(c);
+  };
+  modelo('dois-numeros', 'Dois números', (D) => linhaSerifa(D, 2), D => D.stats.length >= 2);
+  modelo('tres-numeros', 'Três números', (D) => linhaSerifa(D, 3), D => D.stats.length >= 3);
+  modelo('grade-6', 'Grade com seis números', (D) => {
+    const st = D.stats.slice(0, 6), [c, ctx] = novo(1200, 560), cw = 1100 / 3;
+    st.forEach(([l, v, u], i) => { const cx = 50 + (i % 3) * cw + cw / 2, y = 150 + Math.floor(i / 3) * 210, t = v + (u ? ' ' + u : '');
+      escreve(ctx, l, cx, y, { px: 40, fam: SERIF, al: 'center' });
+      escreve(ctx, t, cx, y + 84, { px: cabe(ctx, t, { px: 70, fam: SERIF, it: true }, cw - 20), fam: SERIF, it: true, al: 'center' }); });
+    return recorta(c);
+  }, D => D.stats.length >= 5);
+  modelo('bloco', 'Bloco', (D) => {
+    const L = [D.prin.join(' '), D.elev || D.curto].filter(Boolean).map(s => s.toUpperCase()), [c, ctx] = novo(1200, 420);
+    const px = Math.min(...L.map(t => cabe(ctx, t, { px: 170, fam: LARGA }, 1080)));
+    L.forEach((t, i) => escreve(ctx, t, 60, 200 + i * px * 0.92, { px, fam: LARGA, esp: -4 }));
+    return recorta(c);
+  });
+  modelo('frase', 'Balão com frase (escreva abaixo)', (D) => {
+    const t = (document.getElementById('share-frase') || {}).value || 'dia de treino ✓';
+    const [c, ctx] = novo(1200, 420), o = { px: 62, peso: 500 }, w = Math.min(1000, larg(ctx, t, o) + 100), px = cabe(ctx, t, o, 900), x = (1200 - w) / 2;
+    ctx.fillStyle = AZUL; ctx.beginPath(); ctx.roundRect(x, 80, w, 130, 65); ctx.fill();
+    ctx.beginPath(); ctx.moveTo(x + w - 60, 190); ctx.quadraticCurveTo(x + w + 6, 222, x + w + 22, 214); ctx.quadraticCurveTo(x + w - 6, 196, x + w - 4, 150); ctx.fill();
+    escreve(ctx, t, x + 50, 145, { px, peso: 500, base: 'middle' });
+    escreve(ctx, D.verbo + ' ' + D.prinCurto, x + w, 270, { px: 32, peso: 500, al: 'right', cor: 'rgba(255,255,255,.85)' });
+    return recorta(c);
+  });
+  modelo('data-rota', 'Data, trajeto e distância', (D) => {
+    const [c, ctx] = novo(1200, 460);
+    escreve(ctx, (D.dia + ' ' + D.mes + ', ' + D.ano).toUpperCase(), 140, 140, { px: 64, fam: LARGA });
+    rota(ctx, D.pts, 150, 200, 150, 200, 5);
+    escreve(ctx, D.a.titulo.toUpperCase(), 340, 270, { px: 34, peso: 800, esp: 2 });
+    escreve(ctx, D.prinCurto.toUpperCase(), 340, 360, { px: 84, fam: LARGA });
+    return recorta(c);
+  }, D => !!D.pts);
+  modelo('rota-placar', 'Trajeto e placar', (D) => {
+    const [c, ctx] = novo(1080, 1200), sub = [D.elev, D.dist ? D.curto : null, D.ritmoTxt].filter(Boolean).map(s => s.toUpperCase());
+    rota(ctx, D.pts, 240, 60, 600, 760, 7);
+    const t = D.prin.join(' ').toUpperCase(); escreve(ctx, t, 540, 960, { px: cabe(ctx, t, { px: 150, fam: LARGA }, 960), fam: LARGA, al: 'center' });
+    const cw = 900 / sub.length; sub.forEach((s, i) => escreve(ctx, s, 90 + cw * i + cw / 2, 1040, { px: 34, peso: 800, al: 'center', esp: 1 }));
+    return recorta(c);
+  }, D => !!D.pts);
+  modelo('dia-vermelho', 'Dia em vermelho', (D) => {
+    const [c, ctx] = novo(1300, 400), t = D.semana.toUpperCase(), px = cabe(ctx, t, { px: 190, fam: LARGA }, 1180), w = larg(ctx, t, { px, fam: LARGA });
+    escreve(ctx, t, 650, 220, { px, fam: LARGA, al: 'center', cor: VERMELHO });
+    const sub = [D.verbo, D.prinCurto, D.elev || D.curto].filter(Boolean).map(s => s.toUpperCase());
+    escreve(ctx, sub[0], 650 - w / 2, 300, { px: 40, fam: LARGA, cor: VERMELHO });
+    if (sub[1]) escreve(ctx, sub[1], 650, 300, { px: 40, fam: LARGA, cor: VERMELHO, al: 'center' });
+    if (sub[2]) escreve(ctx, sub[2], 650 + w / 2, 300, { px: 40, fam: LARGA, cor: VERMELHO, al: 'right' });
+    return recorta(c);
+  });
+  modelo('terminal', 'Terminal', (D) => {
+    const [c, ctx] = novo(1200, 520), o = { px: 34, fam: MONO };
+    escreve(ctx, D.hora, 80, 110, o); quebra(ctx, D.a.titulo.toLowerCase(), o, 520).forEach((l, i) => escreve(ctx, l, 80, 160 + i * 50, o));
+    [D.prinCurto, D.ritmoTxt, D.relogio, D.elev, D.cal ? D.cal + ' kcal' : null, D.bpm ? D.bpm + ' bpm' : null].filter(Boolean)
+      .forEach((t, i) => escreve(ctx, t, 1120, 110 + i * 50, { ...o, al: 'right' }));
+    return recorta(c);
+  });
+  modelo('ficha-rota', 'Ficha com trajeto', (D) => {
+    const [c, ctx] = novo(1300, 360), o = { px: 38, peso: 600 };
+    const esq = [['DIST', D.prinCurto], [D.mod === 'Bike' ? 'VEL' : 'RITMO', D.ritmoTxt], ['TEMPO', D.curto]].filter(r => r[1]);
+    const dir = [[D.elev, 'SUBIDA'], [D.bpm ? D.bpm + '' : null, 'BPM MÉDIO'], [D.cal ? D.cal + '' : null, 'KCAL']].filter(r => r[0]);
+    esq.forEach(([l, v], i) => escreve(ctx, l + ' ' + v.toUpperCase(), 60, 110 + i * 60, o));
+    dir.forEach(([v, l], i) => escreve(ctx, v.toUpperCase() + ' ' + l, 1240, 110 + i * 60, { ...o, al: 'right' }));
+    rota(ctx, D.pts, 600, 50, 130, 220, 5);
+    return recorta(c);
+  }, D => !!D.pts);
+  modelo('titulo-condensado', 'Título condensado', (D) => {
+    const [c, ctx] = novo(1200, 460), t = D.a.titulo.toUpperCase(), px = cabe(ctx, t, { px: 200, fam: CONDENSADA }, 1000), w = larg(ctx, t, { px, fam: CONDENSADA });
+    escreve(ctx, t, 600, 250, { px, fam: CONDENSADA, al: 'center' });
+    escreve(ctx, D.prinCurto.toUpperCase(), 600 - w / 2, 330, { px: 54, fam: CONDENSADA });
+    if (D.elev || D.curto) escreve(ctx, (D.elev || D.curto).toUpperCase(), 600 + w / 2, 330, { px: 54, fam: CONDENSADA, al: 'right' });
+    return recorta(c);
+  });
+  modelo('assinatura', 'Assinatura', (D) => {
+    const [c, ctx] = novo(1200, 380);
+    if (D.pts) rota(ctx, D.pts, 70, 90, 120, 200, 4);
+    escreve(ctx, D.hora, 250, 130, { px: 30, fam: MONO });
+    const px = cabe(ctx, D.a.titulo, { px: 96, fam: SERIF }, 900); escreve(ctx, D.a.titulo, 250, 230, { px, fam: SERIF });
+    escreve(ctx, [D.prinCurto, D.elev, D.relogio].filter(Boolean).join(', '), 250, 300, { px: 30, fam: MONO });
+    return recorta(c);
+  });
+  modelo('convite', 'Convite', (D) => {
+    const [c, ctx] = novo(1200, 520), st = D.stats.slice(0, 3), cw = 1000 / st.length, dia = D.semana.charAt(0).toUpperCase() + D.semana.slice(1);
+    escreve(ctx, dia + ' às ' + D.hora, 600, 110, { px: 46, fam: SERIF, al: 'center' });
+    escreve(ctx, D.a.titulo, 600, 240, { px: cabe(ctx, D.a.titulo, { px: 120, fam: SERIF }, 1080), fam: SERIF, al: 'center' });
+    st.forEach(([l, v, u], i) => { const cx = 100 + cw * i + cw / 2; escreve(ctx, l, cx, 350, { px: 40, fam: SERIF, al: 'center' });
+      escreve(ctx, v + (u ? ' ' + u : ''), cx, 425, { px: 62, fam: SERIF, it: true, al: 'center' }); });
+    return recorta(c);
+  });
+  modelo('altimetria', 'Altimetria', (D) => {
+    const [c, ctx] = novo(1080, 560), o = { px: 46, fam: LARGA };
+    escreve(ctx, 'DISTÂNCIA', 110, 110, { px: 22, peso: 800, esp: 2 }); escreve(ctx, D.prinCurto.toUpperCase(), 110, 165, o);
+    if (D.elev) { escreve(ctx, 'ELEVAÇÃO', 600, 110, { px: 22, peso: 800, esp: 2 }); escreve(ctx, D.elev.toUpperCase(), 600, 165, o); }
+    grafico(ctx, D, 'alt', 110, 220, 860, 260, true);
+    return recorta(c);
+  }, D => !!(D.serieBruta && D.serieBruta.alt && D.serieBruta.alt.some(v => v != null)));
+  const poster = (D, estilo) => {
+    const [c, ctx] = novo(1000, 1400), mini = { px: 20, peso: 600 }, mono = { px: 20, fam: MONO };
+    if (estilo === 'pontos') {
+      for (let y = 160; y <= 1140; y += 35) for (let x = 140; x <= 860; x += 35) { ctx.fillStyle = 'rgba(255,255,255,.45)'; ctx.fillRect(x - 2, y - 2, 4, 4); }
+      escreve(ctx, D.a.titulo, 140, 120, mono); escreve(ctx, D.prinCurto, 860, 120, { ...mono, al: 'right' });
+      if (D.elev) escreve(ctx, D.elev, 140, 1200, mono); escreve(ctx, D.curto, 860, 1200, { ...mono, al: 'right' });
+      rota(ctx, D.pts, 220, 220, 560, 860, 5);
+    } else if (estilo === 'tabela') {
+      escreve(ctx, D.a.titulo.toUpperCase(), 160, 120, { px: 22, fam: LARGA }); escreve(ctx, (D.dia + ' DE ' + TP.MESLONGO[Number(D.a.data.slice(5, 7)) - 1]).toUpperCase(), 840, 120, { px: 22, fam: LARGA, al: 'right' });
+      escreve(ctx, D.hora, 840, 150, { px: 20, fam: SERIF, al: 'right' });
+      rota(ctx, D.pts, 250, 220, 500, 680, 4);
+      escreve(ctx, 'DISTÂNCIA', 160, 1010, { px: 28, fam: LARGA }); escreve(ctx, D.prinCurto.toUpperCase(), 840, 1010, { px: 28, fam: LARGA, al: 'right' });
+      D.stats.filter(s => s[0] !== 'Distância').slice(0, 5).forEach(([l, v, u], i) => { escreve(ctx, l, 160, 1060 + i * 34, { px: 24, fam: SERIF }); escreve(ctx, v + (u ? ' ' + u : ''), 840, 1060 + i * 34, { px: 24, fam: SERIF, al: 'right' }); });
+    } else {
+      escreve(ctx, D.a.titulo, 500, 110, { px: 30, peso: 700, al: 'center' });
+      rota(ctx, D.pts, 220, 170, 560, 900, 4);
+      const st = D.stats.slice(0, 4), cw = 720 / st.length;
+      st.forEach(([l, v, u], i) => { const cx = 140 + cw * i + cw / 2; escreve(ctx, l.toUpperCase(), cx, 1170, { ...mini, al: 'center', esp: 1 });
+        escreve(ctx, v + (u ? ' ' + u : ''), cx, 1210, { px: 30, peso: 800, al: 'center' }); });
+    }
+    return recorta(c);
+  };
+  modelo('poster', 'Pôster', (D) => poster(D), D => !!D.pts);
+  modelo('poster-pontos', 'Pôster pontilhado', (D) => poster(D, 'pontos'), D => !!D.pts);
+  modelo('poster-tabela', 'Pôster com tabela', (D) => poster(D, 'tabela'), D => !!D.pts);
+  modelo('titulo-empilhado', 'Título e números grandes', (D) => {
+    const L = [[D.prin[0], D.prin[1]], D.r.elev_m ? [String(D.r.elev_m), 'm'] : null, D.dist ? [D.relogio, ''] : null].filter(Boolean), [c, ctx] = novo(1200, 300 + L.length * 160);
+    escreve(ctx, D.a.titulo.toUpperCase(), 120, 130, { px: 44, fam: LARGA });
+    L.forEach(([n, u], i) => comUnidade(ctx, n, u.toUpperCase(), 120, 290 + i * 150, { px: 150, fam: LARGA, uk: 0.3 }));
+    return recorta(c);
+  });
+  modelo('dia-rota', 'Dia e trajeto em vermelho', (D) => {
+    const [c, ctx] = novo(1080, 1200), t = D.semana.toUpperCase();
+    escreve(ctx, t, 540, 150, { px: cabe(ctx, t, { px: 110, fam: LARGA }, 900), fam: LARGA, al: 'center' });
+    ctx.save(); ctx.globalCompositeOperation = 'source-over'; const q = caminhoRota(D.pts, 290, 220, 500, 680);
+    ctx.beginPath(); q.forEach(([a, b], i) => (i ? ctx.lineTo(a, b) : ctx.moveTo(a, b))); ctx.strokeStyle = VERMELHO; ctx.lineWidth = 10; ctx.lineJoin = 'round'; ctx.lineCap = 'round'; ctx.stroke(); ctx.restore();
+    const d = D.prin.join(' ').toUpperCase(); escreve(ctx, d, 540, 1040, { px: cabe(ctx, d, { px: 130, fam: LARGA }, 900), fam: LARGA, al: 'center' });
+    return recorta(c);
+  }, D => !!D.pts);
+  modelo('vidro', 'Cartão de vidro', (D) => {
+    const [c, ctx] = novo(1200, 600), st = D.stats.slice(0, 6), cw = 920 / 3;
+    caixa(ctx, 80, 80, 1040, st.length > 3 ? 440 : 320, 48, 'rgba(70,70,70,.82)');
+    ctx.strokeStyle = 'rgba(255,255,255,.18)'; ctx.lineWidth = 2; ctx.beginPath(); ctx.roundRect(80, 80, 1040, st.length > 3 ? 440 : 320, 48); ctx.stroke();
+    escreve(ctx, D.a.titulo, 140, 190, { px: cabe(ctx, D.a.titulo, { px: 64, peso: 700 }, 920), peso: 700 });
+    escreve(ctx, D.semanaLonga + ', ' + D.dia + ' ' + D.mes + ' · ' + D.hora, 140, 240, { px: 28, cor: 'rgba(255,255,255,.55)' });
+    st.forEach(([l, v, u], i) => { const x = 140 + (i % 3) * cw, y = 310 + Math.floor(i / 3) * 120;
+      escreve(ctx, l.toUpperCase(), x, y, { px: 20, peso: 600, cor: 'rgba(255,255,255,.65)', esp: 1 });
+      escreve(ctx, v + (u ? ' ' + u : ''), x, y + 52, { px: 46, peso: 700 }); });
+    return recorta(c, 4);
+  });
+  modelo('cartao-modalidade', 'Cartão da modalidade', (D) => {
+    const [c, ctx] = novo(1200, 420);
+    caixa(ctx, 100, 80, 1000, 280, 48, 'rgba(70,70,70,.82)');
+    ctx.strokeStyle = 'rgba(255,255,255,.18)'; ctx.lineWidth = 2; ctx.beginPath(); ctx.roundRect(100, 80, 1000, 280, 48); ctx.stroke();
+    escreve(ctx, D.nomeMod, 170, 170, { px: 50, peso: 700 });
+    icone(ctx, D, 230, 270, 110);
+    escreve(ctx, D.prin.join(' '), 330, 270, { px: 84, peso: 700 });
+    escreve(ctx, [D.dist ? D.curto : null, D.ritmoTxt].filter(Boolean).join(' · '), 330, 325, { px: 34, peso: 500, cor: 'rgba(255,255,255,.8)' });
+    return recorta(c, 4);
+  });
+  modelo('rota-km', 'Trajeto com marcas de km', (D) => {
+    const [c, ctx] = novo(1080, 1250), q = caminhoRota(D.pts, 200, 80, 680, 860), km = kmNoTrajeto(D, q), tot = km[km.length - 1];
+    ctx.beginPath(); q.forEach(([a, b], i) => (i ? ctx.lineTo(a, b) : ctx.moveTo(a, b))); ctx.strokeStyle = BRANCO; ctx.lineWidth = 5; ctx.lineJoin = 'round'; ctx.stroke();
+    const passo = tot > 40 ? 10 : tot > 15 ? 5 : tot > 6 ? 2 : 1, feitos = [];
+    for (let k = passo; k < tot - passo * 0.4; k += passo) {
+      const i = km.findIndex(v => v >= k); if (i < 0) continue; const [x, y] = q[i], lado = x > 540 ? 1 : -1;
+      if (feitos.some(([a, b]) => Math.hypot(a - x, b - y) < 90)) continue; feitos.push([x, y]); // ida e volta: não sobrepõe
+      ctx.fillStyle = BRANCO; ctx.beginPath(); ctx.arc(x, y, 9, 0, 7); ctx.fill();
+      ctx.fillRect(lado > 0 ? x : x - 60, y - 1.5, 60, 3);
+      const v = velEm(D, k), al = lado > 0 ? 'left' : 'right', tx = x + lado * 72;
+      escreve(ctx, 'km ' + k, tx, y - 10, { px: 22, fam: MONO, al, cor: 'rgba(255,255,255,.7)' });
+      if (v) escreve(ctx, v, tx, y + 22, { px: 30, fam: MONO, al });
+    }
+    escreve(ctx, D.a.titulo, 160, 1060, { px: 28, fam: MONO });
+    escreve(ctx, D.semanaLonga + ', ' + D.hora, 160, 1100, { px: 28, fam: MONO });
+    escreve(ctx, [D.prinCurto, D.ritmoTxt, D.curto].filter(Boolean).join('   '), 160, 1140, { px: 28, fam: MONO });
+    return recorta(c);
+  }, D => !!(D.pts && D.dist && D.dist[1] === 'km'));
+  modelo('relatorio', 'Relatório com gráficos', (D) => {
+    const [c, ctx] = novo(1080, 1700), mono = { px: 24, fam: MONO };
+    rota(ctx, D.pts, 290, 60, 500, 520, 5);
+    escreve(ctx, D.a.titulo, 120, 660, { ...mono, px: 28 }); escreve(ctx, D.semanaLonga + ', ' + D.hora, 960, 660, { ...mono, al: 'right' });
+    const st = [['distância', D.prinCurto], ['tempo', D.relogio], [D.mod === 'Bike' ? 'velocidade' : 'ritmo', D.ritmoTxt], ['subida', D.elev]].filter(r => r[1]), cw = 840 / st.length;
+    st.forEach(([l, v], i) => { escreve(ctx, l, 120 + cw * i, 720, { ...mono, px: 20, cor: 'rgba(255,255,255,.7)' }); escreve(ctx, v, 120 + cw * i, 760, { ...mono, px: 28 }); });
+    let y = 830;
+    [['v', D.mod === 'Bike' ? 'velocidade' : 'ritmo', D.ritmoTxt ? 'média ' + D.ritmoTxt : ''], ['fc', 'frequência cardíaca', D.bpm ? 'média ' + D.bpm + ' bpm' : ''], ['alt', 'elevação', D.elev ? '+' + D.elev : '']].forEach(([k, l, dir]) => {
+      if (!D.serieBruta || !D.serieBruta[k]) return;
+      escreve(ctx, l, 120, y, mono); escreve(ctx, dir, 960, y, { ...mono, al: 'right' });
+      if (grafico(ctx, D, k, 120, y + 20, 840, 170, false)) y += 260; else y += 0;
+    });
+    return recorta(c);
+  }, D => !!(D.pts && D.serieBruta));
+  modelo('numero-serifa', 'Número em serifa', (D) => {
+    const [c, ctx] = novo(1200, 420), t = D.prin.join(' ');
+    ctx.save(); ctx.translate(600, 0); ctx.scale(0.82, 1);
+    escreve(ctx, t, 0, 220, { px: cabe(ctx, t, { px: 190, peso: 600, fam: FRAUNCES }, 1300), peso: 600, fam: FRAUNCES, al: 'center', esp: -6 }); ctx.restore();
+    if (D.elev || D.curto) escreve(ctx, D.elev || D.curto, 600, 300, { px: 50, fam: MONO, al: 'center' });
+    return recorta(c);
+  });
+  modelo('notificacao', 'Notificação', (D) => {
+    const [c, ctx] = novo(1200, 460), lar = '#f5a524';
+    escreve(ctx, '‹ Meus treinos', 100, 110, { px: 36, peso: 500, cor: lar });
+    escreve(ctx, D.prinCurto, 1100, 110, { px: 36, peso: 500, cor: lar, al: 'right' });
+    const frase = D.verbo + ' de ' + D.prinCurto + (D.ritmoTxt ? (D.mod === 'Corrida' ? ' com pace de ' : D.mod === 'Bike' ? ' a ' : ' no ritmo de ') + D.ritmoTxt : '') + ' numa ' + D.semana + ' às ' + D.hora;
+    quebra(ctx, frase, { px: 56, peso: 600 }, 1000).forEach((l, i) => escreve(ctx, l, 100, 200 + i * 72, { px: 56, peso: 600 }));
+    return recorta(c);
+  });
+  modelo('moldura', 'Moldura para foto', (D) => {
+    const [c, ctx] = novo(1080, 1500), am = '#f5c518', t = (D.prinCurto + (D.elev ? ', ' + D.elev : '')).toUpperCase();
+    ctx.strokeStyle = am; ctx.lineWidth = 7; ctx.beginPath(); ctx.roundRect(160, 160, 700, 1150, 40); ctx.stroke();
+    const w = larg(ctx, t, { px: 34, peso: 800 }) + 40; caixa(ctx, 510 - w / 2, 70, w, 58, 10, am); escreve(ctx, t, 510, 112, { px: 34, peso: 800, al: 'center', cor: '#111' });
+    ctx.save(); ctx.translate(950, 735); ctx.strokeStyle = am; ctx.fillStyle = am; ctx.lineWidth = 6; ctx.beginPath(); ctx.arc(0, 0, 18, 0, 7); ctx.fill();
+    for (let i = 0; i < 8; i++) { const a = i * Math.PI / 4; ctx.beginPath(); ctx.moveTo(Math.cos(a) * 30, Math.sin(a) * 30); ctx.lineTo(Math.cos(a) * 44, Math.sin(a) * 44); ctx.stroke(); }
+    ctx.restore();
+    return recorta(c, 10);
+  });
+  modelo('editorial', 'Editorial vertical', (D) => {
+    const [c, ctx] = novo(800, 1300), s = { px: 24, fam: SERIF };
+    escreve(ctx, D.nomeMod, 120, 120, s); escreve(ctx, D.prinCurto.toUpperCase(), 120, 180, { px: 56, fam: LARGA });
+    [D.elev ? 'Subida  ' + D.elev : null, 'Tempo  ' + D.curto, D.ritmoTxt ? (D.mod === 'Bike' ? 'Velocidade  ' : 'Ritmo  ') + D.ritmoTxt : null].filter(Boolean).forEach((t, i) => escreve(ctx, t, 120, 230 + i * 34, s));
+    escreve(ctx, D.a.titulo, 120, 1180, s);
+    ctx.save(); ctx.translate(680, 1180); ctx.rotate(-Math.PI / 2);
+    escreve(ctx, D.semanaLonga + ', ' + D.dia + ' de ' + TP.MESLONGO[Number(D.a.data.slice(5, 7)) - 1] + ', ' + D.hora, 0, 0, s); ctx.restore();
+    ctx.save(); ctx.translate(680, 220); ctx.rotate(Math.PI / 2); escreve(ctx, 'Meus treinos', 0, 0, { px: 24, peso: 700, fam: SERIF }); ctx.restore();
+    return recorta(c);
+  });
+  modelo('local', 'Etiqueta de lugar', (D) => {
+    const [c, ctx] = novo(1200, 300), t = D.a.titulo + ', ' + D.prinCurto, o = { px: 58, fam: MONO }, px = cabe(ctx, t, o, 900), w = larg(ctx, t, { ...o, px }) + 170, x = (1200 - w) / 2;
+    caixa(ctx, x, 70, w, 140, 24, BRANCO); pino(ctx, x + 75, 140, 64, '#111');
+    escreve(ctx, t, x + 125, 140, { ...o, px, cor: '#111', base: 'middle' });
+    return recorta(c, 10);
+  });
+  modelo('mapa', 'Mapa', async (D) => {
+    const W = 840, H = 1000, [c, ctx] = novo(1080, 1300), x0 = 120, y0 = 60;
+    const lon2x = (lo, z) => (lo + 180) / 360 * 256 * 2 ** z, lat2y = (la, z) => { const s = Math.sin(la * Math.PI / 180); return (0.5 - Math.log((1 + s) / (1 - s)) / (4 * Math.PI)) * 256 * 2 ** z; };
+    const las = D.pts.map(p => p[0]), los = D.pts.map(p => p[1]); let z = 17;
+    while (z > 3 && (lon2x(Math.max(...los), z) - lon2x(Math.min(...los), z) > W * 0.62 || lat2y(Math.min(...las), z) - lat2y(Math.max(...las), z) > H * 0.62)) z--;
+    const cx = (lon2x(Math.max(...los), z) + lon2x(Math.min(...los), z)) / 2, cy = (lat2y(Math.min(...las), z) + lat2y(Math.max(...las), z)) / 2;
+    const ox = cx - W / 2, oy = cy - H / 2;
+    const [m, mc] = novo(W, H); mc.fillStyle = '#ececec'; mc.fillRect(0, 0, W, H);
+    const pedidos = [];
+    for (let tx = Math.floor(ox / 256); tx <= Math.floor((ox + W) / 256); tx++) for (let ty = Math.floor(oy / 256); ty <= Math.floor((oy + H) / 256); ty++) {
+      pedidos.push(new Promise((ok) => { const im = new Image(); im.crossOrigin = 'anonymous'; im.onload = () => ok([im, tx, ty]); im.onerror = () => ok(null);
+        im.src = 'https://tile.openstreetmap.org/' + z + '/' + tx + '/' + ty + '.png'; setTimeout(() => ok(null), 6000); }));
+    }
+    const tiles = (await Promise.all(pedidos)).filter(Boolean);
+    tiles.forEach(([im, tx, ty]) => mc.drawImage(im, tx * 256 - ox, ty * 256 - oy));
+    try { const d = mc.getImageData(0, 0, W, H), p = d.data; // cinza claro
+      for (let i = 0; i < p.length; i += 4) { const g = 0.3 * p[i] + 0.59 * p[i + 1] + 0.11 * p[i + 2], v = 150 + g * 0.42; p[i] = p[i + 1] = p[i + 2] = v; }
+      mc.putImageData(d, 0, 0);
+    } catch (e) { mc.fillStyle = '#ececec'; mc.fillRect(0, 0, W, H); } // imagens sem permissão: fica sem o fundo
+    mc.beginPath(); D.pts.forEach(([la, lo], i) => { const px = lon2x(lo, z) - ox, py = lat2y(la, z) - oy; i ? mc.lineTo(px, py) : mc.moveTo(px, py); });
+    mc.strokeStyle = '#111'; mc.lineWidth = 9; mc.lineJoin = 'round'; mc.lineCap = 'round'; mc.stroke();
+    if (tiles.length) escreve(mc, '© OpenStreetMap', W - 14, H - 14, { px: 16, al: 'right', cor: '#555' });
+    ctx.save(); ctx.beginPath(); ctx.roundRect(x0, y0, W, H + 200, 30); ctx.clip(); ctx.drawImage(m, x0, y0); ctx.fillStyle = '#0d0d0d'; ctx.fillRect(x0, y0 + H, W, 200); ctx.restore();
+    [[D.ritmoTxt, 'left'], [D.curto, 'right']].forEach(([t, al]) => { if (!t) return; const w = larg(ctx, t, { px: 32, peso: 700 }) + 36, x = al === 'left' ? x0 + 24 : x0 + W - 24 - w;
+      caixa(ctx, x, y0 + 24, w, 56, 28, 'rgba(255,255,255,.92)'); escreve(ctx, t, x + 18, y0 + 63, { px: 32, peso: 700, cor: '#111' }); });
+    const t = D.prin.join(' '); escreve(ctx, t, x0 + 40, y0 + H + 140, { px: cabe(ctx, t, { px: 120, peso: 800 }, W - 80), peso: 800, esp: -3 });
+    return recorta(c, 4);
+  }, D => !!D.pts);
+  modelo('contador', 'Contador', (D) => {
+    const [c, ctx] = novo(1240, 560), u = D.dist && D.dist[1] === 'km' ? 'km' : 'min';
+    const hoje = u === 'km' ? Math.round(D.dist[2]) : Math.round((D.seg || 0) / 60), sem = Math.round(u === 'km' ? D.semanaKm : D.semanaMin);
+    caixa(ctx, 60, 60, 1120, 440, 40, BRANCO);
+    escreve(ctx, 'Contador', 110, 160, { px: 56, peso: 800, cor: '#111' });
+    const grupos = [[String(D.semanaN).padStart(2, '0'), D.semanaN === 1 ? 'treino na semana' : 'treinos na semana', true], [String(hoje).padStart(2, '0'), u + ' hoje'], [String(sem).padStart(2, '0'), u + ' na semana']];
+    let x = 110; const dw = 74, gap = 10;
+    grupos.forEach(([n, l, az], gi) => { const dig = n.split('');
+      dig.forEach((d, i) => { caixa(ctx, x + i * (dw + gap), 210, dw, 120, 8, az ? '#1530ff' : '#ececec'); escreve(ctx, d, x + i * (dw + gap) + dw / 2, 295, { px: 70, fam: MONO, al: 'center', cor: az ? BRANCO : '#111' }); });
+      escreve(ctx, l, x, 380, { px: 26, fam: MONO, cor: '#333' });
+      const gw = Math.max(dig.length * (dw + gap), larg(ctx, l, { px: 26, fam: MONO }));
+      x += gw + 40; if (gi < grupos.length - 1) { ctx.fillStyle = '#ddd'; ctx.fillRect(x - 22, 210, 3, 200); }
+    });
+    return recorta(c, 4);
+  });
+  modelo('perfil', 'Cartão com perfil', (D) => {
+    const [c, ctx] = novo(1300, 640);
+    caixa(ctx, 60, 60, 1180, 520, 50, 'rgba(20,20,20,.92)');
+    escreve(ctx, 'Aline', 120, 150, { px: 40, peso: 700 }); const w = larg(ctx, 'Aline', { px: 40, peso: 700 });
+    escreve(ctx, ' · ' + D.semana + ' às ' + D.hora, 120 + w, 150, { px: 40, cor: 'rgba(255,255,255,.55)' });
+    escreve(ctx, 'meus treinos', 1180, 150, { px: 38, peso: 700, cor: 'rgba(255,255,255,.7)', al: 'right' });
+    ctx.fillStyle = 'rgba(255,255,255,.12)'; ctx.fillRect(60, 190, 1180, 2);
+    ctx.strokeStyle = '#1530ff'; ctx.lineWidth = 14; ctx.beginPath(); ctx.arc(240, 390, 108, 0, 7); ctx.stroke();
+    caixa(ctx, 150, 300, 180, 180, 90, '#2b2b2b'); icone(ctx, D, 240, 390, 120);
+    const st = D.stats.slice(0, 6);
+    st.forEach(([l, v, u], i) => { const x = 420 + (i % 3) * 270, y = 330 + Math.floor(i / 3) * 140;
+      escreve(ctx, v + (u ? ' ' + u : ''), x, y, { px: cabe(ctx, v + (u ? ' ' + u : ''), { px: 50, peso: 600 }, 250), peso: 600 });
+      escreve(ctx, l.toLowerCase(), x, y + 44, { px: 30, cor: 'rgba(255,255,255,.5)' }); });
+    return recorta(c, 4);
+  });
+  modelo('certificado', 'Certificado', (D) => {
+    const [c, ctx] = novo(1200, 480);
+    escreve(ctx, D.dataNum + ' // ' + D.relogio, 600, 110, { px: 34, fam: MONO, al: 'center' });
+    const t = D.prin.join(' ').toUpperCase(); escreve(ctx, t, 600, 270, { px: cabe(ctx, t, { px: 170, peso: 900 }, 1000), peso: 900, al: 'center', esp: -4 });
+    const tag = D.verbo.toUpperCase(), tw = larg(ctx, tag, { px: 28, peso: 800 }) + 20, cert = 'CERTIFICADO', cw = larg(ctx, cert + ' ✓', { px: 44, peso: 900, it: true });
+    let x = 600 - (tw + 16 + cw) / 2; caixa(ctx, x, 302, tw, 44, 6, BRANCO); escreve(ctx, tag, x + 10, 335, { px: 28, peso: 800, cor: '#111' });
+    escreve(ctx, cert + ' ✓', x + tw + 16, 342, { px: 44, peso: 900, it: true });
+    const baixo = [D.elev, D.cal ? D.cal + ' kcal' : null].filter(Boolean).join(' // ').toUpperCase(), bw = larg(ctx, baixo, { px: 30, fam: MONO });
+    x = 600 - (bw + 260) / 2; escreve(ctx, baixo, x, 410, { px: 30, fam: MONO });
+    let semente = [...String(D.a.id)].reduce((a, ch) => a * 31 + ch.charCodeAt(0) >>> 0, 7); x += bw + 30;
+    for (let i = 0; i < 40; i++) { semente = (semente * 1103515245 + 12345) >>> 0; const lw = 1 + (semente >> 16) % 4; ctx.fillStyle = BRANCO; ctx.fillRect(x, 378, lw, 40); x += lw + 2 + (semente >> 20) % 3; }
+    return recorta(c);
+  });
+  const listaBrilho = (D, linhas, cores) => {
+    const [c, ctx] = novo(1200, 160 + linhas.length * 92);
+    brilho(ctx, 10); linhas.forEach((t, i) => t && escreve(ctx, t, 160, 150 + i * 92, { px: 84, peso: 900, esp: -3, cor: (cores && cores[i]) || BRANCO })); apaga(ctx);
+    return recorta(c);
+  };
+  modelo('lista-brilho', 'Lista com brilho', (D) => listaBrilho(D, [(D.dia + ' ' + D.mes + ' ' + D.ano), D.hora, D.a.titulo, D.prinCurto, D.elev, D.dist ? D.curto : null, D.ritmoTxt, D.cal ? D.cal + ' kcal' : null, D.bpm ? D.bpm + ' bpm' : null].filter(Boolean).map(s => s.toUpperCase())));
+  modelo('dia-brilho', 'Dia com brilho', (D) => listaBrilho(D, [D.semana, D.dia + ' ' + D.mes, '', D.hora, D.verbo, D.prinCurto, D.elev, D.dist ? D.curto : null].filter(v => v != null).map(s => s.toUpperCase())));
+  modelo('dia-curto', 'Dia curto', (D) => {
+    const [c, ctx] = novo(1200, 520), d3 = D.semana.slice(0, 3).toUpperCase();
+    brilho(ctx, 12); escreve(ctx, d3, 600, 200, { px: 180, peso: 900, al: 'center', cor: VERMELHO, esp: -6 });
+    const st = statsCurtos(D).slice(0, 4).map(s => s.toUpperCase());
+    st.forEach((t, i) => escreve(ctx, t, i % 2 ? 620 : 580, 300 + Math.floor(i / 2) * 90, { px: 72, peso: 900, al: i % 2 ? 'left' : 'right', esp: -3 }));
+    apaga(ctx); return recorta(c);
+  });
+  modelo('cronometro', 'Cronômetro', (D) => {
+    const [c, ctx] = novo(1200, 380), t = D.relogio;
+    escreve(ctx, t, 600, 200, { px: cabe(ctx, t, { px: 170, fam: LARGA }, 1000), fam: LARGA, al: 'center' });
+    const sub = [D.dist ? D.prinCurto : null, D.ritmoTxt, D.elev].filter(Boolean).join('   ').toUpperCase();
+    escreve(ctx, sub, 600, 270, { px: cabe(ctx, sub, { px: 40, fam: LARGA }, 1000), fam: LARGA, al: 'center' });
+    return recorta(c);
+  }, D => !!D.relogio);
+  modelo('empilhado-serifa', 'Empilhado em serifa', (D) => {
+    const L = [[D.prinCurto], [D.elev], [D.dist ? D.curto : null, null, D.a.titulo], [D.ritmoTxt, D.hora], [D.cal ? D.cal + ' kcal' : null], [D.bpm ? D.bpm + ' bpm' : null, null, D.nomeMod]].filter(r => r[0]);
+    const [c, ctx] = novo(1200, 140 + L.length * 120), m = { px: 24, fam: MONO };
+    L.forEach(([t, e, d], i) => { const y = 160 + i * 120, w = escreve(ctx, t, 600, y, { px: 120, fam: SERIF, al: 'center' });
+      if (e) escreve(ctx, e, 600 - w / 2 - 24, y - 30, { ...m, al: 'right' });
+      if (d) quebra(ctx, d.toUpperCase(), m, 200).slice(0, 2).forEach((l, j) => escreve(ctx, l, 600 + w / 2 + 24, y - 50 + j * 28, m)); });
+    return recorta(c);
+  });
+  modelo('janela', 'Janela', (D) => {
+    const L = [D.dataNum, D.nomeMod, '', D.prinCurto, D.elev, D.curto, D.ritmoTxt, '', D.a.titulo].filter(v => v != null), [c, ctx] = novo(1100, 230 + L.length * 64);
+    const x = 120, y = 80, w = 860, h = 110 + L.length * 64;
+    caixa(ctx, x, y, w, h, 18, '#f2f2f2'); ctx.save(); ctx.beginPath(); ctx.roundRect(x, y, w, h, 18); ctx.clip();
+    const g = ctx.createLinearGradient(0, y, 0, y + 64); g.addColorStop(0, '#eaeaea'); g.addColorStop(1, '#cfcfcf'); ctx.fillStyle = g; ctx.fillRect(x, y, w, 64);
+    ctx.fillStyle = '#b5b5b5'; ctx.fillRect(x, y + 64, w, 2); ctx.restore();
+    ['#ff5f57', '#febc2e', '#28c840'].forEach((cor, i) => { ctx.fillStyle = '#c9c9c9'; ctx.beginPath(); ctx.arc(x + 36 + i * 36, y + 32, 12, 0, 7); ctx.fill(); });
+    escreve(ctx, 'meus treinos', x + w / 2, y + 44, { px: 32, peso: 600, al: 'center', cor: '#333' });
+    caixa(ctx, x + w - 44, y + 90, 22, 140, 11, AZUL);
+    L.forEach((t, i) => t && escreve(ctx, t, x + 40, y + 140 + i * 64, { px: 42, peso: 500, cor: '#333' }));
+    const lw = larg(ctx, L[L.length - 1], { px: 42, peso: 500 }); ctx.fillStyle = '#f5a524'; ctx.fillRect(x + 44 + lw, y + 140 + (L.length - 1) * 64 - 36, 4, 46);
+    return recorta(c, 6);
+  });
+  const fino = (rot, valor, o) => (D) => {
+    const [c, ctx] = novo(1200, 420), v = valor(D);
+    escreve(ctx, rot(D), 600, 130, { px: 48, peso: 500, al: 'center', ...(o && o.r) });
+    escreve(ctx, v, 600, 330, { px: cabe(ctx, v, { px: 220, peso: 200, ...(o && o.v) }, 1100), peso: 200, al: 'center', esp: -4, ...(o && o.v) });
+    return recorta(c);
+  };
+  modelo('hora', 'Hora de início', fino(() => 'Início', D => D.hora));
+  modelo('dia-fino', 'Dia e distância', fino(D => D.semana.slice(0, 3) + ', ' + D.dia + ' ' + D.mes, D => D.prin.join(' ')));
+  modelo('data-serifa', 'Data em serifa', fino(() => 'Data', D => D.dia + ' de ' + TP.MESLONGO[Number(D.a.data.slice(5, 7)) - 1], { r: { fam: SERIF, peso: 400, px: 56 }, v: { fam: SERIF, it: true, peso: 400, esp: 0 } }));
+  modelo('hora-serifa', 'Hora em serifa', fino(() => 'Início', D => D.hora, { r: { fam: SERIF, peso: 400, px: 56 }, v: { fam: SERIF, it: true, peso: 400, esp: 0 } }));
+  modelo('zonas', 'Zonas de FC', (D) => {
+    const z = zonas(D), tot = z.reduce((a, b) => a + b, 0), [c, ctx] = novo(1200, 520);
+    escreve(ctx, D.a.titulo.toUpperCase(), 100, 120, { px: 26, peso: 800, esp: 2 }); escreve(ctx, D.curto.toUpperCase(), 1100, 120, { px: 26, peso: 800, al: 'right', esp: 2 });
+    escreve(ctx, 'ZONAS', 100, 210, { px: 96, fam: LARGA });
+    let x = 100; z.forEach((s, i) => { const w = s / tot * 1000; if (w > 0) caixa(ctx, x + 2, 250, Math.max(4, w - 4), 12, 6, ZCOR[i]); x += w; });
+    z.forEach((s, i) => { const xx = 100 + i * 200; escreve(ctx, 'z' + (i + 1), xx, 310, { px: 24, peso: 600, cor: ZCOR[i] }); escreve(ctx, minTxt(s), xx, 345, { px: 28, peso: 600 }); });
+    escreve(ctx, 'média ' + (D.bpm || '—') + ' bpm · máx. ' + (TP.num(D.a.fc_max) ? Math.round(D.a.fc_max) : '—') + ' bpm · zonas pela FC máx. de ' + D.fcmax, 100, 400, { px: 22, fam: MONO, cor: 'rgba(255,255,255,.7)' });
+    return recorta(c);
+  }, D => !!zonas(D));
+  modelo('zonas-vertical', 'Zonas de FC (barra)', (D) => {
+    const z = zonas(D), tot = z.reduce((a, b) => a + b, 0), [c, ctx] = novo(1000, 1300);
+    escreve(ctx, D.a.titulo.toUpperCase(), 200, 110, { px: 24, peso: 800, esp: 2 }); escreve(ctx, 'ZONAS', 200, 190, { px: 80, fam: LARGA });
+    let y = 1150; z.forEach((s, i) => { const h = s / tot * 900; if (h <= 0) return; y -= h; caixa(ctx, 200, y + 3, 60, Math.max(4, h - 6), 4, ZCOR[i]);
+      escreve(ctx, 'Z' + (i + 1), 290, y + Math.min(h / 2, 40) + 12, { px: 28, peso: 700, cor: ZCOR[i] }); escreve(ctx, minTxt(s).toUpperCase(), 350, y + Math.min(h / 2, 40) + 12, { px: 28, peso: 700 }); });
+    return recorta(c);
+  }, D => !!zonas(D));
+  modelo('caixa-mono', 'Caixa mono', (D) => {
+    const st = D.stats.slice(0, 3), [c, ctx] = novo(1200, 320), cw = 960 / st.length;
+    caixa(ctx, 80, 70, 1040, 190, 6, 'rgba(80,80,80,.85)');
+    st.forEach(([l, v, u], i) => { escreve(ctx, l, 130 + cw * i, 140, { px: 30, fam: MONO, cor: 'rgba(255,255,255,.8)' }); escreve(ctx, v + (u ? ' ' + u : ''), 130 + cw * i, 210, { px: 46, fam: MONO }); });
+    return recorta(c, 4);
+  });
+  modelo('alarme', 'Despertador', (D) => {
+    const [c, ctx] = novo(1200, 400);
+    caixa(ctx, 100, 70, 1000, 250, 40, '#050505'); ctx.strokeStyle = 'rgba(255,255,255,.1)'; ctx.lineWidth = 2; ctx.beginPath(); ctx.roundRect(100, 70, 1000, 250, 40); ctx.stroke();
+    escreve(ctx, D.hora, 160, 230, { px: 150, peso: 200, esp: -4 });
+    escreve(ctx, D.a.titulo + ', ' + D.prinCurto, 165, 285, { px: 28, cor: 'rgba(255,255,255,.75)' });
+    caixa(ctx, 900, 150, 140, 80, 40, '#34c759'); ctx.fillStyle = BRANCO; ctx.beginPath(); ctx.arc(1000, 190, 34, 0, 7); ctx.fill();
+    return recorta(c, 4);
+  });
+
   // ---------- janela
   let atual = null, canvas = null;
   const dlg = document.getElementById('dlg-share'), st = document.getElementById('share-status'), box = dlg.querySelector('.share-estilos');
   const galeria = async () => {
     box.replaceChildren(); st.textContent = 'Preparando os modelos…';
-    try { await Promise.all(['400 40px "Instrument Serif"', 'italic 400 40px "Instrument Serif"', '400 40px "Dela Gothic One"', '800 40px Inter', '500 40px Inter'].map(f => document.fonts.load(f))); } catch (e) {}
+    try { await Promise.all(['200 40px Inter', '900 40px Inter', '400 40px Anton', '600 40px Fraunces', '400 40px "Instrument Serif"', 'italic 400 40px "Instrument Serif"', '400 40px "Dela Gothic One"', '800 40px Inter', '500 40px Inter'].map(f => document.fonts.load(f))); } catch (e) {}
     const D = dados(); if (!D) return;
     const lista = M.filter(m => !m.ok || m.ok(D));
     if (!lista.some(m => m.k === atual)) atual = lista[0].k;
-    lista.forEach(m => {
-      let cv; try { cv = m.f(D); } catch (e) { console.warn('modelo', m.k, e); return; }
+    const prontos = await Promise.all(lista.map(async m => { try { return [m, await m.f(D)]; } catch (e) { console.warn('modelo', m.k, e); return null; } }));
+    prontos.filter(Boolean).forEach(([m, cv]) => {
       const b = document.createElement('button'), im = document.createElement('img');
       b.type = 'button'; b.dataset.e = m.k; b.setAttribute('role', 'radio'); b.setAttribute('aria-label', m.nome); b.title = m.nome;
       b.setAttribute('aria-checked', String(m.k === atual)); b._cv = cv;
@@ -290,6 +749,11 @@
   const arquivo = () => 'treino-' + String(TPT.id || '').slice(0, 10) + '-' + atual + '.png';
   const salvar = async () => { const a = document.createElement('a'); a.href = URL.createObjectURL(await blob()); a.download = arquivo(); a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 2000); };
   document.getElementById('t-compartilhar').addEventListener('click', () => { dlg.showModal(); galeria(); });
+  document.getElementById('share-frase').addEventListener('input', () => { // redesenha só o balão com frase
+    const b = box.querySelector('button[data-e="frase"]'), D = dados(), m = M.find(x => x.k === 'frase'); if (!b || !D) return;
+    const cv = m.f(D); b._cv = cv; b.querySelector('img').src = cv.toDataURL('image/png'); if (atual === 'frase') canvas = cv;
+    b.onclick = () => { atual = 'frase'; canvas = b._cv; st.textContent = m.nome + ' selecionado.'; box.querySelectorAll('button').forEach(x => x.setAttribute('aria-checked', String(x === b))); };
+  });
   document.getElementById('share-fechar').addEventListener('click', () => dlg.close());
   dlg.addEventListener('click', (e) => { if (e.target === dlg) dlg.close(); });
   document.getElementById('share-salvar').addEventListener('click', async () => { if (!canvas) return; await salvar(); st.textContent = 'Imagem salva.'; });

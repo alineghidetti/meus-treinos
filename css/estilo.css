@@ -410,6 +410,8 @@ span.dash-skeleton{display:inline-block;min-width:2.5em;min-height:1em;vertical-
 .share-dlg .share-estilos button[aria-checked="true"]{outline:3px solid #5fb38a;outline-offset:-3px}
 .share-dlg .share-estilos button:focus-visible{outline:3px solid #fff}
 .share-dlg .share-barra{position:sticky;bottom:0;background:#111;padding:12px 0 14px;border-top:1px solid #262626}
+.share-dlg .share-frase{display:flex;align-items:center;gap:8px;font-size:12px;color:#9a9a9a;margin:0 0 10px}
+.share-dlg .share-frase input{flex:1;min-width:0;font:inherit;font-size:16px;color:#f3f3f3;background:#262626;border:1px solid #333;border-radius:10px;padding:8px 10px}
 .share-dlg .share-btns{display:flex;gap:8px}
 .share-dlg .btn{flex:1;font:inherit;font-size:14px;font-weight:600;border:0;border-radius:12px;padding:11px 10px;min-height:44px;background:#5fb38a;color:#0f1f17;cursor:pointer}
 .share-dlg .btn.ghost{background:#262626;color:#f3f3f3}
