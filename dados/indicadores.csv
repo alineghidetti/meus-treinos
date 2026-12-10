@@ -1,7 +1,7 @@
 chave,valor,rotulo
-atividades,790,Atividades registradas
-horas,523,Horas totais de treino
-h_forca,254,Horas de força
+atividades,791,Atividades registradas
+horas,524,Horas totais de treino
+h_forca,255,Horas de força
 h_corrida,105,Horas de corrida
 h_bike,82,Horas de bike
 h_natacao,46,Horas de natação
@@ -13,9 +13,9 @@ km_natacao,91.7,Km nadados
 n_natacao,69,Sessões de natação
 n_bike,160,Pedais
 n_corridas,186,Corridas ≥1 km
-n_forca,281,Sessões de força
+n_forca,282,Sessões de força
 forca_sem,2.5,Sessões de força por semana (média)
-pct_sem_forca2,73,% das semanas com ≥2 sessões de força
+pct_sem_forca2,74,% das semanas com ≥2 sessões de força
 ritmo_pisc_ini,2:07,"Ritmo mediano na piscina, mai–jul/2025"
 ritmo_pisc_atual,1:50,"Ritmo mediano na piscina, desde 20/09/2026"
 ritmo_pisc_melhor,1:39,Melhor ritmo na piscina
@@ -36,7 +36,7 @@ fc_leve_med,180,FC mediana nos treinos leves
 nat_delta,−17 s,Ritmo na piscina: diferença entre mai–jul/25 e desde 20/09/26
 bike_h_30d,8.2,Horas de bike nos últimos 30 dias
 bike_n_30d,5,Pedais nos últimos 30 dias
-forca_30d,15,Sessões de força nos últimos 30 dias
+forca_30d,16,Sessões de força nos últimos 30 dias
 nat_30d,7,Natações nos últimos 30 dias
 nat_km_30d,5.7,Km nadados nos últimos 30 dias
 ret_semana,3,Semana atual do retorno
@@ -45,8 +45,8 @@ ret_semana_prev,3,Corridas previstas na semana atual
 ret_alvo_atual,20,Minutos por corrida na semana atual
 ret_forca_antes,4,Corridas do retorno feitas logo depois da força
 ret_fc_acima,3,Corridas do retorno com FC média acima de 168
-h_30d,25.2,Horas de treino nos últimos 30 dias
-n_30d,32,Atividades nos últimos 30 dias
+h_30d,26.1,Horas de treino nos últimos 30 dias
+n_30d,33,Atividades nos últimos 30 dias
 h_sem_media,4.6,"Horas por semana, média desde out/2024"
 ret_pct,52,% dos minutos previstos até agora que foram feitos
 ret_feito,70,Minutos feitos até agora no retorno
