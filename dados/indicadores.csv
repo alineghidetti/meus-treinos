@@ -39,8 +39,8 @@ bike_n_30d,5,Pedais nos últimos 30 dias
 forca_30d,13,Sessões de força nos últimos 30 dias
 nat_30d,6,Natações nos últimos 30 dias
 nat_km_30d,5.9,Km nadados nos últimos 30 dias
-ret_semana,4,Semana atual do retorno
-ret_semana_feitas,1,Corridas feitas na semana atual
+ret_semana,5,Semana atual do retorno
+ret_semana_feitas,0,Corridas feitas na semana atual
 ret_semana_prev,3,Corridas previstas na semana atual
 ret_alvo_atual,25,Minutos por corrida na semana atual
 ret_forca_antes,4,Corridas do retorno feitas logo depois da força
@@ -48,7 +48,7 @@ ret_fc_acima,3,Corridas do retorno com FC média acima de 168
 h_30d,24.2,Horas de treino nos últimos 30 dias
 n_30d,31,Atividades nos últimos 30 dias
 h_sem_media,4.6,"Horas por semana, média desde out/2024"
-ret_pct,44,% dos minutos previstos até agora que foram feitos
+ret_pct,32,% dos minutos previstos até agora que foram feitos
 ret_feito,90,Minutos feitos até agora no retorno
-ret_prev,205,Minutos previstos até o fim desta semana
-ret_semana_fim,20/12,Último dia da semana atual do retorno
+ret_prev,285,Minutos previstos até o fim desta semana
+ret_semana_fim,27/12,Último dia da semana atual do retorno
