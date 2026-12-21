@@ -1,11 +1,11 @@
 chave,valor,rotulo
-atividades,795,Atividades registradas
-horas,527,Horas totais de treino
-h_forca,255,Horas de força
+atividades,797,Atividades registradas
+horas,528,Horas totais de treino
+h_forca,256,Horas de força
 h_corrida,105,Horas de corrida
 h_bike,82,Horas de bike
 h_natacao,47,Horas de natação
-pct_forca,48,% das horas em força
+pct_forca,49,% das horas em força
 pct_natacao,9,% das horas em natação
 km_corrida,983,Km corridos
 km_bike,1266,Km pedalados (com distância registrada)
@@ -13,9 +13,9 @@ km_natacao,94.2,Km nadados
 n_natacao,70,Sessões de natação
 n_bike,160,Pedais
 n_corridas,187,Corridas ≥1 km
-n_forca,283,Sessões de força
+n_forca,284,Sessões de força
 forca_sem,2.5,Sessões de força por semana (média)
-pct_sem_forca2,74,% das semanas com ≥2 sessões de força
+pct_sem_forca2,73,% das semanas com ≥2 sessões de força
 ritmo_pisc_ini,2:07,"Ritmo mediano na piscina, mai–jul/2025"
 ritmo_pisc_atual,1:50,"Ritmo mediano na piscina, desde 20/09/2026"
 ritmo_pisc_melhor,1:39,Melhor ritmo na piscina
@@ -30,13 +30,13 @@ ret_corridas,6,Corridas no retorno
 ret_min,90,Minutos corridos no retorno
 ret_fc,166,FC média nas corridas do retorno
 ret_km,12.6,Km no retorno
-ultima_data,17/12/2026,Último treino nos dados
+ultima_data,21/12/2026,Último treino nos dados
 pct_leve_acima_85,59,"% dos treinos ""leves"" acima de 85% FCmáx"
 fc_leve_med,180,FC mediana nos treinos leves
 nat_delta,−17 s,Ritmo na piscina: diferença entre mai–jul/25 e desde 20/09/26
 bike_h_30d,8.2,Horas de bike nos últimos 30 dias
 bike_n_30d,5,Pedais nos últimos 30 dias
-forca_30d,13,Sessões de força nos últimos 30 dias
+forca_30d,12,Sessões de força nos últimos 30 dias
 nat_30d,6,Natações nos últimos 30 dias
 nat_km_30d,5.9,Km nadados nos últimos 30 dias
 ret_semana,5,Semana atual do retorno
@@ -45,7 +45,7 @@ ret_semana_prev,3,Corridas previstas na semana atual
 ret_alvo_atual,25,Minutos por corrida na semana atual
 ret_forca_antes,4,Corridas do retorno feitas logo depois da força
 ret_fc_acima,3,Corridas do retorno com FC média acima de 168
-h_30d,24.2,Horas de treino nos últimos 30 dias
+h_30d,23.2,Horas de treino nos últimos 30 dias
 n_30d,31,Atividades nos últimos 30 dias
 h_sem_media,4.6,"Horas por semana, média desde out/2024"
 ret_pct,32,% dos minutos previstos até agora que foram feitos
