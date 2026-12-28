@@ -1,4 +1,6 @@
 id,data,modalidade,tipo,titulo,distancia,min,ritmo,fc_media,fc_max,te
+2026-12-28 08:59,2026-12-28,Outros,Subir escada,Simulador de escada matinal,,20.0,,156.0,174.0,
+2026-12-28 08:25,2026-12-28,Força,Treino de força,Musculação matinal,,33.0,,92.0,128.0,
 2026-12-26 05:44,2026-12-26,Bike,Ciclismo,Treino de ladeira,"16,56 km",80.0,"20,0 km/h",146.0,184.0,
 2026-12-24 05:28,2026-12-24,Bike,Ciclismo,Pedalada matinal,"75,33 km",285.0,"19,8 km/h",151.0,180.0,
 2026-12-23 05:45,2026-12-23,Corrida,Corrida,Corrida matinal,"3,07 km",20.0,6:32 /km,171.0,190.0,
